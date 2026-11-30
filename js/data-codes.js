@@ -401,6 +401,13 @@ const codesData = [
     active: true,
   },
   {
+    code: "r6q1m9a3n7k5",
+    reward: "願い星×3，マーメイドの魚寄せ装置×3，肥料×10",
+    rewardI18n:{"ja":"願い星×3，マーメイドの魚寄せ装置×3，肥料×10","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2026-12-04 00:59",
+    active: true,
+  },
+  {
     code: "GRATEFUL11",
     reward: "月の水晶×10",
     rewardI18n:{"ja":"月の水晶×10","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
