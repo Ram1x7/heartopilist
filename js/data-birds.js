@@ -856,7 +856,7 @@ const birdData = [
  time:["6-12","12-18","18-0","0-6"],
  location:"巣ごもりクエスト(追加段階)",
  locationI18n:{"ja":"巣ごもりクエスト(追加段階)","en":"Nesting Quest (Extra Stage)","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/birds/066.JPG"
+ img:"images/birds/066.png"
 }, 
 {id:"bird_67",
  name:"トモエガモ",
@@ -934,7 +934,7 @@ const birdData = [
  time:["12-18","18-0"],
  location:"森林-不思議な松林",
  locationI18n:{"ja":"森林-不思議な松林","en":"Forest - Mysterious Pine Forest","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/birds/072.JPG"
+ img:"images/birds/072.png"
 },
 {id:"bird_73",
  name:"クロクジャク",
@@ -947,7 +947,7 @@ const birdData = [
  time:["6-12","12-18","18-0","0-6"],
  location:"巣ごもりクエスト(追加段階)",
  locationI18n:{"ja":"巣ごもりクエスト(追加段階)","en":"Nesting Quest (Extra Stage)","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/birds/073.JPG"
+ img:"images/birds/073.png"
 },
 {id:"bird_74",
  name:"オオハクチョウ",
@@ -973,7 +973,7 @@ const birdData = [
  time:["6-12","12-18","18-0","0-6"],
  location:"郊外の湖",
  locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/birds/075.JPG"
+ img:"images/birds/075.png"
 },
 {id:"bird_76",
  name:"ナベコウ",

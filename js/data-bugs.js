@@ -778,7 +778,7 @@ const bugData = [
  time:["18-0","0-6"],
  location:"郊外の湖",
  locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/bugs/065.JPG"
+ img:"images/bugs/065.png"
 }, 
 {id:"bug_66",
  name:"アトラスオオカブト",
