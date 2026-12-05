@@ -421,6 +421,20 @@ const codesData = [
     expiry: "2027-01-04 06:59",
     active: true,
   },
+  {
+    code: "MANAGE1205",
+    reward: "月の水晶×100",
+    rewardI18n:{"ja":"月の水晶×100","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-01-04 06:59",
+    active: true,
+  },
+  {
+    code: "HATOWINTER",
+    reward: "月の水晶×100",
+    rewardI18n:{"ja":"月の水晶×100","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-01-04 06:59",
+    active: true,
+  },
   // 以下、コードを追加していく
   // {
   //   code: "SPRING2026",
