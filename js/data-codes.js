@@ -435,6 +435,13 @@ const codesData = [
     expiry: "2027-01-04 06:59",
     active: true,
   },
+  {
+    code: "WHIMSY12",
+    reward: "月の水晶×300",
+    rewardI18n:{"ja":"月の水晶×300","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-01-04 06:59",
+    active: true,
+  },
   // 以下、コードを追加していく
   // {
   //   code: "SPRING2026",
