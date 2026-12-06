@@ -40,6 +40,8 @@ const WEATHER_MASTER = {
   "流星雨3":  { emoji: "☄️", gameIcon: "weatherMeteor",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
   // 以下は今回収集済みの2ヶ月（2026年9-10月）には未出現。元サイトの仕様上存在するため、
   // 名前が来ても表示だけは崩れないよう先に定義しておく（出現時期・出現条件は未確認）
+  // 番号なしの「オーロラ」は、流星雨と同じく種類を区別しない表記（2026/12/26の18:00〜24:00で初出）
+  "オーロラ":  { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
   "オーロラ1": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
   "オーロラ2": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
   "オーロラ3": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
