@@ -442,6 +442,13 @@ const codesData = [
     expiry: "2027-01-04 06:59",
     active: true,
   },
+  {
+    code: "k4m7a2r9q6n3",
+    reward: "願い星×3，修理箱×5，栄養剤×10",
+    rewardI18n:{"ja":"願い星×3，修理箱×5，栄養剤×10","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-06 00:59",
+    active: true,
+  },
   // 以下、コードを追加していく
   // {
   //   code: "SPRING2026",
