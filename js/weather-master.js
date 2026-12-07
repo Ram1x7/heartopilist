@@ -52,7 +52,7 @@ const WEATHER_MASTER = {
   "花吹雪":   { emoji: "🌸", gameIcon: "weatherSakura", dexCategory: "晴れ", i18nKey: "weather_sakura_blizzard" },
   // 「今：/次：」の6時間ウィンドウ表示専用の統一カテゴリ（weatherWindowCategory()参照）。
   // 弱い雪/大雪/豪雪を区別せず「雪」とだけ表示してよいとのことなので、ここに代表値として定義する
-  "雪":       { emoji: "❄️", gameIcon: "weatherHeavySnow", dexCategory: "雨",   i18nKey: "weather_snow" },
+  "雪":       { emoji: "❄️", gameIcon: "weatherRain", dexCategory: "雨",   i18nKey: "weather_snow" },
 };
 
 const UNKNOWN_WEATHER = { emoji: "", gameIcon: null, dexCategory: "晴れ", i18nKey: null };
@@ -116,6 +116,11 @@ function isMeteorWeather(name) {
   return typeof name === "string" && name.startsWith("流星雨");
 }
 
+// オーロラ（無印・1〜3）。カレンダーの6時間ごとの要約アイコンではオーロラ1のアイコンで表示する
+function isAuroraWeather(name) {
+  return typeof name === "string" && name.startsWith("オーロラ");
+}
+
 function isRainbowWeather(name) {
   return name === "虹" || name === "月虹";
 }
@@ -135,32 +140,29 @@ function weatherWindowCategory(name) {
 
 // 出現カレンダーの6時間ウィンドウ要約アイコン用：そのウィンドウ内の1時間ごとの天気の
 // 配列から、表示すべき代表天気を1〜2件返す（実際のアイコン描画はweatherIconHTMLへ）。
-// 優先順位: 流星雨 > 虹 > 雨 > 雪 > 晴れ（くもり等はすべて晴れ扱い）。
+// 優先順位: 流星雨 > オーロラ > 虹 > 雨 > 晴れ（くもり等はすべて晴れ扱い）。
+// オーロラ（無印・1〜3）はオーロラ1のアイコンで表示する。
 // ただし「雨」と「流星雨」が両方含まれる場合だけは、流星雨だけに丸めず両方を返す
 // （雨のち流星雨のような日に、雨の情報が消えてしまわないようにするため）。
-// 雪（弱い雪/大雪/豪雪）はdexCategory上は「雨」に丸めているが、アイコン表示まで
-// 雨にしてしまうと雪の日が傘アイコンになってしまうため、ここでは別枠で判定する
+// 雪（弱い雪/大雪/豪雪）はdexCategory上「雨」なので、この要約アイコンでは雨アイコンにまとめる
 function weatherWindowIcons(hourlyNames) {
-  let hasRain = false, hasRainbow = false, hasMeteor = false;
-  let hasHeavySnow = false, hasLightSnow = false;
+  let hasRain = false, hasRainbow = false, hasMeteor = false, hasAurora = false;
   (hourlyNames || []).forEach(name => {
     if (!name) return;
     if (isMeteorWeather(name)) hasMeteor = true;
+    else if (isAuroraWeather(name)) hasAurora = true;
     else if (isRainbowWeather(name)) hasRainbow = true;
-    // 雪はdexCategory上「雨」なので、雨の判定より先に見る（先に雨で判定すると雪の日が雨アイコンになる）
-    else if (name === "大雪" || name === "豪雪") hasHeavySnow = true;
-    else if (name === "弱い雪") hasLightSnow = true;
+    // 雪（弱い雪/大雪/豪雪）もdexCategory上「雨」のため、要約アイコンは雨アイコンにまとめる
     else if (weatherDexCategory(name) === "雨") hasRain = true;
   });
   if (hasMeteor) return hasRain ? ["雨", "流星雨"] : ["流星雨"];
+  if (hasAurora) return ["オーロラ1"];
   if (hasRainbow) return ["虹"];
   if (hasRain) return ["雨"];
-  if (hasHeavySnow) return ["大雪"];
-  if (hasLightSnow) return ["弱い雪"];
   return ["晴れ"];
 }
 
 // tools/validate-weather-data.js（Node）から読み込めるようにする
 if (typeof module !== "undefined") {
-  module.exports = { WEATHER_MASTER, weatherInfo, weatherDexCategory, weatherEmoji, weatherI18nKey, weatherIconHTML, isMeteorWeather, isRainbowWeather, weatherWindowCategory, weatherWindowIcons };
+  module.exports = { WEATHER_MASTER, weatherInfo, weatherDexCategory, weatherEmoji, weatherI18nKey, weatherIconHTML, isMeteorWeather, isAuroraWeather, isRainbowWeather, weatherWindowCategory, weatherWindowIcons };
 }

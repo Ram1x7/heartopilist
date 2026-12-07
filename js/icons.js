@@ -134,14 +134,14 @@ const ICONS = {
 // 天気・認証マスターは、線画SVGではなくゲーム内アイコン風の画像に差し替える
 const ICON_IMAGE_SRC = {
   // 天気アイコン：ゲーム内の天気一覧画面から切り抜いたもの（images/weather/）。
-  // 夜用の3種（夜の晴れ・月雨・月虹）は一覧に無いため、従来の images/currency/ のまま
+  // 雨系（雨・小雨・大雨・天気雨）と夜用の3種（夜の晴れ・月雨・月虹）は従来の images/currency/ のまま
   weatherSun: "images/weather/sunny.png",
   weatherSunNight: "images/currency/yoru_sunny.png",
-  weatherRain: "images/weather/ooame.png",
-  weatherLightRain: "images/weather/kosame.png",
-  weatherHeavyRain: "images/weather/ooame.png",
+  weatherRain: "images/currency/rainy.png",
+  weatherLightRain: "images/currency/kosame.png",
+  weatherHeavyRain: "images/currency/ooame.png",
   weatherStorm: "images/weather/gouu.png",
-  weatherSunShower: "images/weather/tenkiame.png",
+  weatherSunShower: "images/currency/tenkiame.png",
   weatherMoonRain: "images/currency/tsukiame.png",
   weatherRainbow: "images/weather/rainbow.png",
   weatherMoonRainbow: "images/currency/tsukiniji.png",
