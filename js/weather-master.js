@@ -78,8 +78,41 @@ function weatherI18nKey(name) {
 
 // ゲーム内アイコン画像は絵柄の周囲に余白があり、絵文字と同じpx指定では小さく見えるため、
 // 見た目のサイズを絵文字にそろえるための拡大率（実測: 絵文字は字送り箱をほぼ埋めるのに対し、
-// 現状のアイコン画像は中央の絵柄が箱の約6割程度しかない）
+// 雨アイコン（images/currency/rainy.png）は中央の絵柄が箱の約6割強しかない）
 const WEATHER_ICON_IMG_SCALE = 1.4;
+
+// アイコン画像ごとの「絵柄の量」＝ √(不透明な部分の面積) ÷ 画像の一辺（透明度で重み付けした実測値）。
+// 画像によって余白や絵柄の密度がまちまちなため、雨アイコン（rainy.png）の見え方の大きさを基準に、
+// 表示する箱の大きさは同じまま、内側の余白（padding）で絵柄の見え方の大きさをそろえる
+// （外形の大きさではなく面積でそろえるのは、月や太陽の光線のように細い部分が多い絵柄が
+//  小さく見えてしまうのを防ぐため。基準より絵柄の量が少ないものは箱いっぱいまでの表示にとどめる）。
+// アイコン画像を差し替えたときは、この値も測り直すこと
+const WEATHER_ICON_BASE_FIT = 0.472;
+const WEATHER_ICON_FIT = {
+  weatherSun: 0.611,
+  weatherSunNight: 0.411,
+  weatherRain: 0.472,
+  weatherLightRain: 0.57,
+  weatherHeavyRain: 0.593,
+  weatherStorm: 0.711,
+  weatherSunShower: 0.366,
+  weatherMoonRain: 0.393,
+  weatherRainbow: 0.643,
+  weatherMoonRainbow: 0.531,
+  weatherCloudy: 0.687,
+  weatherMeteor: 0.545,
+  weatherMeteor1: 0.545,
+  weatherMeteor2: 0.545,
+  weatherMeteor3: 0.498,
+  weatherAurora1: 0.648,
+  weatherAurora2: 0.676,
+  weatherAurora3: 0.602,
+  weatherLightSnow: 0.694,
+  weatherHeavySnow: 0.754,
+  weatherBlizzard: 0.751,
+  weatherHeatwave: 0.77,
+  weatherSakura: 0.698
+};
 
 // 天気名では区別されないが、夜間(18:00〜翌6:00 JST)だけ別アイコンを使いたい天気。
 // weatherIconHTML()がopts.hourを受け取った時だけ参照する
@@ -106,7 +139,15 @@ function weatherIconHTML(name, opts) {
     gameIcon = NIGHT_ICON_OVERRIDES[name];
   }
   if (gameIcon && typeof window !== "undefined" && typeof window.icon === "function") {
-    return `${window.icon(gameIcon, { size: Math.round(size * WEATHER_ICON_IMG_SCALE) })} `;
+    const box = Math.round(size * WEATHER_ICON_IMG_SCALE);
+    const fit = WEATHER_ICON_FIT[gameIcon] || WEATHER_ICON_BASE_FIT;
+    const pad = Math.max(0, box * (1 - Math.min(1, WEATHER_ICON_BASE_FIT / fit)) / 2);
+    let html = window.icon(gameIcon, { size: box });
+    if (pad > 0.05) {
+      html = html.replace(`style="width:${box}px;height:${box}px;"`,
+        `style="width:${box}px;height:${box}px;padding:${pad.toFixed(2)}px;box-sizing:border-box;"`);
+    }
+    return `${html} `;
   }
   return info.emoji ? `<span style="font-size:${size}px;line-height:1;">${info.emoji}</span> ` : "";
 }
