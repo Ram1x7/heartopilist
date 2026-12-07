@@ -5,9 +5,9 @@
 // 両方から参照する。
 //
 // gameIcon: js/icons.js の icon() に渡す名前（ICON_IMAGE_SRCで既存のゲーム内アイコン画像に
-// 差し替え済みのもの）。晴れ・虹・雨・流星雨・くもり・月虹は専用アイコンを使う。
-// それ以外の天気は専用アイコン未提供のため、絵文字にフォールバックする
-//（専用アイコンが用意され次第、ここにgameIconを追加するだけで済むようにしてある）。
+// 差し替え済みのもの）。すべての天気に専用アイコンがある。
+// 2026年12月にゲーム内の天気一覧の全アイコン（images/weather/）がそろったため、全天気に
+// 専用アイコンを割り当てている（gameIconが無い天気が増えた場合だけ絵文字にフォールバックする）。
 // なお「晴れ」は18:00〜翌6:00(JST)の間だけ夜用アイコン(weatherSunNight)に差し替わる。
 // これは天気名では区別されないため、weatherIconHTML()がopts.hourを見て切り替える
 //（NIGHT_ICON_OVERRIDESを参照）。
@@ -28,31 +28,31 @@ const WEATHER_MASTER = {
   "くもり":   { emoji: "☁️", gameIcon: "weatherCloudy",  dexCategory: "晴れ", i18nKey: "weather_cloudy" },
   "小雨":     { emoji: "🌧️", gameIcon: "weatherLightRain", dexCategory: "雨",   i18nKey: "weather_light_rain" },
   "大雨":     { emoji: "🌧️", gameIcon: "weatherHeavyRain", dexCategory: "雨",   i18nKey: "weather_heavy_rain" },
-  "豪雨":     { emoji: "⛈️", gameIcon: null,             dexCategory: "雨",   i18nKey: "weather_storm" },
+  "豪雨":     { emoji: "⛈️", gameIcon: "weatherStorm",             dexCategory: "雨",   i18nKey: "weather_storm" },
   "天気雨":   { emoji: "🌦️", gameIcon: "weatherSunShower", dexCategory: "雨",   i18nKey: "weather_sun_shower" },
   // 夜間の雨系。名称に反して出現判定上は「雨」カテゴリとして扱う（README/仕様書参照）
   "月雨":     { emoji: "🌙", gameIcon: "weatherMoonRain", dexCategory: "雨",   i18nKey: "weather_moon_rain" },
   "虹":       { emoji: "🌈", gameIcon: "weatherRainbow", dexCategory: "虹",   i18nKey: "weather_rainbow" },
   "月虹":     { emoji: "🌈", gameIcon: "weatherMoonRainbow", dexCategory: "虹", i18nKey: "weather_moon_rainbow" },
   "流星雨":   { emoji: "☄️", gameIcon: "weatherMeteor",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
-  "流星雨1":  { emoji: "☄️", gameIcon: "weatherMeteor",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
-  "流星雨2":  { emoji: "☄️", gameIcon: "weatherMeteor",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
-  "流星雨3":  { emoji: "☄️", gameIcon: "weatherMeteor",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
+  "流星雨1":  { emoji: "☄️", gameIcon: "weatherMeteor1",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
+  "流星雨2":  { emoji: "☄️", gameIcon: "weatherMeteor2",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
+  "流星雨3":  { emoji: "☄️", gameIcon: "weatherMeteor3",  dexCategory: "晴れ", i18nKey: "weather_meteor" },
   // 以下は今回収集済みの2ヶ月（2026年9-10月）には未出現。元サイトの仕様上存在するため、
   // 名前が来ても表示だけは崩れないよう先に定義しておく（出現時期・出現条件は未確認）
   // 番号なしの「オーロラ」は、流星雨と同じく種類を区別しない表記（2026/12/26の18:00〜24:00で初出）
-  "オーロラ":  { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
-  "オーロラ1": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
-  "オーロラ2": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
-  "オーロラ3": { emoji: "🌌", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_aurora" },
-  "弱い雪":   { emoji: "❄️", gameIcon: null, dexCategory: "雨",   i18nKey: "weather_light_snow" },
-  "大雪":     { emoji: "❄️", gameIcon: null, dexCategory: "雨",   i18nKey: "weather_heavy_snow" },
-  "豪雪":     { emoji: "❄️", gameIcon: null, dexCategory: "雨",   i18nKey: "weather_blizzard" },
-  "猛暑":     { emoji: "🔥", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_heatwave" },
-  "花吹雪":   { emoji: "🌸", gameIcon: null, dexCategory: "晴れ", i18nKey: "weather_sakura_blizzard" },
+  "オーロラ":  { emoji: "🌌", gameIcon: "weatherAurora1", dexCategory: "晴れ", i18nKey: "weather_aurora" },
+  "オーロラ1": { emoji: "🌌", gameIcon: "weatherAurora1", dexCategory: "晴れ", i18nKey: "weather_aurora" },
+  "オーロラ2": { emoji: "🌌", gameIcon: "weatherAurora2", dexCategory: "晴れ", i18nKey: "weather_aurora" },
+  "オーロラ3": { emoji: "🌌", gameIcon: "weatherAurora3", dexCategory: "晴れ", i18nKey: "weather_aurora" },
+  "弱い雪":   { emoji: "❄️", gameIcon: "weatherLightSnow", dexCategory: "雨",   i18nKey: "weather_light_snow" },
+  "大雪":     { emoji: "❄️", gameIcon: "weatherHeavySnow", dexCategory: "雨",   i18nKey: "weather_heavy_snow" },
+  "豪雪":     { emoji: "❄️", gameIcon: "weatherBlizzard", dexCategory: "雨",   i18nKey: "weather_blizzard" },
+  "猛暑":     { emoji: "🔥", gameIcon: "weatherHeatwave", dexCategory: "晴れ", i18nKey: "weather_heatwave" },
+  "花吹雪":   { emoji: "🌸", gameIcon: "weatherSakura", dexCategory: "晴れ", i18nKey: "weather_sakura_blizzard" },
   // 「今：/次：」の6時間ウィンドウ表示専用の統一カテゴリ（weatherWindowCategory()参照）。
   // 弱い雪/大雪/豪雪を区別せず「雪」とだけ表示してよいとのことなので、ここに代表値として定義する
-  "雪":       { emoji: "❄️", gameIcon: null, dexCategory: "雨",   i18nKey: "weather_snow" },
+  "雪":       { emoji: "❄️", gameIcon: "weatherHeavySnow", dexCategory: "雨",   i18nKey: "weather_snow" },
 };
 
 const UNKNOWN_WEATHER = { emoji: "", gameIcon: null, dexCategory: "晴れ", i18nKey: null };
@@ -91,8 +91,8 @@ function isNightHour(hour) {
   return hour != null && (hour >= 18 || hour < 6);
 }
 
-// 天気名に対応するHTML（アイコンまたは絵文字）を返す。晴れ/虹/雨/流星雨(1-3含む)/くもり/月虹は
-// 既存のゲーム内アイコン画像（js/icons.js）を、それ以外は絵文字にフォールバックする。
+// 天気名に対応するHTML（アイコンまたは絵文字）を返す。ゲーム内アイコン画像（js/icons.js）があれば
+// それを、無ければ絵文字にフォールバックする。
 // opts.sizeは「絵文字として見えるサイズ」の指定。アイコン画像側は見た目をそろえるため
 // 内部で拡大して描画する。
 // opts.hour（JSTの0〜23）を渡すと、夜間アイコンが定義されている天気（現状は「晴れ」のみ）を
@@ -147,9 +147,10 @@ function weatherWindowIcons(hourlyNames) {
     if (!name) return;
     if (isMeteorWeather(name)) hasMeteor = true;
     else if (isRainbowWeather(name)) hasRainbow = true;
-    else if (weatherDexCategory(name) === "雨") hasRain = true;
+    // 雪はdexCategory上「雨」なので、雨の判定より先に見る（先に雨で判定すると雪の日が雨アイコンになる）
     else if (name === "大雪" || name === "豪雪") hasHeavySnow = true;
     else if (name === "弱い雪") hasLightSnow = true;
+    else if (weatherDexCategory(name) === "雨") hasRain = true;
   });
   if (hasMeteor) return hasRain ? ["雨", "流星雨"] : ["流星雨"];
   if (hasRainbow) return ["虹"];
