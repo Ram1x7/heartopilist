@@ -194,3 +194,16 @@ node --test tests/hatopi-store.test.mjs
 - キャッシュの名前を `hatopi-v2.636.0` に上げた（古いキャッシュは今までどおり消える。キャッシュは表示を速くするためのもので、記録ではない）
 - Service Worker は localStorage に触れられないので、記録には影響しない（`service-worker-check.js` で、登録の前後で保存の中身が変わらないことも確かめた）
 - 確かめたこと：どちらのファイルが登録されても、通知のしくみとキャッシュの両方が入っている／Firebase を読みこめないときもキャッシュは動く
+
+## 料理の認証マスター計算（foods.html の「認証マスター計算」を新UIへ）
+
+図鑑の「料理」を開くと、検索のらんの下に「認証マスター計算」のボタンが出る。中身は今の foods.html と同じ。
+
+- 計算は `js/food-auth-calc.js` と同じ（素材の「×2」の数え方、同じ素材の合算、「〜ならなんでもOK」の手入力、別の料理を素材にしているときの分解）
+- 保存名・保存の形も同じ（`food_material_inventory`・`food_auth_calc_state`・`food_auth_calc_breakdown`・`food_auth_calc_freeform`）。今のページで入れた所持数・作成済み数がそのまま出て、新しい画面で入れた値は今のページでもそのまま出る
+- 文言は今の `locales` の `food_calc_*` を使う（6言語）。訳が空の文言は、今のページと同じく何も出さない（英語の「個」など）
+
+### 確かめたこと
+
+- `new-ui/tests/food-auth-calc-same-check.js`：今の `js/food-auth-calc.js` と新しい画面の計算を、全234品×作成済み数5通り×在庫・分解・手入力6通り（7,020通り）で比べて、すべて同じ。書きこむ中身も同じ
+- `new-ui/tests/food-auth-calc-ui-check.js`：今のページの値が新しい画面に出る／新しい画面で入れた値が今のページに出る／英語で表示できる

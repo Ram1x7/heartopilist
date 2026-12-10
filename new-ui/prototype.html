@@ -399,6 +399,35 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .up-body{ font-size:13px; line-height:1.75; color:var(--ink); }
 .up-link{ display:block; margin:12px 0; font-size:12.5px; font-weight:700; color:var(--acc); text-decoration:none; }
 .up-close{ width:100%; }
+.fac-open{ display:inline-flex; align-items:center; gap:6px; margin:8px 0 2px; height:36px; padding:0 14px; border-radius:999px; border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.fac-open svg{ width:17px; height:17px; color:var(--gold, #c9952b); }
+.fac-label{ display:block; font-size:12px; font-weight:700; color:var(--ink2); margin:10px 0 4px; }
+.fac-select, .fac-input{ width:100%; height:40px; border-radius:10px; border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink); font:inherit; font-size:14px; padding:0 10px; box-sizing:border-box; }
+.fac-progress{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 6px; }
+.fac-progress > div{ background:var(--paper2); border-radius:var(--rb); padding:10px; text-align:center; }
+.fac-progress b{ font-size:22px; color:var(--ink); }
+.fac-progress .rem b{ color:var(--acc); }
+.fac-progress small{ font-size:12px; margin-left:2px; color:var(--ink2); }
+.fac-plabel{ display:block; font-size:11.5px; font-weight:700; color:var(--ink2); }
+.fac-sec{ font-size:13px; font-weight:800; color:var(--ink); margin:16px 0 6px; }
+.fac-row, .fac-srow{ display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--card-b); }
+.fac-row .fac-input{ width:88px; flex-shrink:0; text-align:right; }
+.fac-img{ width:36px; height:36px; flex-shrink:0; object-fit:contain; border-radius:8px; background:var(--paper2); display:inline-block; }
+.fac-img.sm{ width:28px; height:28px; }
+.fac-name{ flex:1; min-width:0; font-size:13px; color:var(--ink); line-height:1.4; }
+.fac-name small{ display:block; font-size:11.5px; color:var(--ink2); }
+.fac-tag{ flex-shrink:0; font-size:12px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+.fac-tag.short{ background:color-mix(in srgb, var(--acc) 14%, transparent); color:var(--acc); }
+.fac-tag.ok{ background:var(--paper2); color:var(--ink2); }
+.fac-srow.ok .fac-name{ opacity:.7; }
+.fac-item{ margin-bottom:4px; }
+.fac-toggle{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink2); margin:6px 0 2px 44px; cursor:pointer; }
+.fac-bd{ margin:4px 0 8px 44px; padding:6px 10px; border-radius:var(--rb); background:var(--paper2); }
+.fac-bd .fac-srow{ border-bottom-color:transparent; }
+.fac-free{ display:grid; grid-template-columns:1fr 64px 64px 32px; gap:6px; margin:6px 0; }
+.fac-free .fac-input{ height:34px; font-size:13px; padding:0 6px; }
+.fac-del{ height:34px; border:none; border-radius:8px; background:var(--paper); color:var(--ink2); cursor:pointer; }
+.fac-add{ margin:4px 0; height:32px; padding:0 12px; border-radius:999px; border:1.5px dashed var(--card-b); background:transparent; color:var(--ink); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
 .cm-maplink{ display:inline-flex; align-items:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--acc); text-decoration:none; vertical-align:middle; white-space:nowrap; }
 .cm-price{ width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
 .cm-price th{ background:var(--paper2); color:var(--ink2); padding:6px; font-weight:500; font-size:12px; }
@@ -1538,9 +1567,9 @@ var LANG = detectLang();
 // 翻訳は起動のときに読みこみ済み（window.HATOPI_ASSET["i18n-<言語>"]）
 var I18N = (function(){ var a = window.HATOPI_ASSET && window.HATOPI_ASSET["i18n-" + LANG]; return (a && a.data && a.data.t) ? a.data : { t:{}, d:{} }; })();
 function T(key, ja, vars){
-  // 新UIの文言（nu_・ja:）は、訳が空でもそのまま使う（英語の「あと」など、その言語では何も出さない部分があるため）
+  // 訳が空のときも、そのまま使う（英語の「個」「あと」など、その言語では何も出さない部分があるため。本サイト js/i18n.js の t() と同じ）
   var v = (LANG && LANG !== "ja" && I18N) ? I18N.t[key] : null;
-  var t = (v != null && (v !== "" || /^(nu_|ja:)/.test(key))) ? v : ja;
+  var t = (v != null) ? v : ja;
   if(vars) Object.keys(vars).forEach(function(k){ t = String(t).split("{" + k + "}").join(vars[k]); });
   return t;
 }
@@ -1877,6 +1906,7 @@ function gardenNotifAllowed(item){ return !((item.isEvent || item.season || item
 function fmtGrowTime(min){ if(min < 60) return T("nu_fmt_m", "{m}分", {m:min}); var h = Math.floor(min / 60), m = min % 60; return m ? T("nu_fmt_hm", "{h}時間 {m}分", {h:h, m:m}) : T("nu_fmt_h", "{h}時間", {h:h}); }
 function fmtClock(sec){ var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60; return (h > 0 ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
 function fmtClockTime(ts){ var d = new Date(ts); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function trophyIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1"/><path d="M12 13v3M9 20h6M10 16h4l1 4H9z"/></svg>'; }
 function bellIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'; }
 function sproutIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 12c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>'; }
 function checkMiniIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'; }
@@ -2694,6 +2724,177 @@ function renderBugTimerWidget(show){
   bugTimerInterval = setInterval(draw, 100);
 }
 
+/* ---------- 認証マスター計算（本サイト js/food-auth-calc.js と foods.html の「認証マスター計算」と同じ） ----------
+   計算のしかた・保存名・保存の形は今と同じなので、今のページで入れた所持数や作成済み数がそのまま出る。
+   food_material_inventory：{ 素材の文字列: 所持数 }（どの料理でも共通）
+   food_auth_calc_state：{ foodName, madeCount }
+   food_auth_calc_breakdown：{ 料理名::素材の文字列: true/false }（分解して計算）
+   food_auth_calc_freeform：{ 料理名::素材の文字列: [{ name, qty, have }] }（「〜ならなんでもOK」を分解したときの手入力） */
+var FOOD_INVENTORY_KEY  = "food_material_inventory";
+var FOOD_CALC_STATE_KEY = "food_auth_calc_state";
+var FOOD_BREAKDOWN_KEY  = "food_auth_calc_breakdown";
+var FOOD_FREEFORM_KEY   = "food_auth_calc_freeform";
+function facRead(k){ try{ var v = JSON.parse(localStorage.getItem(k) || "{}"); return (v && typeof v === "object") ? v : {}; }catch(e){ return {}; } }
+function facWrite(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+// "コーヒー豆×2(@50×2)" → { key: 元の文字列, name: "コーヒー豆(@50×2)", qty: 2 }／"" → null
+function parseMaterialEntry(raw){
+  if(!raw) return null;
+  var m = raw.match(/^(.*?)×(\d+)(\(.*\))?$/);
+  if(m) return { key: raw, name: m[1] + (m[3] || ""), qty: parseInt(m[2], 10) };
+  return { key: raw, name: raw, qty: 1 };
+}
+// 同じ素材が2つの枠にあるときは数を足す
+function getAggregatedMaterials(food){
+  var agg = {}, order = [];
+  (food.materials || []).forEach(function(raw){
+    var x = parseMaterialEntry(raw); if(!x) return;
+    if(!agg[x.key]){ agg[x.key] = { name: x.name, qty: 0 }; order.push(x.key); }
+    agg[x.key].qty += x.qty;
+  });
+  return { agg: agg, order: order };
+}
+function facMatImages(food){
+  var map = {};
+  (food.materials || []).forEach(function(raw, i){ if(!raw) return; var im = food.materials_image && food.materials_image[i]; if(im) map[raw] = imgSrc(im) || null; });
+  return map;
+}
+function getInventoryQty(key){ var inv = facRead(FOOD_INVENTORY_KEY); return inv[key] != null ? inv[key] : 0; }
+function setInventoryQty(key, qty){ var inv = facRead(FOOD_INVENTORY_KEY); inv[key] = Math.max(0, Math.floor(qty) || 0); facWrite(FOOD_INVENTORY_KEY, inv); }
+function isBreakdownOn(foodName, key){ return !!facRead(FOOD_BREAKDOWN_KEY)[foodName + "::" + key]; }
+function setBreakdownOn(foodName, key, on){ var st = facRead(FOOD_BREAKDOWN_KEY); st[foodName + "::" + key] = !!on; facWrite(FOOD_BREAKDOWN_KEY, st); }
+function getFreeformParts(foodName, key){ return facRead(FOOD_FREEFORM_KEY)[foodName + "::" + key] || []; }
+function setFreeformParts(foodName, key, parts){ var st = facRead(FOOD_FREEFORM_KEY); st[foodName + "::" + key] = parts; facWrite(FOOD_FREEFORM_KEY, st); }
+function isFreeCategoryMaterial(name){ return typeof name === "string" && name.indexOf("なんでもOK") !== -1; }
+// 素材の名前が別の料理の名前と同じなら、その料理のレシピで分解できる（括弧の価格の書き方は外して、完全一致で探す）
+function findRecipeForMaterial(name){
+  if(!name) return null;
+  var bare = name.replace(/[（(].*?[）)]/g, "").trim(), foods = CATALOG.food || [];
+  return foods.filter(function(f){ return f.name === name; })[0] || foods.filter(function(f){ return f.name === bare; })[0] || null;
+}
+function getAuthTargetFoods(){ return (CATALOG.food || []).filter(function(f){ return typeof f.authTarget === "number" && f.authTarget > 0; }); }
+function calcBreakdownForMaterial(foodName, key, name, need){
+  if(isFreeCategoryMaterial(name)){
+    return { isFreeform: true, recipe: null, parts: getFreeformParts(foodName, key).map(function(x, i){
+      return { index: i, name: x.name || "", qty: Math.max(0, Math.floor(x.qty) || 0), have: Math.max(0, Math.floor(x.have) || 0) };
+    }) };
+  }
+  var recipe = findRecipeForMaterial(name);
+  if(!recipe) return { isFreeform: false, parts: [], recipe: null };
+  var a = getAggregatedMaterials(recipe), imgs = facMatImages(recipe);
+  return { isFreeform: false, recipe: recipe, parts: a.order.map(function(k){
+    var partNeed = need * a.agg[k].qty, have = getInventoryQty(k);
+    return { key: k, name: a.agg[k].name, image: imgs[k] || null, perDish: a.agg[k].qty, need: partNeed, have: have, short: Math.max(0, partNeed - have) };
+  }) };
+}
+function calcAuthProgress(food, madeCount){
+  var target = food.authTarget || 0, made = Math.max(0, Math.floor(madeCount) || 0), remaining = Math.max(0, target - made);
+  var a = getAggregatedMaterials(food), imgs = facMatImages(food);
+  return { target: target, made: made, remaining: remaining, materials: a.order.map(function(k){
+    var name = a.agg[k].name, qty = a.agg[k].qty, need = remaining * qty, have = getInventoryQty(k), short = Math.max(0, need - have);
+    var free = isFreeCategoryMaterial(name), recipe = free ? null : findRecipeForMaterial(name);
+    var avail = free || !!recipe, on = avail && isBreakdownOn(food.name, k);
+    return { key: k, name: name, image: imgs[k] || null, perDish: qty, need: need, have: have, short: short,
+      breakdownAvailable: avail, breakdownOn: on, breakdown: on ? calcBreakdownForMaterial(food.name, k, name, short) : null };
+  }) };
+}
+// ── 画面 ──
+function facImg(src, cls){ return src ? '<img class="'+cls+'" src="'+src+'" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="'+cls+'"></span>'; }
+function facNum(n){ return Number(n || 0).toLocaleString(); }
+function facShortTag(short){
+  return short <= 0 ? '<span class="fac-tag ok">'+T("food_calc_enough_label", "充足")+'</span>' : '<span class="fac-tag short">'+T("food_calc_short_label", "あと")+facNum(short)+'</span>';
+}
+function openAuthCalc(){
+  document.getElementById("infoHeadLabel").textContent = T("food_calc_title", "認証マスター計算");
+  renderAuthCalc();
+  openSheet(document.getElementById("infoSheet"));
+}
+function renderAuthCalc(){
+  var body = document.getElementById("infoBody");
+  var targets = getAuthTargetFoods(), state = facRead(FOOD_CALC_STATE_KEY);
+  if(!targets.length){ body.innerHTML = '<p class="badge-note">'+T("food_calc_no_target", "現在、認証マスターの目標数が設定されている料理がありません。")+'</p>'; return; }
+  var food = targets.filter(function(f){ return f.name === state.foodName; })[0] || targets[0];
+  var made = (state.foodName === food.name && state.madeCount != null) ? state.madeCount : 0;
+  body.innerHTML =
+      '<label class="fac-label" for="facFood">'+T("food_calc_select_label", "料理")+'</label>'
+    + '<select class="fac-select" id="facFood">'+targets.map(function(f){ return '<option value="'+escHTML(f.name)+'"'+(f.id === food.id ? " selected" : "")+'>'+escHTML(NM(f))+'</option>'; }).join("")+'</select>'
+    + '<label class="fac-label" for="facMade">'+T("food_calc_made_label", "現在作成済み")+'</label>'
+    + '<input class="fac-input" id="facMade" type="number" min="0" inputmode="numeric" value="'+made+'">'
+    + '<div id="facResult"></div>';
+  document.getElementById("facFood").addEventListener("change", function(e){ facWrite(FOOD_CALC_STATE_KEY, { foodName: e.target.value, madeCount: 0 }); renderAuthCalc(); });
+  document.getElementById("facMade").addEventListener("input", function(e){
+    var v = parseInt(e.target.value, 10) || 0;
+    facWrite(FOOD_CALC_STATE_KEY, { foodName: food.name, madeCount: v });
+    renderAuthCalcResult(food, v);
+  });
+  renderAuthCalcResult(food, made);
+}
+function renderAuthCalcResult(food, made){
+  var area = document.getElementById("facResult"); if(!area) return;
+  var r = calcAuthProgress(food, made);
+  var prog = '<div class="fac-progress">'
+    + '<div><span class="fac-plabel">'+T("food_calc_target_label", "認証マスター")+'</span><b class="num">'+facNum(r.target)+'</b><small>'+T("food_calc_dish_unit", "個")+'</small></div>'
+    + '<div class="rem"><span class="fac-plabel">'+T("food_calc_remaining_label", "残り")+'</span><b class="num">'+facNum(r.remaining)+'</b><small>'+T("food_calc_dish_unit", "個")+'</small></div>'
+    + '</div>';
+  if(!r.materials.length){ area.innerHTML = prog + '<p class="badge-note">'+T("food_calc_no_materials", "この料理には計算対象の素材がありません。")+'</p>'; return; }
+  area.innerHTML = prog
+    + '<div class="fac-sec">'+T("food_calc_inventory_title", "所持素材数")+'</div>'
+    + r.materials.map(function(m){
+        return '<div class="fac-row">'+facImg(m.image, "fac-img")+'<span class="fac-name">'+escHTML(m.name)+'</span>'
+          + '<input class="fac-input fac-have" type="number" min="0" inputmode="numeric" data-mat="'+encodeURIComponent(m.key)+'" value="'+m.have+'" aria-label="'+escHTML(m.name)+' '+T("food_calc_have_label", "所持")+'"></div>';
+      }).join("")
+    + '<div class="fac-sec">'+T("food_calc_shortage_title", "不足素材")+'</div>'
+    + '<div id="facShort"></div>';
+  area.querySelectorAll(".fac-have").forEach(function(inp){
+    inp.addEventListener("input", function(e){ setInventoryQty(decodeURIComponent(e.target.getAttribute("data-mat")), parseInt(e.target.value, 10) || 0); refreshAuthCalcShort(food); });
+  });
+  refreshAuthCalcShort(food);
+}
+function refreshAuthCalcShort(food){
+  var list = document.getElementById("facShort"); if(!list) return;
+  var mi = document.getElementById("facMade"), made = mi ? (parseInt(mi.value, 10) || 0) : 0;
+  var r = calcAuthProgress(food, made);
+  list.innerHTML = r.materials.map(function(m){
+    var bd = "";
+    if(m.breakdownOn && m.breakdown){
+      if(m.breakdown.isFreeform){
+        bd = '<div class="fac-bd">' + m.breakdown.parts.map(function(x){
+          var mk = encodeURIComponent(m.key);
+          return '<div class="fac-free" data-idx="'+x.index+'">'
+            + '<input class="fac-input" type="text" data-mat="'+mk+'" data-field="name" placeholder="'+T("food_calc_freeform_name_placeholder", "素材名")+'" value="'+escHTML(x.name)+'">'
+            + '<input class="fac-input" type="number" min="0" inputmode="numeric" data-mat="'+mk+'" data-field="qty" placeholder="'+T("food_calc_freeform_qty_placeholder", "個数/1個")+'" value="'+x.qty+'">'
+            + '<input class="fac-input" type="number" min="0" inputmode="numeric" data-mat="'+mk+'" data-field="have" placeholder="'+T("food_calc_freeform_have_placeholder", "所持")+'" value="'+x.have+'">'
+            + '<button type="button" class="fac-del" data-mat="'+mk+'" data-del="'+x.index+'" aria-label="'+T("nu_b473ce38df", "閉じる")+'">✕</button></div>';
+        }).join("") + '<button type="button" class="fac-add" data-mat="'+encodeURIComponent(m.key)+'">＋ '+T("food_calc_freeform_add", "素材を追加")+'</button></div>';
+      } else if(m.breakdown.parts.length){
+        bd = '<div class="fac-bd">' + m.breakdown.parts.map(function(x){
+          return '<div class="fac-srow'+(x.short <= 0 ? " ok" : "")+'">'+facImg(x.image, "fac-img sm")+'<span class="fac-name">'+escHTML(x.name)
+            + '<small>'+T("food_calc_need_label", "必要")+facNum(x.need)+'　'+T("food_calc_have_label", "所持")+facNum(x.have)+'</small></span>'+facShortTag(x.short)+'</div>';
+        }).join("") + '</div>';
+      } else bd = '<div class="fac-bd"><p class="badge-note">'+T("food_calc_breakdown_no_recipe", "レシピが見つかりませんでした")+'</p></div>';
+    }
+    return '<div class="fac-item">'
+      + '<div class="fac-srow'+(m.short <= 0 ? " ok" : "")+'">'+facImg(m.image, "fac-img")+'<span class="fac-name">'+escHTML(m.name)
+      +   '<small>'+T("food_calc_need_label", "必要")+facNum(m.need)+'　'+T("food_calc_have_label", "所持")+facNum(m.have)+'</small></span>'+facShortTag(m.short)+'</div>'
+      + (m.breakdownAvailable ? '<label class="fac-toggle"><input type="checkbox" data-bd="'+encodeURIComponent(m.key)+'"'+(m.breakdownOn ? " checked" : "")+'><span>'+T("food_calc_breakdown_label", "分解して計算")+'</span></label>' : '')
+      + bd + '</div>';
+  }).join("");
+  list.querySelectorAll("[data-bd]").forEach(function(cb){ cb.addEventListener("change", function(e){ setBreakdownOn(food.name, decodeURIComponent(e.target.getAttribute("data-bd")), e.target.checked); refreshAuthCalcShort(food); }); });
+  list.querySelectorAll(".fac-free [data-field]").forEach(function(inp){
+    inp.addEventListener("input", function(e){
+      var key = decodeURIComponent(e.target.getAttribute("data-mat")), field = e.target.getAttribute("data-field");
+      var idx = parseInt(e.target.closest(".fac-free").getAttribute("data-idx"), 10);
+      var parts = getFreeformParts(food.name, key);
+      if(!parts[idx]) parts[idx] = { name: "", qty: 0, have: 0 };
+      if(field === "name") parts[idx].name = e.target.value; else parts[idx][field] = parseInt(e.target.value, 10) || 0;
+      setFreeformParts(food.name, key, parts);
+      // 名前の入力中は書きなおさない（入力の場所がずれないように。今のページと同じ）
+      if(field !== "name") refreshAuthCalcShort(food);
+    });
+  });
+  list.querySelectorAll(".fac-add").forEach(function(b){ b.addEventListener("click", function(){ var key = decodeURIComponent(b.getAttribute("data-mat")), parts = getFreeformParts(food.name, key); parts.push({ name: "", qty: 0, have: 0 }); setFreeformParts(food.name, key, parts); refreshAuthCalcShort(food); }); });
+  list.querySelectorAll(".fac-del").forEach(function(b){ b.addEventListener("click", function(){ var key = decodeURIComponent(b.getAttribute("data-mat")), parts = getFreeformParts(food.name, key); parts.splice(parseInt(b.getAttribute("data-del"), 10), 1); setFreeformParts(food.name, key, parts); refreshAuthCalcShort(food); }); });
+}
+
 /* ---------- 図鑑ページ（生き物＋料理・園芸・雪像・砂像・かぼちゃ・貝殻を統一） ---------- */
 var zukanCat = "fish";
 var filters = { location: null, q: "", uncomp: false, unauth: false, sort: "book" };
@@ -2738,6 +2939,7 @@ function renderZukan(){
   +       '<label class="searchbox">'+searchIcon()+'<input type="search" id="zukanSearch" placeholder="'+CATALOG_META[zukanCat].search+('" aria-label="'+T("nu_search",'検索')+'" value="')+filters.q+'"></label>'
   +       '<button class="fbtn" id="openFilter">'+filterIcon()+('<span>'+T("nu_c32b481d2a",'絞り込み')+'</span>')+(zukanActiveFilterCount()?'<span class="fbadge">'+zukanActiveFilterCount()+'</span>':'')+'</button>'
   +     '</div>'
+  +     (zukanCat === "food" ? '<button type="button" class="fac-open" id="openAuthCalc">'+trophyIcon()+'<span>'+T("food_calc_open", "認証マスター計算")+'</span></button>' : '')
   +     '<div class="factive" id="zukanChips">'+renderActiveChips()+'</div>'
   +     ('<div class="metarow"><span><b class="num" id="zukanCount">0</b> '+T("nu_fed3e1986a",'件')+'</span>')
   +       ('<select aria-label="'+T("nu_a4d05dbf9f",'並び替え')+'" id="zukanSort"><option value="book">'+T("nu_c69c79ad18",'図鑑番号順')+'</option><option value="level">'+T("nu_97d1f07185",'レベル順')+'</option><option value="price">'+T("nu_46c9c59f48",'売値順')+'</option></select></div>')
@@ -2747,6 +2949,7 @@ function renderZukan(){
   + '</div>';
   document.getElementById("page").innerHTML = html;
   document.getElementById("zukanSort").value = filters.sort;
+  var facBtn = document.getElementById("openAuthCalc"); if(facBtn) facBtn.addEventListener("click", openAuthCalc);
 
   var grid = document.getElementById("fishGrid");
   var endedBox = document.getElementById("zukanEnded");
