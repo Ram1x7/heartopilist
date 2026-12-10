@@ -97,11 +97,12 @@
   };
 
   // ── 図鑑の記録（★5＝comp、認証マスター＝auth） ──
-  // カテゴリごとに、保存先と「何をキーにするか」が今のページで違うので、ここでそろえる
+  // カテゴリごとに保存先が違うので、ここでそろえる。どれも今のページと同じく id（fish_1・food_1・crop_1 など）をキーにする。
+  // （料理・園芸も、今の foods.html・garden.html が名前キーから id キーへ移している）
   var CREATURE_CATS = ["fish", "bug", "bird", "sand", "snow", "shell", "kabotya"];
   function recordPlace(catKey) {
-    if (catKey === "food") return { comp: KEYS.foodComp, auth: KEYS.foodAuth, by: "name" };
-    if (catKey === "crop" || catKey === "flower") return { comp: KEYS.gardenComp, auth: KEYS.gardenAuth, by: "name" };
+    if (catKey === "food") return { comp: KEYS.foodComp, auth: KEYS.foodAuth, by: "id" };
+    if (catKey === "crop" || catKey === "flower") return { comp: KEYS.gardenComp, auth: KEYS.gardenAuth, by: "id" };
     if (CREATURE_CATS.indexOf(catKey) !== -1) return { comp: KEYS.creatureComp, auth: KEYS.creatureAuth, by: "id" };
     return null;
   }
@@ -111,7 +112,7 @@
     if (!place || !item) return { comp: false, auth: false };
     var k = itemKey(place, item);
     var comp = readJSON(place.comp, {}), auth = readJSON(place.auth, {});
-    // 図鑑の生き物は、昔の名前キーの記録が残っていても読めるようにする（今のページの移行処理と同じ考え方）
+    // 昔の名前キーの記録が残っていても読めるようにする（今のページの移行処理と同じ考え方）
     var c = comp[k], a = auth[k];
     if (place.by === "id" && item.name) {
       if (c === undefined) c = comp[item.name];
@@ -127,18 +128,39 @@
     if (patch && "auth" in patch) setInMap(place.auth, k, patch.auth ? true : null);
     return true;
   }
-  // 今のページ（index.html）の migrateCheckedAuthDataToIds と同じ：名前キーの記録を id キーへ移す
-  function migrateCreatureNameKeys(creatures) {
-    var comp = readJSON(KEYS.creatureComp, {}), auth = readJSON(KEYS.creatureAuth, {});
+  // 名前キーの記録を id キーへ移す（id の記録がまだ無いものだけ。今のページの移行処理と同じ）
+  function migrateNameKeys(compKey, authKey, items) {
+    var comp = readJSON(compKey, {}), auth = readJSON(authKey, {});
     var cChanged = false, aChanged = false;
-    (creatures || []).forEach(function (c) {
+    (items || []).forEach(function (c) {
       if (!c || !c.id || !c.name) return;
       if (comp[c.id] === undefined && comp[c.name] !== undefined) { comp[c.id] = comp[c.name]; delete comp[c.name]; cChanged = true; }
       if (auth[c.id] === undefined && auth[c.name] !== undefined) { auth[c.id] = auth[c.name]; delete auth[c.name]; aChanged = true; }
     });
-    if (cChanged) writeJSON(KEYS.creatureComp, comp);
-    if (aChanged) writeJSON(KEYS.creatureAuth, auth);
+    if (cChanged) writeJSON(compKey, comp);
+    if (aChanged) writeJSON(authKey, auth);
     return cChanged || aChanged;
+  }
+  // index.html の migrateCheckedAuthDataToIds と同じ
+  function migrateCreatureNameKeys(creatures) { return migrateNameKeys(KEYS.creatureComp, KEYS.creatureAuth, creatures); }
+  // foods.html の migrateFoodDataToIds と同じ
+  function migrateFoodNameKeys(foods) { return migrateNameKeys(KEYS.foodComp, KEYS.foodAuth, foods); }
+  // garden.html の migrateGardenAuthData → migrateGardenDataToIds と同じ順に行う
+  function migrateGardenKeys(crops, flowers) {
+    var items = [].concat(crops || [], flowers || []);
+    var changed = false;
+    // 以前は園芸の認証も図鑑と同じ authData に入れていた。garden_auth がまだ無ければ、園芸の名前の分だけを移す
+    if (readRaw(KEYS.gardenAuth) === null) {
+      var shared = readJSON(KEYS.creatureAuth, {}), names = {}, gardenAuth = {}, touched = false;
+      items.forEach(function (it) { if (it && it.name) names[it.name] = true; });
+      Object.keys(shared).forEach(function (name) {
+        if (names[name]) { gardenAuth[name] = shared[name]; delete shared[name]; touched = true; }
+      });
+      writeJSON(KEYS.gardenAuth, gardenAuth);
+      if (touched) writeJSON(KEYS.creatureAuth, shared);
+      changed = true;
+    }
+    return migrateNameKeys(KEYS.gardenComp, KEYS.gardenAuth, items) || changed;
   }
 
   // ── オン/オフだけの記録（実績・商店・オーダートレンド・ギフトコード） ──
@@ -186,7 +208,35 @@
       });
     },
     clearFood: function (petId, type, foodId) { return removeRaw(petFoodKey(petId, type, foodId)); },
-    foodKey: petFoodKey
+    foodKey: petFoodKey,
+    migratedKey: function (petId, type) { return "pet_" + petId + "_" + type + "_migrated_v2"; },
+    // pet.html の migrateLegacyFoodKeys と同じ：昔の「pet_{id}_{種類}_{エサの並び順}」を「pet_{id}_{種類}_food_{エサのid}」へ移す。
+    // ペットごとに一度だけ（pet_{id}_{種類}_migrated_v2）。foodsFor(pet) は今と同じ並びのエサの一覧（dogFoods／catFoods）
+    migrateLegacyFoodKeys: function (foodsFor) {
+      var changed = false;
+      pets.list().forEach(function (pet) {
+        var flagKey = pets.migratedKey(pet.id, pet.type);
+        if (readRaw(flagKey) === "1") return;
+        var foods = foodsFor(pet) || [];
+        var prefix = "pet_" + pet.id + "_" + pet.type + "_";
+        storageKeys().forEach(function (key) {
+          if (key.indexOf(prefix) !== 0) return;
+          var rest = key.slice(prefix.length);
+          if (!/^\d+$/.test(rest)) return;
+          var food = foods[parseInt(rest, 10)];
+          if (food) {
+            var newKey = petFoodKey(pet.id, pet.type, food.id);
+            if (readRaw(newKey) === null) writeRaw(newKey, readRaw(key));
+          }
+          // 移したあと（あるいは移し先が無いとき）は古いキーを消す（今のページと同じ）
+          removeRaw(key);
+          changed = true;
+        });
+        writeRaw(flagKey, "1");
+        changed = true;
+      });
+      return changed;
+    }
   };
 
   // ── 園芸の収穫通知（端末側の表示用。通知そのものはサーバーへ登録する） ──
@@ -296,6 +346,8 @@
     getRecord: getRecord,
     setRecord: setRecord,
     migrateCreatureNameKeys: migrateCreatureNameKeys,
+    migrateFoodNameKeys: migrateFoodNameKeys,
+    migrateGardenKeys: migrateGardenKeys,
     achievements: achievements,
     shop: shop,
     orderTrend: orderTrend,

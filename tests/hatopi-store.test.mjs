@@ -50,15 +50,101 @@ test('昔の名前キーの記録も読めて、idキーへ移せる', () => {
   assert.deepEqual(JSON.parse(storage.getItem('checkedData')), { fish_1: true });
 });
 
-test('料理は food_checked / food_auth、園芸は garden_checked / garden_auth に名前キーで保存する', () => {
+test('料理は food_checked / food_auth、園芸は garden_checked / garden_auth に、今のページと同じく id キーで保存する', () => {
   const { S, storage } = load({});
   S.setRecord('food', { id: 'food_1', name: '田園サラダ' }, { comp: true, auth: true });
-  assert.deepEqual(JSON.parse(storage.getItem('food_checked')), { '田園サラダ': true });
-  assert.deepEqual(JSON.parse(storage.getItem('food_auth')), { '田園サラダ': true });
+  assert.deepEqual(JSON.parse(storage.getItem('food_checked')), { food_1: true });
+  assert.deepEqual(JSON.parse(storage.getItem('food_auth')), { food_1: true });
   S.setRecord('crop', { id: 'crop_1', name: '稲' }, { comp: true });
   S.setRecord('flower', { id: 'flower_1', name: 'バラ' }, { auth: true });
-  assert.deepEqual(JSON.parse(storage.getItem('garden_checked')), { '稲': true });
-  assert.deepEqual(JSON.parse(storage.getItem('garden_auth')), { 'バラ': true });
+  assert.deepEqual(JSON.parse(storage.getItem('garden_checked')), { crop_1: true });
+  assert.deepEqual(JSON.parse(storage.getItem('garden_auth')), { flower_1: true });
+});
+
+test('料理・園芸の昔の名前キーの記録も読める', () => {
+  const { S } = load({ food_checked: '{"田園サラダ":true}', garden_auth: '{"バラ":true}' });
+  assert.equal(S.getRecord('food', { id: 'food_1', name: '田園サラダ' }).comp, true);
+  assert.equal(S.getRecord('flower', { id: 'flower_1', name: 'バラ' }).auth, true);
+});
+
+// ── 今のページの移行処理を、そのまま動かして結果を比べる ──
+// （新しい画面に切りかえても、今のページで開いたときと同じ形・同じ中身の記録になることを確かめる）
+function dataCtx() {
+  const c = vm.createContext({});
+  for (const f of ['fish', 'bugs', 'birds', 'sand', 'snow', 'shell', 'kabotya', 'foods', 'crops', 'flowers', 'dogs', 'cats']) {
+    vm.runInContext(src(`js/data-${f}.js`).replace(/^(const|let) /mg, 'var '), c);
+  }
+  return c;
+}
+// ページのソースから、名前の付いた関数（または即時実行の関数）の部分だけを取り出す
+function cut(source, marker) {
+  const at = source.indexOf(marker);
+  assert.ok(at !== -1, `${marker} が見つかる`);
+  let start = source.lastIndexOf('\n', at) + 1, depth = 0, i = source.indexOf('{', at);
+  for (; i < source.length; i++) { if (source[i] === '{') depth++; else if (source[i] === '}' && --depth === 0) break; }
+  let end = i + 1;
+  if (source.slice(end, end + 4) === ')();') end += 4;
+  return source.slice(start, end);
+}
+// Object.keys(localStorage) が使える、今のブラウザに近い localStorage の代わり
+function browserStorage(initial) {
+  const st = {};
+  Object.defineProperties(st, {
+    getItem: { value: k => (Object.prototype.hasOwnProperty.call(st, k) ? st[k] : null) },
+    setItem: { value: (k, v) => { st[k] = String(v); } },
+    removeItem: { value: k => { delete st[k]; } },
+    key: { value: i => Object.keys(st)[i] ?? null },
+    length: { get: () => Object.keys(st).length }
+  });
+  Object.entries(initial).forEach(([k, v]) => { st[k] = v; });
+  return st;
+}
+const snapshot = st => Object.fromEntries(Object.keys(st).sort().map(k => [k, st[k]]));
+function messyRecords(d) {
+  const f = d.foodsData, cr = d.cropData, fl = d.flowerData, fi = d.fishData;
+  return {
+    checkedData: JSON.stringify({ [fi[0].id]: true, [fi[1].name]: true, [fi[2].id]: true, [fi[2].name]: false, 'もう無い名前': true }),
+    authData: JSON.stringify({ [fi[3].name]: true, [cr[0].name]: true, [fl[1].name]: true, 'その他': true }),
+    food_checked: JSON.stringify({ [f[0].id]: true, [f[1].name]: true, [f[2].id]: false, [f[2].name]: true, '消えた料理': true }),
+    food_auth: JSON.stringify({ [f[5].name]: true }),
+    garden_checked: JSON.stringify({ [cr[1].name]: true, [fl[0].id]: true, [cr[2].name]: true, [cr[2].id]: false }),
+    pets: JSON.stringify([{ id: 1, name: 'ポチ', type: 'dog' }, { id: 2, name: 'タマ', type: 'cat' }, { id: 3, name: 'もう済み', type: 'cat' }]),
+    pet_1_dog_0: '{"like":true,"dislike":false,"given":true}',
+    pet_1_dog_2: '{"like":false,"dislike":true,"given":false}',
+    [`pet_1_dog_food_${d.dogFoods[2].id}`]: '{"like":false,"dislike":false,"given":true}',
+    pet_1_dog_999: '{"like":true}',
+    pet_2_cat_5: '{"given":true}',
+    pet_3_cat_migrated_v2: '1',
+    pet_3_cat_4: '{"like":true}',
+    'petitpla-checked': '{"a":true}'
+  };
+}
+test('移行の結果が、今の index.html・foods.html・garden.html・pet.html とまったく同じ', () => {
+  const d = dataCtx();
+  const init = messyRecords(d);
+  // 今のページ
+  const old = browserStorage(init);
+  const oc = vm.createContext({ localStorage: old, JSON, Object, String, RegExp, parseInt, Set, creatures: [].concat(d.fishData, d.bugData, d.birdData, d.sandData, d.snowData, d.shellData, d.kabotyaData), foodsData: d.foodsData, cropData: d.cropData, flowerData: d.flowerData, dogFoods: d.dogFoods, catFoods: d.catFoods });
+  const main = src('js/main.js'), foods = src('foods.html'), garden = src('garden.html'), pet = src('pet.html');
+  vm.runInContext(`var checkedData = JSON.parse(localStorage.getItem("checkedData") || "{}"); var authData = JSON.parse(localStorage.getItem("authData") || "{}");\n${cut(main, 'function migrateCheckedAuthDataToIds')}\nmigrateCheckedAuthDataToIds();`, oc);
+  vm.runInContext(`(function(){ let checkedData = JSON.parse(localStorage.getItem("food_checked") || "{}"); let authData = JSON.parse(localStorage.getItem("food_auth") || "{}");\n${cut(foods, '(function migrateFoodDataToIds')}\n})();`, oc);
+  vm.runInContext(`(function(){ let checkedData = JSON.parse(localStorage.getItem("garden_checked") || "{}");\n${cut(garden, '(function migrateGardenAuthData')}\nlet authData = JSON.parse(localStorage.getItem("garden_auth") || "{}");\n${cut(garden, '(function migrateGardenDataToIds')}\n})();`, oc);
+  vm.runInContext(`(function(){ var pets = JSON.parse(localStorage.getItem("pets")); ${cut(pet, 'function foodStateKey')}\n${cut(pet, 'function getFoodsFor')}\n${cut(pet, 'function migrateLegacyFoodKeys')}\nmigrateLegacyFoodKeys(); })();`, oc);
+  // 新しい画面（同じ順に呼ぶ）
+  const { S, storage } = load(init);
+  S.migrateCreatureNameKeys([].concat(d.fishData, d.bugData, d.birdData, d.sandData, d.snowData, d.shellData, d.kabotyaData));
+  S.migrateFoodNameKeys(d.foodsData);
+  S.migrateGardenKeys(d.cropData, d.flowerData);
+  S.pets.migrateLegacyFoodKeys(p => (p.type === 'dog' ? d.dogFoods : d.catFoods));
+  const now = Object.fromEntries([...storage.map.keys()].sort().map(k => [k, storage.map.get(k)]));
+  assert.deepEqual(now, snapshot(old));
+  // 念のため：移行で消えた記録が無い（名前キー→idキーに移っただけ）
+  assert.ok(JSON.parse(now.food_checked)[d.foodsData[1].id]);
+  assert.ok(JSON.parse(now.garden_auth)[d.cropData[0].id]);
+  assert.ok(now[`pet_1_dog_food_${d.dogFoods[0].id}`]);
+  // 2回目は何も変わらない
+  S.migrateFoodNameKeys(d.foodsData); S.migrateGardenKeys(d.cropData, d.flowerData); S.pets.migrateLegacyFoodKeys(p => (p.type === 'dog' ? d.dogFoods : d.catFoods));
+  assert.deepEqual(Object.fromEntries([...storage.map.keys()].sort().map(k => [k, storage.map.get(k)])), now);
 });
 
 test('ほかの記録の値を消さずに1項目だけ書きかえる', () => {

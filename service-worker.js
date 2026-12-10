@@ -1,5 +1,31 @@
+// ── 園芸の収穫通知（Firebase Cloud Messaging） ──
+// 以前は通知用に firebase-messaging-sw.js を別に登録していたが、このファイルと同じ範囲（./）に
+// 登録されるため、ページを開くたびにどちらか一方に入れかわり、通知用でないほうになっていると
+// 収穫通知が届かないことがあった。そこで通知のしくみもこのファイルにまとめる
+// （firebase-messaging-sw.js はこのファイルを読みこむだけにしたので、どちらが登録されても同じ動きになる）。
+// ※ Service Worker は localStorage に触れられないので、記録（保存データ）には影響しない
+// Firebase を読みこめない環境（ネットワークの制限など）でも、アプリ化（下のキャッシュ）は今までどおり動くようにする
+try {
+  importScripts("https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js");
+  importScripts("https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js");
+
+  firebase.initializeApp({
+    apiKey: "AIzaSyB6aGH4BCn2NFNUMeon9LTM_ck2vKoWYFI",
+    authDomain: "heartopilist-c8b69.firebaseapp.com",
+    projectId: "heartopilist-c8b69",
+    storageBucket: "heartopilist-c8b69.firebasestorage.app",
+    messagingSenderId: "906963149499",
+    appId: "1:906963149499:web:14ab2b1bd7c079f616bf9e",
+  });
+
+  // ★ onBackgroundMessageは書かずFCMのデフォルト表示に任せる（1回だけ表示される）
+  firebase.messaging();
+} catch (err) {
+  console.warn("Firebase Messaging を読みこめませんでした:", err);
+}
+
 // キャッシュ名（更新時はバージョンを上げる）
-const CACHE_NAME = "hatopi-v2.635.0";
+const CACHE_NAME = "hatopi-v2.636.0";
 
 // キャッシュするファイル一覧
 const CACHE_FILES = [
