@@ -48,6 +48,7 @@ pets_js = open(os.path.join(asset_dir, "pets.js"), encoding="utf-8").read()
 pets = json.loads(pets_js[pets_js.index("={") + 1:pets_js.rindex("}") + 1])
 for key, uri in (pets.get("img") or {}).items():                          # images/petfoods/001.PNG
     stem = re.sub(r"\.[^./]+$", "", key)
+    if stem in table: continue   # 大きい切り抜き（new-ui/cutouts/images/petfoods）があれば、そちらを使う
     rel = stem[len("images/"):] + ".webp"
     im = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1])))
     total += save_webp(im, os.path.join(CUT_DST, rel), size=im.size[0])
