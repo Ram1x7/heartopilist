@@ -8,7 +8,7 @@
 1. **保存データの引き継ぎ**
 2. **言語の切り替え（6言語）**
 3. **サーバーの選択**
-4. ページのURL（今のURLから新しい画面へ）
+4. **ページのURL（今のURLのまま）**
 5. サーバーにつながる機能（園芸の通知・アクセス解析のオフ・アプリ化・お知らせ）
 6. データの出どころ（`js/data-*.js` を直接読む）
 7. 画像（新しい切り抜き・アイコンを `images/` へ）
@@ -109,3 +109,30 @@ node --test tests/hatopi-store.test.mjs
 - 日本の端末とニューヨークの端末で、全21ページの表示が同じ（端末の時計に左右されない）
 - 出現時間の書き方：本サイトの `formatTimeForServer` と、5サーバー×時間帯の組み合わせ全75通りで同じ
 - サーバーを切りかえると `gameServer` に保存され、時計と時刻の表示が変わる
+
+## 4. ページのURL（今のURLのまま）
+
+今のファイル名のまま、それぞれのページを新しい画面で開きます。ブックマーク・共有したリンク・検索結果・ホーム画面のアプリはそのまま使えます。
+
+| ページ | URL |
+|---|---|
+| ホーム | `./`（`index.html`） |
+| いま出現中・図鑑・アート・記録とバックアップ・お問い合わせ（ファイルが無い新しいページ） | `index.html#now` `#zukan` `#art` `#record` `#contact` |
+| 料理・園芸・ペット・実績・マップ・商店・オーダートレンド・場所動画・アプデ履歴 | `foods.html` `garden.html` `pet.html` `achievements.html` `map.html` `shop.html` `order-trend.html` `videos.html` `updates.html` |
+| 情報（イベント・ガチャ・コード・Q&A） | `events.html`・`events.html#gacha`・`codes.html`・`faq.html`（タブを切りかえるとアドレスも変わる） |
+| プライバシーポリシー・利用規約 | `legal.html`・`legal.html#terms` |
+
+- 今のURLの続き（クエリ）もそのまま使える：`map.html?loc=場所`（その場所を選んだ状態）、`map.html?embed=1`（マップだけ）、`videos.html?cat=rainbow_day`（そのカテゴリ）
+- サイトの中のページの切りかえは読みなおさない（`history.pushState`）。戻る・進むも使える。アート作成ツールなど新UIではないページへは、ふつうに移動する
+- ページの `<title>` は今の各ファイルと同じ。`<head>`（説明・OGP・canonical）は各ファイルのものを残す
+- 本サイトのファイルには `<meta name="hatopi-urls" content="real">` を入れる。これが無い試作では、今までどおり `#now` の形で動く
+
+### 確かめたこと（`new-ui/tests/url-check.js`）
+
+- 上の表の全URLを開いて、正しいページ・タイトル・下のタブの選択になる
+- タブ・タイルからの切りかえで読みなおさない／戻る・進む／切りかえたあとの読みなおし
+- 情報のタブを切りかえると、アドレスが `events.html#gacha`・`codes.html`・`faq.html` に変わる
+- `map.html?loc=` で場所が選ばれる、`?embed=1` でヘッダーが隠れる、`videos.html?cat=` でカテゴリが選ばれる
+- 「本文へ移動」（`#page`）でページが切りかわらない
+- 画面の中に `#ページ名` のリンクが残っていない
+- 試作（`#` の形）は、直す前と全21ページで文字が同じ

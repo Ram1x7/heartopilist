@@ -383,6 +383,7 @@ body::before{
 .cm-label{ color:var(--ink2); flex-shrink:0; }
 .cm-value{ font-weight:700; text-align:right; }
 .cm-value svg{ width:15px; height:15px; color:var(--gold-fill); vertical-align:-2px; margin-right:3px; }
+body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body.embed-mode .ph, body.embed-mode .bt-fab{ display:none !important; }
 .cm-maplink{ display:inline-flex; align-items:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--acc); text-decoration:none; vertical-align:middle; white-space:nowrap; }
 .cm-price{ width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
 .cm-price th{ background:var(--paper2); color:var(--ink2); padding:6px; font-weight:500; font-size:12px; }
@@ -2128,7 +2129,9 @@ function featherIcon(){ return '<svg class="spark" viewBox="0 0 24 24" fill="cur
 
 /* ---------- ヘッダーnav・タブバー描画 ---------- */
 function renderNav(){
-  var current = location.hash.replace("#","") || "home";
+  var current = routeKey();
+  if(current === "events" || current === "codes" || current === "faq") current = "info";
+  if(current === "foods" || current === "garden") current = "zukan";
   var inMore = morePages().some(function(p){ return p.hash === current; });
   document.getElementById("gnav").innerHTML = ALL_PAGES.map(function(n){
     return '<a href="#'+n.hash+'" class="'+(n.hash===current?"active":"")+'">'+n.label+'</a>';
@@ -2413,7 +2416,7 @@ function renderInfo(){
   document.getElementById("page").innerHTML = html;
   drawInfoPanel();
   document.querySelectorAll('[data-info-tab]').forEach(function(b){
-    b.addEventListener("click", function(){ infoTab = b.getAttribute("data-info-tab"); renderInfo(); });
+    b.addEventListener("click", function(){ infoTab = b.getAttribute("data-info-tab"); syncInfoURL(infoTab); renderInfo(); });
   });
 }
 function drawInfoPanel(){
@@ -2913,9 +2916,9 @@ document.addEventListener("click", function(e){
   if(c){
     var k = c.getAttribute("data-prog-cat");
     e.preventDefault();
-    if(k === "food") location.hash = "#foods";
-    else if(k === "crop" || k === "flower"){ zukanCat = k; if(location.hash === "#zukan") renderZukan(); else location.hash = "#zukan"; }
-    else { zukanCat = k; if(location.hash === "#zukan") renderZukan(); else location.hash = "#zukan"; }
+    if(k === "food") goRoute("foods");
+    else if(k === "crop" || k === "flower"){ zukanCat = k; if(routeKey() === "zukan") renderZukan(); else goRoute("zukan"); }
+    else { zukanCat = k; if(routeKey() === "zukan") renderZukan(); else goRoute("zukan"); }
   }
 });
 // ホーム「お知らせ」：有効なギフトコードと開催中のイベント・ガチャから生成
@@ -3020,7 +3023,7 @@ document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-ev-upcoming]");
   if(!a) return;
   eventStatusTab = "upcoming";
-  if(location.hash === "#events"){ e.preventDefault(); closeSheet(); ROUTES.events(); window.scrollTo(0,0); }
+  if(routeKey() === "events"){ e.preventDefault(); closeSheet(); ROUTES.events(); window.scrollTo(0,0); }
 }, true);
 function jstNowDate(){ return new Date(Date.now() + 9 * 3600000); }
 /* ---------- サーバーの選択（本サイト js/main.js の SERVERS / setServer と同じ） ----------
@@ -3438,9 +3441,9 @@ function lsSet(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }
 function escHTML(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 function withAsset(name, title, sub, render){
   document.getElementById("page").innerHTML = phBand(title[0], title[1], sub) + '<div class="wrap" id="pageBody">'+loadingHTML()+'</div>';
-  var token = location.hash;
+  var token = location.href;
   needAsset(name, function(data){
-    if(location.hash !== token) return;
+    if(location.href !== token) return;
     if(!data){ document.getElementById("pageBody").innerHTML = ('<p class="badge-note">'+T("nu_2a5e712f43",'データを読み込めませんでした。')+'</p>'); return; }
     render(data);
   });
@@ -4584,7 +4587,9 @@ function closeAreaDetailModal(){
 // マップページ
 function renderMap(){
   withAsset("map", ["World Map",T("nu_e2a586d3ae","マップ")], T("nu_a7a172ba0f","ドラッグで移動・ピンチ／ホイールで拡大縮小できます"), function(){
-    createMapView(document.getElementById("pageBody"));
+    var q = REAL_URLS ? new URLSearchParams(location.search) : null;
+    if(q && q.get("embed") === "1") document.body.classList.add("embed-mode");
+    createMapView(document.getElementById("pageBody"), q && q.get("loc") ? { loc: q.get("loc") } : undefined);
   });
 }
 
@@ -4696,7 +4701,7 @@ var HELP_NAME = { home:T("nu_56f1ebc922","ホーム"), now:T("nu_b9a83adc46","�
   achievements:T("nu_019334a9f8","実績"), shop:T("nu_db46e5bcbe","トレンド商店"), "order-trend":T("nu_4d8aa6643b","オーダートレンド"), map:T("nu_e611acc151","マップ"), videos:T("nu_95e222ad32","場所動画"), art:T("nu_61d8b1d90e","アート作成ツール"), updates:T("nu_05ae27cd45","アップデート履歴"), record:T("nu_01bee81044","記録とバックアップ") };
 var HELP_SEEN_KEY = S.UI_KEYS.helpSeen;
 function helpKey(){
-  var k = location.hash.replace("#","") || "home";
+  var k = routeKey();
   if(k === "info" || k === "codes" || k === "events" || k === "faq") k = "info/" + infoTab;
   return k;
 }
@@ -4933,25 +4938,125 @@ function renderRecord(){
 }
 
 /* ---------- ルーティング ---------- */
+/* ---------- ページのURL（本サイトの今のURLのまま） ----------
+   本サイトでは、今と同じファイル名（foods.html など）でそれぞれのページを開く。
+   ファイルが無い新しいページ（いま出現中・図鑑・アート・記録とバックアップ・お問い合わせ）は index.html#now のようにする。
+   ページの切りかえは読みなおさずに行い、アドレスだけ history.pushState で変える（戻る・進むも使える）。
+   本サイトのページには <meta name="hatopi-urls" content="real"> を入れる。無いとき（試作）は今までどおり #now の形 */
+var REAL_URLS = !!document.querySelector('meta[name="hatopi-urls"][content="real"]');
+var PAGE_FILE = { foods:"foods.html", garden:"garden.html", pet:"pet.html", achievements:"achievements.html",
+  info:"events.html", events:"events.html", codes:"codes.html", faq:"faq.html", map:"map.html", shop:"shop.html",
+  "order-trend":"order-trend.html", videos:"videos.html", updates:"updates.html", privacy:"legal.html", terms:"legal.html#terms", license:"legal.html#terms" };
+var INDEX_PAGES = { now:1, zukan:1, art:1, record:1, contact:1 };
+var FILE_PAGE = { "foods.html":"foods", "garden.html":"garden", "pet.html":"pet", "achievements.html":"achievements",
+  "events.html":"events", "codes.html":"codes", "faq.html":"faq", "map.html":"map", "shop.html":"shop",
+  "order-trend.html":"order-trend", "videos.html":"videos", "updates.html":"updates", "legal.html":"privacy" };
+// 本サイトの各ファイルの <title> と同じ（ページを切りかえたときに付けなおす）
+var PAGE_TITLE = { foods:"料理レシピ図鑑｜はとぴ図鑑", garden:"園芸図鑑｜はとぴ図鑑", pet:"ペットエサ管理｜はとぴ図鑑",
+  achievements:"実績図鑑｜はとぴ図鑑", info:"イベント情報｜はとぴ図鑑", events:"イベント情報｜はとぴ図鑑", codes:"ギフトコード一覧｜はとぴ図鑑",
+  faq:"Q&A・不具合対応状況｜はとぴ図鑑", map:"マップ｜はとぴ図鑑", shop:"トレンド商店｜はとぴ図鑑", "order-trend":"オーダーチケット｜はとぴ図鑑",
+  videos:"場所動画｜はとぴ図鑑", updates:"アップデート履歴｜はとぴ図鑑", privacy:"プライバシーポリシー・ライセンス｜はとぴ図鑑",
+  terms:"プライバシーポリシー・ライセンス｜はとぴ図鑑" };
+var INDEX_TITLE = "はとぴ図鑑｜Heartopia(ハートピアスローライフ)非公式攻略ツール集";
+var lastRouteKey = "home";
+function isRouteKey(k){ return k === "home" || !!(ROUTES && ROUTES[k]); }
+// ページのURL（リンクの href に使う）
+function routeURL(k){
+  if(!REAL_URLS) return "#" + k;
+  if(k === "home") return "./";
+  if(INDEX_PAGES[k]) return "./#" + k;
+  return PAGE_FILE[k] || "./";
+}
+// 今のアドレスから、どのページかを決める
+function routeKey(){
+  var h = location.hash.replace("#", "");
+  if(!REAL_URLS){
+    if(!h) return "home";
+    return isRouteKey(h) ? h : lastRouteKey;
+  }
+  var file = location.pathname.split("/").pop() || "index.html";
+  if(file === "index.html"){
+    if(!h) return "home";
+    return INDEX_PAGES[h] ? h : lastRouteKey;
+  }
+  if(file === "legal.html") return h === "terms" ? "terms" : "privacy";
+  return FILE_PAGE[file] || "home";
+}
+// ページを切りかえる（試作は #、本サイトはファイル名のURL）
+function goRoute(k){
+  if(!REAL_URLS){ location.hash = "#" + k; return; }
+  history.pushState(null, "", routeURL(k));
+  route();
+}
+// 本サイト：情報ページのタブを切りかえたとき、アドレスもそのタブのファイルにする（読みなおさない）
+function syncInfoURL(tab){
+  if(!REAL_URLS) return;
+  var u = { event:"events.html", gacha:"events.html#gacha", codes:"codes.html", faq:"faq.html" }[tab];
+  if(u && (location.pathname.split("/").pop() + location.hash) !== u) history.replaceState(null, "", u);
+  document.title = PAGE_TITLE[tab === "gacha" || tab === "event" ? "events" : tab] || document.title;
+}
+// #ページ名 のリンクを、本サイトのURLに書きかえる（後から足された部分も）
+function fixRouteLinks(root){
+  if(!REAL_URLS || !root || !root.querySelectorAll) return;
+  var list = root.matches && root.matches('a[href^="#"]') ? [root] : [];
+  list = list.concat(Array.prototype.slice.call(root.querySelectorAll('a[href^="#"]')));
+  list.forEach(function(a){ var k = a.getAttribute("href").slice(1); if(isRouteKey(k)) a.setAttribute("href", routeURL(k)); });
+}
+function initRealURLs(){
+  if(!REAL_URLS) return;
+  fixRouteLinks(document.body);
+  new MutationObserver(function(muts){ muts.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(n){ if(n.nodeType === 1) fixRouteLinks(n); }); }); })
+    .observe(document.body, { childList:true, subtree:true });
+  // サイトの中のページへのリンクは、読みなおさずに切りかえる
+  document.addEventListener("click", function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if(!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var u; try{ u = new URL(a.href, location.href); }catch(err){ return; }
+    if(u.origin !== location.origin) return;
+    var dir = location.pathname.replace(/[^\/]*$/, ""), file = u.pathname.slice(dir.length);
+    if(u.pathname.indexOf(dir) !== 0 || file.indexOf("/") !== -1) return;
+    if(file !== "" && file !== "index.html" && !FILE_PAGE[file]) return;   // アート作成ツールなど、新UIではないページ
+    if(u.pathname === location.pathname && u.search === location.search && u.hash && !INDEX_PAGES[u.hash.slice(1)] && u.hash !== "#gacha" && u.hash !== "#terms") return; // 同じページの中の印（#page など）
+    e.preventDefault();
+    if(u.href !== location.href) history.pushState(null, "", u.href);
+    route();
+  });
+  window.addEventListener("popstate", function(){ routeFromEvent(); });
+}
 var ROUTES = {
   now: renderNow, zukan: renderZukan, foods: renderFoods, garden: renderGarden, pet: renderPet,
   info: renderInfo, achievements: renderAchievements, codes: renderCodes, events: renderEvents,
   map: renderMap, shop: renderShop, "order-trend": renderOrderTrend, videos: function(){ videoOpenIds = null; renderVideos(); },
   art: renderArt, faq: renderFaq, updates: renderUpdates,
   privacy: renderPrivacy, terms: renderTerms, contact: renderContact, record: renderRecord,
-  license: function(){ location.replace("#terms"); }
+  license: function(){ if(REAL_URLS){ history.replaceState(null, "", routeURL("terms")); route(); } else location.replace("#terms"); }
 };
+var lastRouteHref = null;
 function route(){
-  var key = location.hash.replace("#","") || "home";
+  // #page（本文へ移動）のような、ページの中の印へのリンクでは切りかえない
+  var h = location.hash.replace("#","");
+  if(h && !isRouteKey(h) && h !== "gacha" && document.getElementById(h)){ return; }
+  lastRouteHref = location.href;
+  var key = routeKey();
+  if(!REAL_URLS && h && !isRouteKey(h)){ location.hash = "#home"; return; }
+  lastRouteKey = key;
   closeSheet();
   renderNav();
   if(key !== "now") renderBugTimerWidget(false);
+  if(REAL_URLS){
+    var q = new URLSearchParams(location.search);
+    if(key === "events") infoTab = h === "gacha" ? "gacha" : "event";
+    if(key === "videos" && q.get("cat") && VIDEO_CATS[q.get("cat")]){ videoCat = q.get("cat"); }
+    document.title = PAGE_TITLE[key] || INDEX_TITLE;
+  }
   if(key === "home") renderHome();
   else if(ROUTES[key]) ROUTES[key]();
-  else { location.hash = "#home"; return; }
   window.scrollTo(0,0);
 }
-window.addEventListener("hashchange", route);
+// 戻る・進む・#の変化（本サイトでは popstate と hashchange が両方来ることがあるので、同じアドレスなら1回だけ）
+function routeFromEvent(){ if(location.href === lastRouteHref) return; route(); }
+window.addEventListener("hashchange", routeFromEvent);
 
 /* ---------- テーマ切り替え ---------- */
 var themeBtn = document.getElementById("themeBtn");
@@ -4975,6 +5080,7 @@ document.getElementById("brandBadgeImg").src = BRAND_ICON;
   sel.innerHTML = LANGS.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===LANG?" selected":"")+'>'+x[1]+'</option>'; }).join("");
   sel.addEventListener("change", function(){ setLang(sel.value); });
 })();
+initRealURLs();
 loadLang(LANG, function(){ applyStaticText(); route(); });
 
 /* ---------- 改行の調整（BudouX：日本語の文の区切り目を見つけて、そこにだけ改行の候補 <wbr> を入れる） ----------
