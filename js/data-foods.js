@@ -13,8 +13,8 @@ const foodsData = [
   materials:["野菜ならなんでもOK","野菜ならなんでもOK","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_vege.jpg" },
-    { image:"./images/materials/all_vege.jpg" },
+    { image:"./images/materials/all_vege.png" },
+    { image:"./images/materials/all_vege.png" },
     { image:null },
     { image:null }
   ],
@@ -33,10 +33,10 @@ const foodsData = [
   materials:["ジャムの材料ならなんでもOK","ジャムの材料ならなんでもOK","ジャムの材料ならなんでもOK","ジャムの材料ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -53,10 +53,10 @@ const foodsData = [
   materials:["ラズベリー","ラズベリー","ラズベリー","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -73,10 +73,10 @@ const foodsData = [
   materials:["トマト(種@10)","トマト(種@10)","トマト(種@10)","トマト(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/tomato.jpg" }
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/tomato.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -93,10 +93,10 @@ const foodsData = [
   materials:["ブルーベリー","ブルーベリー","ブルーベリー","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -113,10 +113,10 @@ const foodsData = [
   materials:["リンゴ","リンゴ","リンゴ","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -133,10 +133,10 @@ const foodsData = [
   materials:["オレンジ","オレンジ","オレンジ","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -193,10 +193,10 @@ const foodsData = [
   materials:["いちご(種@125)","いちご(種@125)","いちご(種@125)","いちご(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -213,10 +213,10 @@ const foodsData = [
   materials:["パイナップル(種@15)","パイナップル(種@15)","パイナップル(種@15)","パイナップル(種@15)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -233,10 +233,10 @@ const foodsData = [
   materials:["ブドウ(種@160)","ブドウ(種@160)","ブドウ(種@160)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -253,10 +253,10 @@ const foodsData = [
   materials:["カカオ豆(種@110)","カカオ豆(種@110)","カカオ豆(種@110)","カカオ豆(種@110)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/cacao.jpg" },
-    { image:"./images/materials/cacao.jpg" },
-    { image:"./images/materials/cacao.jpg" },
-    { image:"./images/materials/cacao.jpg" }
+    { image:"./images/materials/cacao.png" },
+    { image:"./images/materials/cacao.png" },
+    { image:"./images/materials/cacao.png" },
+    { image:"./images/materials/cacao.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -274,10 +274,10 @@ const foodsData = [
   materials:["スターフルーツ(種@10)","スターフルーツ(種@10)","スターフルーツ(種@10)","スターフルーツ(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/star_fruit.jpg" },
-    { image:"./images/materials/star_fruit.jpg" },
-    { image:"./images/materials/star_fruit.jpg" },
-    { image:"./images/materials/star_fruit.jpg" }
+    { image:"./images/materials/star_fruit.png" },
+    { image:"./images/materials/star_fruit.png" },
+    { image:"./images/materials/star_fruit.png" },
+    { image:"./images/materials/star_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -294,10 +294,10 @@ const foodsData = [
   materials:["魚ならなんでもOK","魚ならなんでもOK","じゃがいも(種@30)","じゃがいも(種@30)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_fish.jpg" },
-    { image:"./images/materials/all_fish.jpg" },
-    { image:"./images/materials/potato.jpg" },
-    { image:"./images/materials/potato.jpg" }
+    { image:"./images/materials/all_fish.png" },
+    { image:"./images/materials/all_fish.png" },
+    { image:"./images/materials/potato.png" },
+    { image:"./images/materials/potato.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -314,10 +314,10 @@ const foodsData = [
   materials:["チーズ(@100)","牛乳(@50)","小麦(種@95)","小麦(種@95)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/cheese.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" }
+    { image:"./images/materials/cheese.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -334,10 +334,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","虹色キャンディならなんでもOK","虹キャンディならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_candy.jpg" },
-    { image:"./images/materials/all_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_candy.png" },
+    { image:"./images/materials/all_candy.png" }
   ],
   authTarget: 270, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -354,10 +354,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","赤いキャンディ(@200)","赤いキャンディ(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/red_candy.jpg" },
-    { image:"./images/materials/red_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/red_candy.png" },
+    { image:"./images/materials/red_candy.png" }
   ],
   authTarget: 90, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -374,10 +374,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","オレンジのキャンディ(@200)","オレンジのキャンディ(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/orange_candy.jpg" },
-    { image:"./images/materials/orange_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/orange_candy.png" },
+    { image:"./images/materials/orange_candy.png" }
   ],
   authTarget: 90, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -394,10 +394,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","黄色いキャンディ(@200)","黄色いキャンディ(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/yellow_candy.jpg" },
-    { image:"./images/materials/yellow_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/yellow_candy.png" },
+    { image:"./images/materials/yellow_candy.png" }
   ],
   authTarget: 90, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -414,10 +414,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","紫のキャンディ(@150)","紫のキャンディ(@150)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/purple_candy.jpg" },
-    { image:"./images/materials/purple_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/purple_candy.png" },
+    { image:"./images/materials/purple_candy.png" }
   ],
   authTarget: 270, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -434,10 +434,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","緑のキャンディ(@200)","緑のキャンディ(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/green_candy.jpg" },
-    { image:"./images/materials/green_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/green_candy.png" },
+    { image:"./images/materials/green_candy.png" }
   ],
   authTarget: 90, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -454,10 +454,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","青のキャンディ(@150)","青のキャンディ(@150)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/water_candy.jpg" },
-    { image:"./images/materials/water_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/water_candy.png" },
+    { image:"./images/materials/water_candy.png" }
   ],
   authTarget: 270, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -474,10 +474,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","ブルーキャンディ(@150)","ブルーキャンディ(@150)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/blue_candy.jpg" },
-    { image:"./images/materials/blue_candy.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/blue_candy.png" },
+    { image:"./images/materials/blue_candy.png" }
   ],
   authTarget: 270, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -494,10 +494,10 @@ const foodsData = [
   materials:["キノコならなんでもOK","キノコならなんでもOK","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -514,10 +514,10 @@ const foodsData = [
   materials:["ヒラタケ","ヒラタケ","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -534,10 +534,10 @@ const foodsData = [
   materials:["シイタケ","シイタケ","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -554,10 +554,10 @@ const foodsData = [
   materials:["マッシュルーム","マッシュルーム","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -574,10 +574,10 @@ const foodsData = [
   materials:["ヤマドリタケ","ヤマドリタケ","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -594,10 +594,10 @@ const foodsData = [
   materials:["トリュフ","トリュフ","小麦(種@95)","卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/truffle.jpg" },
-    { image:"./images/materials/truffle.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/truffle.png" },
+    { image:"./images/materials/truffle.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: 480, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -614,10 +614,10 @@ const foodsData = [
   materials:["キノコならなんでもOK","キノコならなんでもOK","キノコならなんでもOK","キノコならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" }
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/all_kinoko.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -634,10 +634,10 @@ const foodsData = [
   materials:["ヒラタケ","ヒラタケ","ヒラタケ","ヒラタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/hiratake.jpg" }
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/hiratake.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -654,10 +654,10 @@ const foodsData = [
   materials:["シイタケ","シイタケ","シイタケ","シイタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/shitake.jpg" }
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/shitake.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -674,10 +674,10 @@ const foodsData = [
   materials:["マッシュルーム","マッシュルーム","マッシュルーム","マッシュルーム"],
   level:1,
   materials_image:[
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/mushroom.jpg" }
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/mushroom.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -694,10 +694,10 @@ const foodsData = [
   materials:["ヤマドリタケ","ヤマドリタケ","ヤマドリタケ","ヤマドリタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" }
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/yamadoritake.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -714,7 +714,7 @@ const foodsData = [
   materials:["無菌卵(@100)","","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/m_egg.jpg" },
+    { image:"./images/materials/m_egg.png" },
     { image:null },
     { image:null },
     { image:null }
@@ -734,10 +734,10 @@ const foodsData = [
   materials:["小麦(種@95)","小麦(種@95)","卵(@100)","月餅の食材ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -754,10 +754,10 @@ const foodsData = [
   materials:["月餅ならなんでもOK","月餅ならなんでもOK","月餅ならなんでもOK","乳製品ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tsukimochi.jpg" },
-    { image:"./images/materials/tsukimochi.jpg" },
-    { image:"./images/materials/tsukimochi.jpg" },
-    { image:"./images/materials/nyuseihin.jpg" }
+    { image:"./images/materials/tsukimochi.png" },
+    { image:"./images/materials/tsukimochi.png" },
+    { image:"./images/materials/tsukimochi.png" },
+    { image:"./images/materials/nyuseihin.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -774,10 +774,10 @@ const foodsData = [
   materials:["米粉(@50)","米粉(@50)","牛乳(@50)","あずき(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/komeko.jpg" },
-    { image:"./images/materials/komeko.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/azuki.jpg" }
+    { image:"./images/materials/komeko.png" },
+    { image:"./images/materials/komeko.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/azuki.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -794,10 +794,10 @@ const foodsData = [
   materials:["ウサギのスノースキン月餅","ウサギのスノースキン月餅","ウサギのスノースキン月餅","ウサギのスノースキン月餅"],
   level:1,
   materials_image:[
-    { image:"./images/materials/usa_tsuki.jpg" },
-    { image:"./images/materials/usa_tsuki.jpg" },
-    { image:"./images/materials/usa_tsuki.jpg" },
-    { image:"./images/materials/usa_tsuki.jpg" }
+    { image:"./images/materials/usa_tsuki.png" },
+    { image:"./images/materials/usa_tsuki.png" },
+    { image:"./images/materials/usa_tsuki.png" },
+    { image:"./images/materials/usa_tsuki.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -814,10 +814,10 @@ const foodsData = [
   materials:["小麦(種@95)","小麦(種@95)","卵(@100)","カカオ豆(種@110)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/cacao.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/cacao.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -834,10 +834,10 @@ const foodsData = [
   materials:["チョコレート月餅(@400)","チョコレート月餅(@400)","チョコレート月餅(@400)","乳製品ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/choco_tsuki.jpg" },
-    { image:"./images/materials/choco_tsuki.jpg" },
-    { image:"./images/materials/choco_tsuki.jpg" },
-    { image:"./images/materials/nyuseihin.jpg" }
+    { image:"./images/materials/choco_tsuki.png" },
+    { image:"./images/materials/choco_tsuki.png" },
+    { image:"./images/materials/choco_tsuki.png" },
+    { image:"./images/materials/nyuseihin.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -854,8 +854,8 @@ const foodsData = [
   materials:["卵(@100)","復活のエッグの素材ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/all_material.jpg" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/all_material.png" },
     { image:null },
     { image:null }
   ],
@@ -874,8 +874,8 @@ const foodsData = [
   materials:["卵(@100)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/grape.jpg" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/grape.png" },
     { image:null },
     { image:null }
   ],
@@ -894,8 +894,8 @@ const foodsData = [
   materials:["卵(@100)","レタス(種@145)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lettuce.jpg" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lettuce.png" },
     { image:null },
     { image:null }
   ],
@@ -914,8 +914,8 @@ const foodsData = [
   materials:["卵(@100)","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/ringo.jpg" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/ringo.png" },
     { image:null },
     { image:null }
   ],
@@ -934,10 +934,10 @@ const foodsData = [
   materials:["復活のエッグ","復活祭の模様入り卵(紫)","復活祭の模様入り卵(緑)","復活祭の模様入り卵(オレンジ)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/f_egg.jpg" },
-    { image:"./images/materials/p_egg.jpg" },
-    { image:"./images/materials/g_egg.jpg" },
-    { image:"./images/materials/o_egg.jpg" }
+    { image:"./images/materials/f_egg.png" },
+    { image:"./images/materials/p_egg.png" },
+    { image:"./images/materials/g_egg.png" },
+    { image:"./images/materials/o_egg.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -954,10 +954,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","ちまきの食材ならなんでもOK","ちまきの食材ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -974,10 +974,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","あずき(@50)","あずき(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/azuki.jpg" },
-    { image:"./images/materials/azuki.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/azuki.png" },
+    { image:"./images/materials/azuki.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -994,10 +994,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","卵(@100)","肉(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/meat.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/meat.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1014,10 +1014,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","ちまきの食材ならなんでもOK","ちまきの食材ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1034,10 +1034,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","あずき(@50)","あずき(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/azuki.jpg" },
-    { image:"./images/materials/azuki.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/azuki.png" },
+    { image:"./images/materials/azuki.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1054,10 +1054,10 @@ const foodsData = [
   materials:["ちまきの葉(@50)","稲(種@12)","卵(@100)","肉(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/timaki.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/meat.jpg" }
+    { image:"./images/materials/timaki.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/meat.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1074,10 +1074,10 @@ const foodsData = [
   materials:["小麦(種@95)","小麦(種@95)","卵(@100)","料理油(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/oil.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/oil.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1095,8 +1095,8 @@ const foodsData = [
   materials:["牛乳(@50)","キャンディならなんでもOK","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_candy.jpg" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_candy.png" },
     { image:null },
     { image:null }
   ],
@@ -1116,8 +1116,8 @@ const foodsData = [
   materials:["牛乳(@50)","紫のキャンディ(@150)","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/purple_candy.jpg" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/purple_candy.png" },
     { image:null },
     { image:null }
   ],
@@ -1137,8 +1137,8 @@ const foodsData = [
   materials:["牛乳(@50)","黄色いキャンディ(@200)","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/yellow_candy.jpg" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/yellow_candy.png" },
     { image:null },
     { image:null }
   ],
@@ -1158,10 +1158,10 @@ const foodsData = [
   materials:["かぼちゃ(種@10)","かぼちゃ(種@10)","チーズ(@100)","料理油(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/cheese.jpg" },
-    { image:"./images/materials/oil.jpg" }
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/cheese.png" },
+    { image:"./images/materials/oil.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1179,10 +1179,10 @@ const foodsData = [
   materials:["かぼちゃ(種@10)","バター(@150)","小麦(種@95)","チーズ(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/cheese.jpg" }
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/cheese.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1200,10 +1200,10 @@ const foodsData = [
   materials:["かぼちゃ(種@10)","牛乳(@50)","バター(@150)","小麦(種@95)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/wheat.jpg" }
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/wheat.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1221,10 +1221,10 @@ const foodsData = [
   materials:["かぼちゃ(種@10)","牛乳(@50)","牛乳(@50)","チョコソース(@440)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/choco_source.jpg" }
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/choco_source.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1241,10 +1241,10 @@ const foodsData = [
   materials:["米粉(@50)","米粉(@50)","無菌卵(@100)","キンモクセイジャム(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/komeko.jpg" },
-    { image:"./images/materials/komeko.jpg" },
-    { image:"./images/materials/m_egg.jpg" },
-    { image:"./images/materials/jam_kinmokusei.jpg" }
+    { image:"./images/materials/komeko.png" },
+    { image:"./images/materials/komeko.png" },
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/jam_kinmokusei.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1261,10 +1261,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","紅茶(@50)","キンモクセイジャム(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/jam_kinmokusei.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/jam_kinmokusei.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1281,10 +1281,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","小麦(種@95)","イチゴ(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1301,10 +1301,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","小麦(種@95)","コーヒー豆(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/coffee.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/coffee.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1321,10 +1321,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","牛乳(@50)","コーヒー(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/r_coffee.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/r_coffee.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1341,10 +1341,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","コーヒー豆(@50)","コーヒー(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/r_coffee.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/r_coffee.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1361,10 +1361,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","コーヒー(@200)","コーヒー(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/r_coffee.jpg" },
-    { image:"./images/materials/r_coffee.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/r_coffee.png" },
+    { image:"./images/materials/r_coffee.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1381,10 +1381,10 @@ const foodsData = [
   materials:["小麦(種@95)","牛乳(@50)","抹茶パウダー(@250)","雑草"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/mattya.jpg" },
-    { image:"./images/materials/grass.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/mattya.png" },
+    { image:"./images/materials/grass.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1401,10 +1401,10 @@ const foodsData = [
   materials:["果物ならなんでもOK","果物ならなんでもOK","果物ならなんでもOK","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1421,10 +1421,10 @@ const foodsData = [
   materials:["果物ならなんでもOK","果物ならなんでもOK","果物ならなんでもOK","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1441,10 +1441,10 @@ const foodsData = [
   materials:["稲(種@12)","料理油(@100)","コウライエビ","ウミエビ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/oil.jpg" },
-    { image:"./images/materials/kouraiebi.jpg" },
-    { image:"./images/materials/umiebi.jpg" }
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/oil.png" },
+    { image:"./images/materials/kouraiebi.png" },
+    { image:"./images/materials/umiebi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1461,10 +1461,10 @@ const foodsData = [
   materials:["稲(種@12)","稲(種@12)","卵(@100)","海ぶどう"],
   level:1,
   materials_image:[
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/umibudo.jpg" }
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/umibudo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1481,10 +1481,10 @@ const foodsData = [
   materials:["小麦(種@95)","バター(@150)","卵(@100)","コーヒー豆(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/coffee.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/coffee.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1501,10 +1501,10 @@ const foodsData = [
   materials:["小麦(種@95)","バター(@150)","卵(@100)","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1521,10 +1521,10 @@ const foodsData = [
   materials:["小麦(種@95)","バター(@150)","卵(@100)","牛乳(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1541,10 +1541,10 @@ const foodsData = [
   materials:["小麦(種@95)","極上ビーフ(@200)","極上ビーフ(@200)","レタス(種@145)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/g_beef.jpg" },
-    { image:"./images/materials/g_beef.jpg" },
-    { image:"./images/materials/lettuce.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/g_beef.png" },
+    { image:"./images/materials/g_beef.png" },
+    { image:"./images/materials/lettuce.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1561,10 +1561,10 @@ const foodsData = [
   materials:["極上チキン(@100)","極上チキン(@100)","極上チキン(@100)","調味油(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/g_chicken.jpg" },
-    { image:"./images/materials/g_chicken.jpg" },
-    { image:"./images/materials/g_chicken.jpg" },
-    { image:"./images/materials/oil.jpg" }
+    { image:"./images/materials/g_chicken.png" },
+    { image:"./images/materials/g_chicken.png" },
+    { image:"./images/materials/g_chicken.png" },
+    { image:"./images/materials/oil.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1581,10 +1581,10 @@ const foodsData = [
   materials:["小麦(種@95)","小麦(種@95)","極上チキン(@100)","レタス(種@145)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/g_chicken.jpg" },
-    { image:"./images/materials/lettuce.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/g_chicken.png" },
+    { image:"./images/materials/lettuce.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -1601,10 +1601,10 @@ const foodsData = [
   materials:["コーヒー豆(@50)","コーヒー豆(@50)","コーヒーの材料ならなんでもOK","コーヒーの材料ならなんでもOK"],
   level:2,
   materials_image:[
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1621,10 +1621,10 @@ const foodsData = [
   materials:["コーヒー豆(@50)","コーヒー豆(@50)","牛乳(@50)","牛乳(@50)"],
   level:2,
   materials_image:[
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1641,10 +1641,10 @@ const foodsData = [
   materials:["魚ならなんでもOK","チーズ(@100)","野菜ならなんでもOK","小麦(種@95)"],
   level:2,
   materials_image:[
-    { image:"./images/materials/all_fish.jpg" },
-    { image:"./images/materials/cheese.jpg" },
-    { image:"./images/materials/all_vege.jpg" },
-    { image:"./images/materials/wheat.jpg" }
+    { image:"./images/materials/all_fish.png" },
+    { image:"./images/materials/cheese.png" },
+    { image:"./images/materials/all_vege.png" },
+    { image:"./images/materials/wheat.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1661,10 +1661,10 @@ const foodsData = [
   materials:["海ぶどう","海ぶどう","シイタケ","無菌卵(@100)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/m_egg.jpg" }
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/m_egg.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1681,10 +1681,10 @@ const foodsData = [
   materials:["ワカメ","ワカメ","肉(@200)","肉(@200)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" }
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1701,10 +1701,10 @@ const foodsData = [
   materials:["海鮮ならなんでもOK","海鮮ならなんでもOK","小麦(種@95)","トマト(種@10)"],
   level:3,
   materials_image:[
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tomato.jpg" }
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tomato.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1721,9 +1721,9 @@ const foodsData = [
   materials:["トマト(種@10)","じゃがいも(種@30)","レタス(種@145)",""],
   level:3,
   materials_image:[
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/potato.jpg" },
-    { image:"./images/materials/lettuce.jpg" },
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/potato.png" },
+    { image:"./images/materials/lettuce.png" },
     { image:null }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -1741,10 +1741,10 @@ const foodsData = [
   materials:["トリュフ","小麦(種@95)","小麦(種@95)","牛乳(@50)"],
   level:3,
   materials_image:[
-    { image:"./images/materials/truffle.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/truffle.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: 480, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1761,10 +1761,10 @@ const foodsData = [
   materials:["稲(種@12)","シーアスパラガス","シーアスパラガス","ウミエビ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/ine.jpg" },
-    { image:"./images/materials/sea_asupara.jpg" },
-    { image:"./images/materials/sea_asupara.jpg" },
-    { image:"./images/materials/umiebi.jpg" }
+    { image:"./images/materials/ine.png" },
+    { image:"./images/materials/sea_asupara.png" },
+    { image:"./images/materials/sea_asupara.png" },
+    { image:"./images/materials/umiebi.png" }
   ],
   authTarget: 960, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1781,10 +1781,10 @@ const foodsData = [
   materials:["チーズ(@100)","トマトソース(@40)","小麦(種@95)","魚ならなんでもOK"],
   level:4,
   materials_image:[
-    { image:"./images/materials/cheese.jpg" },
-    { image:"./images/materials/tomato_source.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/all_fish.jpg" }
+    { image:"./images/materials/cheese.png" },
+    { image:"./images/materials/tomato_source.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/all_fish.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1801,10 +1801,10 @@ const foodsData = [
   materials:["肉(@200)","小麦(種@95)","トマト(種@10)","チーズ(@100)"],
   level:4,
   materials_image:[
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/cheese.jpg" }
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/cheese.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1821,10 +1821,10 @@ const foodsData = [
   materials:["リンゴ","小麦(種@95)","卵(@100)","バター(@150)"],
   level:5,
   materials_image:[
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1841,10 +1841,10 @@ const foodsData = [
   materials:["ニンジン(種@25)","ニンジン(種@25)","卵(@100)","小麦(種@95)"],
   level:5,
   materials_image:[
-    { image:"./images/materials/carrot.jpg" },
-    { image:"./images/materials/carrot.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/wheat.jpg" }
+    { image:"./images/materials/carrot.png" },
+    { image:"./images/materials/carrot.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/wheat.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1861,10 +1861,10 @@ const foodsData = [
   materials:["トウモロコシ(種@170)","トウモロコシ(種@170)","牛乳(@50)","バター(@150)"],
   level:5,
   materials_image:[
-    { image:"./images/materials/corn.jpg" },
-    { image:"./images/materials/corn.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/corn.png" },
+    { image:"./images/materials/corn.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: 720, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1881,10 +1881,10 @@ const foodsData = [
   materials:["北欧アカザエビ","北欧アカザエビ","魚ならなんでもOK","魚ならなんでもOK"],
   level:6,
   materials_image:[
-    { image:"./images/materials/akaza.jpg" },
-    { image:"./images/materials/akaza.jpg" },
-    { image:"./images/materials/all_fish.jpg" },
-    { image:"./images/materials/all_fish.jpg" }
+    { image:"./images/materials/akaza.png" },
+    { image:"./images/materials/akaza.png" },
+    { image:"./images/materials/all_fish.png" },
+    { image:"./images/materials/all_fish.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1901,10 +1901,10 @@ const foodsData = [
   materials:["コーヒー豆(@50)","卵(@100)","牛乳(@50)","チーズ(@100)"],
   level:6,
   materials_image:[
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/cheese.jpg" }
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/cheese.png" }
   ],
   authTarget: 480, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1921,10 +1921,10 @@ const foodsData = [
   materials:["コーヒー(@200)","シーフードピザ(@235)","アップルパイ(@345)","フィッシュアンドチップス(@60)"],
   level:7,
   materials_image:[
-    { image:"./images/materials/r_coffee.jpg" },
-    { image:"./images/materials/seafood_pizza.jpg" },
-    { image:"./images/materials/apple_pie.jpg" },
-    { image:"./images/materials/fish_Chips.jpg" }
+    { image:"./images/materials/r_coffee.png" },
+    { image:"./images/materials/seafood_pizza.png" },
+    { image:"./images/materials/apple_pie.png" },
+    { image:"./images/materials/fish_Chips.png" }
   ],
   authTarget: 480, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1941,8 +1941,8 @@ const foodsData = [
   materials:["ティラミス(@300)","ジャムの材料ならなんでもOK","",""],
   level:7,
   materials_image:[
-    { image:"./images/materials/teiramisu.jpg" },
-    { image:"./images/materials/all_material.jpg" },
+    { image:"./images/materials/teiramisu.png" },
+    { image:"./images/materials/all_material.png" },
     { image:null },
     { image:null }
   ],
@@ -1961,10 +1961,10 @@ const foodsData = [
   materials:["小麦(種@95)","肉(@200)","レタス(種@145)","トマトソース(@40)"],
   level:8,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/lettuce.jpg" },
-    { image:"./images/materials/tomato_source.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/lettuce.png" },
+    { image:"./images/materials/tomato_source.png" }
   ],
   authTarget: 480, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -1981,10 +1981,10 @@ const foodsData = [
   materials:["アカザエビならなんでもOK","アカザエビならなんでもOK","アカザエビならなんでもOK","レタス(種@145)"],
   level:8,
   materials_image:[
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/lettuce.jpg" }
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/lettuce.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2001,10 +2001,10 @@ const foodsData = [
   materials:["北欧ブルーアカザエビ","北欧ブルーアカザエビ","北欧ブルーアカザエビ","レタス(種@145)"],
   level:8,
   materials_image:[
-    { image:"./images/materials/blue_akaza.jpg" },
-    { image:"./images/materials/blue_akaza.jpg" },
-    { image:"./images/materials/blue_akaza.jpg" },
-    { image:"./images/materials/lettuce.jpg" }
+    { image:"./images/materials/blue_akaza.png" },
+    { image:"./images/materials/blue_akaza.png" },
+    { image:"./images/materials/blue_akaza.png" },
+    { image:"./images/materials/lettuce.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2021,10 +2021,10 @@ const foodsData = [
   materials:["ナス(種@135)","肉(@200)","料理油(@100)","トマトソース(@40)"],
   level:10,
   materials_image:[
-    { image:"./images/materials/eggplant.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/oil.jpg" },
-    { image:"./images/materials/tomato_source.jpg" }
+    { image:"./images/materials/eggplant.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/oil.png" },
+    { image:"./images/materials/tomato_source.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2041,10 +2041,10 @@ const foodsData = [
   materials:["田園サラダ(@20)","スモークサーモンベーグル(@205)","シーフードリゾット(@105)","ティラミス(@300)"],
   level:9,
   materials_image:[
-    { image:"./images/materials/salad.jpg" },
-    { image:"./images/materials/salmon_bagel.jpg" },
-    { image:"./images/materials/seafood_rizotto.jpg" },
-    { image:"./images/materials/teiramisu.jpg" }
+    { image:"./images/materials/salad.png" },
+    { image:"./images/materials/salmon_bagel.png" },
+    { image:"./images/materials/seafood_rizotto.png" },
+    { image:"./images/materials/teiramisu.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2061,10 +2061,10 @@ const foodsData = [
   materials:["タラバガニならなんでもOK","タラバガニならなんでもOK","タラバガニならなんでもOK","バター(@150)"],
   level:10,
   materials_image:[
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2081,10 +2081,10 @@ const foodsData = [
   materials:["黄金タラバガニ","黄金タラバガニ","黄金タラバガニ","バター(@150)"],
   level:10,
   materials_image:[
-    { image:"./images/materials/gold_taraba.jpg" },
-    { image:"./images/materials/gold_taraba.jpg" },
-    { image:"./images/materials/gold_taraba.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/gold_taraba.png" },
+    { image:"./images/materials/gold_taraba.png" },
+    { image:"./images/materials/gold_taraba.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2101,10 +2101,10 @@ const foodsData = [
   materials:["紅茶(@250)","紅茶(@250)","紅茶の食材ならなんでもOK","紅茶の食材ならなんでもOK"],
   level:11,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2121,10 +2121,10 @@ const foodsData = [
   materials:["紅茶(@250)","紅茶(@250)","牛乳(@50)","牛乳(@50)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2141,10 +2141,10 @@ const foodsData = [
   materials:["紅茶(@250)","紅茶(@250)","牛乳(@50)","カカオ豆(種@110)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/cacao.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/cacao.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2161,10 +2161,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","シェイクの食材ならなんでもOK","シェイクの食材ならなんでもOK"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2181,10 +2181,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","カカオ豆(種@110)","カカオ豆(種@110)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/cacao.jpg" },
-    { image:"./images/materials/cacao.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/cacao.png" },
+    { image:"./images/materials/cacao.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2201,10 +2201,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","ラズベリー","ラズベリー"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2221,10 +2221,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","ブルーベリー","ブルーベリー"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2241,10 +2241,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","リンゴ","リンゴ"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2261,10 +2261,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","オレンジ","オレンジ"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2281,10 +2281,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","パイナップル(種@15)","パイナップル(種@15)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2301,10 +2301,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","いちご(種@125)","いちご(種@125)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2321,10 +2321,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","ブドウ(種@160)","ブドウ(種@160)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2341,10 +2341,10 @@ const foodsData = [
   materials:["牛乳(@50)","牛乳(@50)","抹茶パウダー(@250)","抹茶パウダー(@250)"],
   level:11,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/mattya.jpg" },
-    { image:"./images/materials/mattya.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/mattya.png" },
+    { image:"./images/materials/mattya.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2361,10 +2361,10 @@ const foodsData = [
   materials:["茶葉(種@25)","茶葉(種@25)","緑茶の食材ならなんでもOK","緑茶の食材ならなんでもOK"],
   level:12,
   materials_image:[
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2381,10 +2381,10 @@ const foodsData = [
   materials:["茶葉(種@25)","茶葉(種@25)","牛乳(@50)","牛乳(@50)"],
   level:12,
   materials_image:[
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2401,10 +2401,10 @@ const foodsData = [
   materials:["茶葉(種@25)","茶葉(種@25)","牛乳(@50)","抹茶パウダー(@250)"],
   level:12,
   materials_image:[
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/mattya.jpg" }
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/mattya.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2421,10 +2421,10 @@ const foodsData = [
   materials:["茶葉(種@25)","茶葉(種@25)","白いヒナギク(種@30)","白いヒナギク(種@30)"],
   level:12,
   materials_image:[
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/hinagiku.jpg" },
-    { image:"./images/materials/hinagiku.jpg" }
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/hinagiku.png" },
+    { image:"./images/materials/hinagiku.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2441,10 +2441,10 @@ const foodsData = [
   materials:["茶葉(種@25)","茶葉(種@25)","赤いバラ(種@300)","赤いバラ(種@300)"],
   level:12,
   materials_image:[
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/tyaba.jpg" },
-    { image:"./images/materials/rose.jpg" },
-    { image:"./images/materials/rose.jpg" }
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/tyaba.png" },
+    { image:"./images/materials/rose.png" },
+    { image:"./images/materials/rose.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2461,10 +2461,10 @@ const foodsData = [
   materials:["チーズケーキ(@245)","チーズケーキ(@245)","香る紅茶(@600)","香る紅茶(@600)"],
   level:12,
   materials_image:[
-    { image:"./images/materials/cheese_cake.jpg" },
-    { image:"./images/materials/cheese_cake.jpg" },
-    { image:"./images/materials/k_kotya.jpg" },
-    { image:"./images/materials/k_kotya.jpg" }
+    { image:"./images/materials/cheese_cake.png" },
+    { image:"./images/materials/cheese_cake.png" },
+    { image:"./images/materials/k_kotya.png" },
+    { image:"./images/materials/k_kotya.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2481,10 +2481,10 @@ const foodsData = [
   materials:["アカザエビならなんでもOK","アカザエビならなんでもOK","アボカド(種@180)","アボカド(種@180)"],
   level:13,
   materials_image:[
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/avocado.jpg" },
-    { image:"./images/materials/avocado.jpg" }
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/avocado.png" },
+    { image:"./images/materials/avocado.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2501,10 +2501,10 @@ const foodsData = [
   materials:["タラバガニならなんでもOK","タラバガニならなんでもOK","アカザエビならなんでもOK","アカザエビならなんでもOK"],
   level:13,
   materials_image:[
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" },
-    { image:"./images/materials/all_kaisen.jpg" }
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" },
+    { image:"./images/materials/all_kaisen.png" }
   ],
   authTarget: 360, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:true
@@ -2523,10 +2523,10 @@ const foodsData = [
   materials:["シュガー(@50)","コーヒー豆(@50)","コーヒーの材料ならなんでもOK","コーヒーの材料ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/all_material.jpg" },
-    { image:"./images/materials/all_material.jpg" }
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/all_material.png" },
+    { image:"./images/materials/all_material.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2545,10 +2545,10 @@ const foodsData = [
   materials:["シュガー(@50)","コーヒー豆(@50)","牛乳(@50)","牛乳(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/coffee.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/milk.jpg" }
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/coffee.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/milk.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2567,10 +2567,10 @@ const foodsData = [
   materials:["肉(@200)","肉(@200)","バター(@150)","大根(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/daikon.jpg" }
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/daikon.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2589,10 +2589,10 @@ const foodsData = [
   materials:["牛乳(@50)","バター(@150)","大根(種@10)","大根(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/daikon.jpg" },
-    { image:"./images/materials/daikon.jpg" }
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/daikon.png" },
+    { image:"./images/materials/daikon.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2611,10 +2611,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","シュガー(@50)","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2633,10 +2633,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","シュガー(@50)","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2655,10 +2655,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","シュガー(@50)","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2677,10 +2677,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","シュガー(@50)","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2699,10 +2699,10 @@ const foodsData = [
   materials:["卵(@100)","牛乳(@50)","シュガー(@50)","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/sugar.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/sugar.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2721,10 +2721,10 @@ const foodsData = [
   materials:["大根おろし肉(@560)","大根クリームポタージュ(@220)","アイスカップコーヒーの材料ならなんでもOK","シュガーパンケーキの料理ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/daikon_meat.jpg" },
-    { image:"./images/materials/daikon_potage.jpg" },
-    { image:"./images/materials/all_ice_coffee.jpg" },
-    { image:"./images/materials/all_pancake.jpg" }
+    { image:"./images/materials/daikon_meat.png" },
+    { image:"./images/materials/daikon_potage.png" },
+    { image:"./images/materials/all_ice_coffee.png" },
+    { image:"./images/materials/all_pancake.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2743,10 +2743,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","果物ならなんでもOK","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2765,10 +2765,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","リンゴ","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2787,10 +2787,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","オレンジ","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2809,10 +2809,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","ブルーベリー","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2831,10 +2831,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","ラズベリー","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2853,10 +2853,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","いちご(種@125)","いちご(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2875,10 +2875,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","ブドウ(種@160)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2897,10 +2897,10 @@ const foodsData = [
   materials:["練乳(@50)","積み木アイス(@50)","パイナップル(種@15)","パイナップル(種@15)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/rennyu.jpg" },
-    { image:"./images/materials/tsumiki_ice.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/rennyu.png" },
+    { image:"./images/materials/tsumiki_ice.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2919,10 +2919,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2941,10 +2941,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2962,10 +2962,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -2984,10 +2984,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3006,10 +3006,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3027,10 +3027,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","いちご(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3049,10 +3049,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3071,10 +3071,10 @@ const foodsData = [
   materials:["バター(@150)","卵(@50)","レモンバーベナ(種@10)","パイナップル(種@15)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/egg.jpg" },
-    { image:"./images/materials/lemon_verbena.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/lemon_verbena.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3093,10 +3093,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","キノコならなんでもOK","キノコならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/all_kinoko.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3115,10 +3115,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","ヒラタケ","ヒラタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/hiratake.jpg" },
-    { image:"./images/materials/hiratake.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/hiratake.png" },
+    { image:"./images/materials/hiratake.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3136,10 +3136,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","シイタケ","シイタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/shitake.jpg" },
-    { image:"./images/materials/shitake.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/shitake.png" },
+    { image:"./images/materials/shitake.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3158,10 +3158,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","マッシュルーム","マッシュルーム"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/mushroom.jpg" },
-    { image:"./images/materials/mushroom.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/mushroom.png" },
+    { image:"./images/materials/mushroom.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3180,10 +3180,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","ヤマドリタケ","ヤマドリタケ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" },
-    { image:"./images/materials/yamadoritake.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/yamadoritake.png" },
+    { image:"./images/materials/yamadoritake.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3202,10 +3202,10 @@ const foodsData = [
   materials:["小麦(種@95)","積み木パティ(@50)","トリュフ","トリュフ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/tsumiki_meat.jpg" },
-    { image:"./images/materials/truffle.jpg" },
-    { image:"./images/materials/truffle.jpg" }
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/tsumiki_meat.png" },
+    { image:"./images/materials/truffle.png" },
+    { image:"./images/materials/truffle.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3224,9 +3224,9 @@ const foodsData = [
   materials:["積み木ボウルフルーツかき氷ならなんでもOK(@100)","フルーツバーベナテイスティーパイならなんでもOK(@210)","積み木キノコバーガーならなんでもOK(@145)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/tsumiki_kakigori.jpg" },
-    { image:"./images/materials/verbena_pie.jpg" },
-    { image:"./images/materials/tsumiki_burger.jpg" },
+    { image:"./images/materials/tsumiki_kakigori.png" },
+    { image:"./images/materials/verbena_pie.png" },
+    { image:"./images/materials/tsumiki_burger.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3246,10 +3246,10 @@ const foodsData = [
   materials:["トウモロコシ(種@170)","キノコならなんでもOK","バター(@150)","バター(@150)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/corn.jpg" },
-    { image:"./images/materials/all_kinoko.jpg" },
-    { image:"./images/materials/batter.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/corn.png" },
+    { image:"./images/materials/all_kinoko.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3268,10 +3268,10 @@ const foodsData = [
   materials:["トウモロコシ(種@170)","春のブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)","バター(@150)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/corn.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/batter.jpg" }
+    { image:"./images/materials/corn.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/batter.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3290,9 +3290,9 @@ const foodsData = [
   materials:["ジャガイモ(種@30)","ジャガイモ(種@30)","サルサソース(@50)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/potato.jpg" },
-    { image:"./images/materials/potato.jpg" },
-    { image:"./images/materials/salsa_source.jpg" },
+    { image:"./images/materials/potato.png" },
+    { image:"./images/materials/potato.png" },
+    { image:"./images/materials/salsa_source.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3312,8 +3312,8 @@ const foodsData = [
   materials:["塩味ポップコーンバケツ(@470)","サルサウェーブポテトチップス(@110)","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/b_popcorn.jpg" },
-    { image:"./images/materials/salsa_chips.jpg" },
+    { image:"./images/materials/b_popcorn.png" },
+    { image:"./images/materials/salsa_chips.png" },
     { image:null },
     { image:null }
   ],
@@ -3334,8 +3334,8 @@ const foodsData = [
   materials:["キャラメルポップコーンバケツ(@420)","サルサウェーブポテトチップス(@110)","",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/r_popcorn.jpg" },
-    { image:"./images/materials/salsa_chips.jpg" },
+    { image:"./images/materials/r_popcorn.png" },
+    { image:"./images/materials/salsa_chips.png" },
     { image:null },
     { image:null }
   ],
@@ -3356,10 +3356,10 @@ const foodsData = [
   materials:["ロメインレタス(種@10)","ロメインレタス(種@10)","サルサソース(@50)","卵(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/romeinn.jpg" },
-    { image:"./images/materials/romeinn.jpg" },
-    { image:"./images/materials/salsa_source.jpg" },
-    { image:"./images/materials/egg.jpg" }
+    { image:"./images/materials/romeinn.png" },
+    { image:"./images/materials/romeinn.png" },
+    { image:"./images/materials/salsa_source.png" },
+    { image:"./images/materials/egg.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3378,9 +3378,9 @@ const foodsData = [
   materials:["野菜類ならなんでもOK","野菜類ならなんでもOK","ロメインレタスタコス(@120)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_vege2.jpg" },
-    { image:"./images/materials/all_vege2.jpg" },
-    { image:"./images/materials/romeinn_takos.jpg" },
+    { image:"./images/materials/all_vege2.png" },
+    { image:"./images/materials/all_vege2.png" },
+    { image:"./images/materials/romeinn_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3400,9 +3400,9 @@ const foodsData = [
   materials:["野シダ","野シダ","ロメインレタスタコス(@120)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/noshida.jpg" },
-    { image:"./images/materials/noshida.jpg" },
-    { image:"./images/materials/romeinn_takos.jpg" },
+    { image:"./images/materials/noshida.png" },
+    { image:"./images/materials/noshida.png" },
+    { image:"./images/materials/romeinn_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3422,9 +3422,9 @@ const foodsData = [
   materials:["野ニンニクガラシ","野ニンニクガラシ","ロメインレタスタコス(@120)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/noninniku.jpg" },
-    { image:"./images/materials/noninniku.jpg" },
-    { image:"./images/materials/romeinn_takos.jpg" },
+    { image:"./images/materials/noninniku.png" },
+    { image:"./images/materials/noninniku.png" },
+    { image:"./images/materials/romeinn_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3444,9 +3444,9 @@ const foodsData = [
   materials:["野ゴボウ","野ゴボウ","ロメインレタスタコス(@120)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/nogobou.jpg" },
-    { image:"./images/materials/nogobou.jpg" },
-    { image:"./images/materials/romeinn_takos.jpg" },
+    { image:"./images/materials/nogobou.png" },
+    { image:"./images/materials/nogobou.png" },
+    { image:"./images/materials/romeinn_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3466,9 +3466,9 @@ const foodsData = [
   materials:["野カラシナ","野カラシナ","ロメインレタス(@110)",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/nokarashina.jpg" },
-    { image:"./images/materials/nokarashina.jpg" },
-    { image:"./images/materials/romeinn_takos.jpg" },
+    { image:"./images/materials/nokarashina.png" },
+    { image:"./images/materials/nokarashina.png" },
+    { image:"./images/materials/romeinn_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3488,10 +3488,10 @@ const foodsData = [
   materials:["紅茶(@250)","果物ならなんでもOK","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3511,10 +3511,10 @@ const foodsData = [
   materials:["紅茶(@250)","リンゴ","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3533,10 +3533,10 @@ const foodsData = [
   materials:["紅茶(@250)","オレンジ","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3555,10 +3555,10 @@ const foodsData = [
   materials:["紅茶(@250)","ブルーベリー","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3577,10 +3577,10 @@ const foodsData = [
   materials:["紅茶(@250)","ラズベリー","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3599,10 +3599,10 @@ const foodsData = [
   materials:["紅茶(@250)","いちご(種@125)","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3621,10 +3621,10 @@ const foodsData = [
   materials:["紅茶(@250)","ブドウ(種@160)","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3643,10 +3643,10 @@ const foodsData = [
   materials:["紅茶(@250)","パイナップル(種@15)","春ブラウンシュガーパック(@50)","春のブラウンシュガーパック(@50)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/kotya.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" },
-    { image:"./images/materials/spring_sugar.jpg" }
+    { image:"./images/materials/kotya.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/spring_sugar.png" },
+    { image:"./images/materials/spring_sugar.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3665,9 +3665,9 @@ const foodsData = [
   materials:["春のフルーツティーならなんでもOK","甘口2種盛りバケツ(@530)","山菜レタスタコスならなんでもOK",""],
   level:1,
   materials_image:[
-    { image:"./images/materials/spring_tea.jpg" },
-    { image:"./images/materials/r_bucket.jpg" },
-    { image:"./images/materials/sansai_takos.jpg" },
+    { image:"./images/materials/spring_tea.png" },
+    { image:"./images/materials/r_bucket.png" },
+    { image:"./images/materials/sansai_takos.png" },
     { image:null }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
@@ -3687,10 +3687,10 @@ const foodsData = [
   materials:["春のフルーツティーならなんでもOK","塩味2種盛りバケツ(@580)","山菜レタスタコスならなんでもOK","山菜レタスタコスならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/spring_tea.jpg" },
-    { image:"./images/materials/b_bucket.jpg" },
-    { image:"./images/materials/sansai_takos.jpg" },
-    { image:"./images/materials/sansai_takos.jpg" }
+    { image:"./images/materials/spring_tea.png" },
+    { image:"./images/materials/b_bucket.png" },
+    { image:"./images/materials/sansai_takos.png" },
+    { image:"./images/materials/sansai_takos.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3709,10 +3709,10 @@ const foodsData = [
   materials:["藍藻パウダー(@50)","藍藻パウダー(@50)","スターフルーツ(種@10)","スターフルーツ(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/ransou.jpg" },
-    { image:"./images/materials/ransou.jpg" },
-    { image:"./images/materials/star_fruit.jpg" },
-    { image:"./images/materials/star_fruit.jpg" }
+    { image:"./images/materials/ransou.png" },
+    { image:"./images/materials/ransou.png" },
+    { image:"./images/materials/star_fruit.png" },
+    { image:"./images/materials/star_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3731,10 +3731,10 @@ const foodsData = [
   materials:["ウミエビ","トマト(種@10)","シーアスパラガス","小麦(種@95)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/umiebi.jpg" },
-    { image:"./images/materials/tomato.jpg" },
-    { image:"./images/materials/sea_asupara.jpg" },
-    { image:"./images/materials/wheat.jpg" }
+    { image:"./images/materials/umiebi.png" },
+    { image:"./images/materials/tomato.png" },
+    { image:"./images/materials/sea_asupara.png" },
+    { image:"./images/materials/wheat.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3753,10 +3753,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3775,10 +3775,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","スターフルーツ(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/star_fruit.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/star_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3798,10 +3798,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3820,10 +3820,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3842,10 +3842,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3864,10 +3864,10 @@ const foodsData = [
   materials:["ホタテ","小麦(種@95)","牛乳(@50)","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hotate.jpg" },
-    { image:"./images/materials/wheat.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/hotate.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3886,10 +3886,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","ジャムならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/all_jam.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/all_jam.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3908,10 +3908,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","リンゴジャム"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/jam_apple.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/jam_apple.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3930,10 +3930,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","ブルーベリージャム"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/jam_buruberi.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/jam_buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3952,10 +3952,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","スターフルーツジャム(@40)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/jam_star_fruit.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/jam_star_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3974,10 +3974,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","パイナップルジャム(@60)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/jam_pineapple.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/jam_pineapple.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -3996,10 +3996,10 @@ const foodsData = [
   materials:["スルメイカ","海ぶどう","ワカメ","いちごジャム(@500)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/surumeika.jpg" },
-    { image:"./images/materials/umibudo.jpg" },
-    { image:"./images/materials/wakame.jpg" },
-    { image:"./images/materials/jam_strawberry.jpg" }
+    { image:"./images/materials/surumeika.png" },
+    { image:"./images/materials/umibudo.png" },
+    { image:"./images/materials/wakame.png" },
+    { image:"./images/materials/jam_strawberry.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4018,10 +4018,10 @@ const foodsData = [
   materials:["海鮮トマトポタージュ(@105)","オーシャンアイスドリンク(@120)","ミニパールケーキならなんでもOK","ジャム添えイカ焼きならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomato_potage.jpg" },
-    { image:"./images/materials/ocean_ice.jpg" },
-    { image:"./images/materials/all_miniperlcake.jpg" },
-    { image:"./images/materials/all_ikayaki.jpg" }
+    { image:"./images/materials/tomato_potage.png" },
+    { image:"./images/materials/ocean_ice.png" },
+    { image:"./images/materials/all_miniperlcake.png" },
+    { image:"./images/materials/all_ikayaki.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4041,10 +4041,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","果物ならなんでもOK","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_fruit.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_fruit.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4064,10 +4064,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","リンゴ","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/ringo.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/ringo.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4087,10 +4087,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","オレンジ","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/orange.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/orange.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4110,10 +4110,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","ブルーベリー","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/buruberi.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/buruberi.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4133,10 +4133,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","ラズベリー","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/razuberi.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/razuberi.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4156,10 +4156,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","いちご(種@125)","いちご(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/strawberry.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4179,10 +4179,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","ブドウ(種@160)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/grape.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/grape.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4202,10 +4202,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","牛乳(@50)","パイナップル(種@15)","パイナップル(種@15)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/pineapple.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/pineapple.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4225,10 +4225,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","野菜ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/all_vege.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/all_vege.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4248,10 +4248,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","じゃがいも(種@30)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/potato.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/potato.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4271,10 +4271,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","トウモロコシ(種@170)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/corn.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/corn.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4294,10 +4294,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","トマト(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/tomato.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/tomato.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4317,10 +4317,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","ニンジン(種@25)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/carrot.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/carrot.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4340,10 +4340,10 @@ const foodsData = [
   materials:["果樹の炭(@50)","肉(@200)","肉(@200)","ナス(種@135)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/sumi.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/meat.jpg" },
-    { image:"./images/materials/eggplant.jpg" }
+    { image:"./images/materials/sumi.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/eggplant.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4363,10 +4363,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","魚ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/all_fish.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/all_fish.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4386,10 +4386,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","ペールゴールドガーパイク"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/palegold.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/palegold.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4409,10 +4409,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","ブラウンブロッチガーパイク"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/brown.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/brown.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4432,10 +4432,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","シルバーガーパイク"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/silver.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/silver.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4455,10 +4455,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","ブラックスポットガーパイク"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/black.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/black.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4478,10 +4478,10 @@ const foodsData = [
   materials:["ウチワサボテン(種@10)","凝縮ナツメペースト(@50)","凝縮ナツメペースト(@50)","ゴールデンガーパイク"],
   level:1,
   materials_image:[
-    { image:"./images/materials/saboten.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/natsume.jpg" },
-    { image:"./images/materials/gold.jpg" }
+    { image:"./images/materials/saboten.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/natsume.png" },
+    { image:"./images/materials/gold.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4501,10 +4501,10 @@ const foodsData = [
   materials:["サボテンジュースならなんでもOK","サボテンジュースならなんでもOK","野菜焼き肉ならなんでもOK","サボテンと魚のスープならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_sabotenjuice.jpg" },
-    { image:"./images/materials/all_sabotenjuice.jpg" },
-    { image:"./images/materials/all_yasaiyakiniku.jpg" },
-    { image:"./images/materials/all_sabotensoup.jpg" }
+    { image:"./images/materials/all_sabotenjuice.png" },
+    { image:"./images/materials/all_sabotenjuice.png" },
+    { image:"./images/materials/all_yasaiyakiniku.png" },
+    { image:"./images/materials/all_sabotensoup.png" }
   ],
   authTarget: null, // 認証マスターに必要な累計作成数（例: 720）。未設定はnull
   auth:false
@@ -4529,10 +4529,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","果物ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_fruit.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_fruit.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4553,10 +4553,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","リンゴ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/ringo.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/ringo.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4577,10 +4577,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","オレンジ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/orange.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/orange.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4601,10 +4601,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","ブルーベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/buruberi.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4625,10 +4625,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","ラズベリー"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/razuberi.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4649,10 +4649,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","イチゴ(種@125)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/strawberry.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/strawberry.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4673,10 +4673,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","ブドウ(種@160)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/grape.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/grape.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4697,10 +4697,10 @@ const foodsData = [
   materials:["ホオズキ(種@10)","シナモンココアパウダー(@50)","牛乳(@50)","パイナップル(種@15)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/hozuki.jpg" },
-    { image:"./images/materials/sinamonn_cocoa.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/pineapple.jpg" }
+    { image:"./images/materials/hozuki.png" },
+    { image:"./images/materials/sinamonn_cocoa.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/pineapple.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4721,10 +4721,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","野菜ならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/all_vege.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/all_vege.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4745,10 +4745,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","ジャガイモ(種@30)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/potato.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/potato.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4769,10 +4769,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","トウモロコシ(種@170)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/corn.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/corn.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4793,10 +4793,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","トマト(種@10)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/tomato.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/tomato.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4817,10 +4817,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","ニンジン(種@25)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/carrot.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/carrot.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4841,10 +4841,10 @@ const foodsData = [
   materials:["ナラタケ","かぼちゃ(種@10)","牛乳(@50)","ナス(種@135)"],
   level:1,
   materials_image:[
-    { image:"./images/materials/naratake.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/milk.jpg" },
-    { image:"./images/materials/eggplant.jpg" }
+    { image:"./images/materials/naratake.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/eggplant.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4865,9 +4865,9 @@ const foodsData = [
   materials:["トムヤムペースト(@50)","かぼちゃ(種@10)","イカならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomuyamu_paste.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/all_ika.jpg" }
+    { image:"./images/materials/tomuyamu_paste.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/all_ika.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4888,9 +4888,9 @@ const foodsData = [
   materials:["トムヤムペースト(@50)","かぼちゃ(種@10)","シリヤケイカ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomuyamu_paste.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/shiriyake_ika.jpg" }
+    { image:"./images/materials/tomuyamu_paste.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/shiriyake_ika.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4911,9 +4911,9 @@ const foodsData = [
   materials:["トムヤムペースト(@50)","かぼちゃ(種@10)","トラフコウイカ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomuyamu_paste.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/torafu_ika.jpg" }
+    { image:"./images/materials/tomuyamu_paste.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/torafu_ika.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4934,9 +4934,9 @@ const foodsData = [
   materials:["トムヤムペースト(@50)","かぼちゃ(種@10)","コウイカ"],
   level:1,
   materials_image:[
-    { image:"./images/materials/tomuyamu_paste.jpg" },
-    { image:"./images/materials/kabotya.jpg" },
-    { image:"./images/materials/kou_ika.jpg" }
+    { image:"./images/materials/tomuyamu_paste.png" },
+    { image:"./images/materials/kabotya.png" },
+    { image:"./images/materials/kou_ika.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false
@@ -4957,10 +4957,10 @@ const foodsData = [
   materials:["ホオズキホットココアならなんでもOK","ホオズキホットココアならなんでもOK","かぼちゃのクリームポタージュならなんでもOK","イカのトムヤムクンヌードルならなんでもOK"],
   level:1,
   materials_image:[
-    { image:"./images/materials/all_hozuki_cocoa.jpg" },
-    { image:"./images/materials/all_hozuki_cocoa.jpg" },
-    { image:"./images/materials/all_kabotya_potage.jpg" },
-    { image:"./images/materials/all_ika_noodle.jpg" }
+    { image:"./images/materials/all_hozuki_cocoa.png" },
+    { image:"./images/materials/all_hozuki_cocoa.png" },
+    { image:"./images/materials/all_kabotya_potage.png" },
+    { image:"./images/materials/all_ika_noodle.png" }
   ],
   authTarget: null, // フェス限定レシピのため認証マスター対象外
   auth:false

@@ -19,7 +19,7 @@ const flowerData = [
     name: "ヒナギク",
     nameI18n:{"ja":"ヒナギク","en":"Daisy","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/hinagiku.PNG",
-    seedImg: "./images/flowers/seed_hinagiku.jpg",
+    seedImg: "./images/flowers/seed_hinagiku.png",
     level: 3,
     growTime: 1080,   // 18時間
     seedPrice: 30,
@@ -34,7 +34,7 @@ const flowerData = [
     name: "パンジー",
     nameI18n:{"ja":"パンジー","en":"Pansy","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/pansy.PNG",
-    seedImg: "./images/flowers/seed_pansy.jpg",
+    seedImg: "./images/flowers/seed_pansy.png",
     level: 4,
     growTime: 1080,   // 18時間
     seedPrice: 30,
@@ -49,7 +49,7 @@ const flowerData = [
     name: "アンスリウム",
     nameI18n:{"ja":"アンスリウム","en":"Anthurium","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/anthurium.PNG",
-    seedImg: "./images/flowers/seed_anthurium.jpg",
+    seedImg: "./images/flowers/seed_anthurium.png",
     level: 5,
     growTime: 1440,   // 24時間
     seedPrice: 60,
@@ -64,7 +64,7 @@ const flowerData = [
     name: "ヒナゲシ",
     nameI18n:{"ja":"ヒナゲシ","en":"Poppy","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/hinageshi.PNG",
-    seedImg: "./images/flowers/seed_hinageshi.jpg",
+    seedImg: "./images/flowers/seed_hinageshi.png",
     level: 5,
     growTime: 1440,   // 24時間
     seedPrice: 60,
@@ -79,7 +79,7 @@ const flowerData = [
     name: "オランダカイウ",
     nameI18n:{"ja":"オランダカイウ","en":"Calla Lily","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/oranda_kaiu.PNG",
-    seedImg: "./images/flowers/seed_oranda_kaiu.jpg",
+    seedImg: "./images/flowers/seed_oranda_kaiu.png",
     level: 6,
     growTime: 1800,   // 30時間
     seedPrice: 90,
@@ -94,7 +94,7 @@ const flowerData = [
     name: "アサガオ",
     nameI18n:{"ja":"アサガオ","en":"Morning Glory","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/asagao.PNG",
-    seedImg: "./images/flowers/seed_asagao.jpg",
+    seedImg: "./images/flowers/seed_asagao.png",
     level: 6,
     growTime: 1800,   // 30時間
     seedPrice: 90,
@@ -109,7 +109,7 @@ const flowerData = [
     name: "カーネーション",
     nameI18n:{"ja":"カーネーション","en":"Carnation","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/carnation.PNG",
-    seedImg: "./images/flowers/seed_carnation.jpg",
+    seedImg: "./images/flowers/seed_carnation.png",
     level: 7,
     growTime: 1800,   // 30時間
     seedPrice: 120,
@@ -124,7 +124,7 @@ const flowerData = [
     name: "チューリップ",
     nameI18n:{"ja":"チューリップ","en":"Tulip","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/tulip.PNG",
-    seedImg: "./images/flowers/seed_tulip.jpg",
+    seedImg: "./images/flowers/seed_tulip.png",
     level: 8,
     growTime: 2880,   // 48時間
     seedPrice: 150,
@@ -139,7 +139,7 @@ const flowerData = [
     name: "ユリ",
     nameI18n:{"ja":"ユリ","en":"Lily","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/yuri.PNG",
-    seedImg: "./images/flowers/seed_yuri.jpg",
+    seedImg: "./images/flowers/seed_yuri.png",
     level: 9,
     growTime: 2880,   // 48時間
     seedPrice: 200,
@@ -154,7 +154,7 @@ const flowerData = [
     name: "バラ",
     nameI18n:{"ja":"バラ","en":"Rose","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/bara.PNG",
-    seedImg: "./images/flowers/seed_bara.jpg",
+    seedImg: "./images/flowers/seed_bara.png",
     level: 10,
     growTime: 4320,   // 72時間
     seedPrice: 300,
@@ -169,7 +169,7 @@ const flowerData = [
     name: "ヒヤシンス",
     nameI18n:{"ja":"ヒヤシンス","en":"Hyacinth","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/hyacinth.PNG",
-    seedImg: "./images/flowers/seed_hyacinth.jpg",
+    seedImg: "./images/flowers/seed_hyacinth.png",
     level: 11,
     growTime: 4320,   // 72時間
     seedPrice: 300,
@@ -184,7 +184,7 @@ const flowerData = [
     name: "コチョウラン",
     nameI18n:{"ja":"コチョウラン","en":"Moth Orchid","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/kochoран.PNG",
-    seedImg: "./images/flowers/seed_kochoран.jpg",
+    seedImg: "./images/flowers/seed_kochoран.png",
     level: 12,
     growTime: 4320,   // 72時間
     seedPrice: 300,
@@ -199,7 +199,7 @@ const flowerData = [
     name: "ゼラニウム",
     nameI18n:{"ja":"ゼラニウム","en":"Geranium","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/geranium.PNG",
-    seedImg: "./images/flowers/seed_geranium.jpg",
+    seedImg: "./images/flowers/seed_geranium.png",
     level: 13,
     growTime: 4320,   // 72時間
     seedPrice: 300,
@@ -216,7 +216,7 @@ const flowerData = [
     name: "メコノプシス",
     nameI18n:{"ja":"メコノプシス","en":"Himalayan Blue Poppy","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/mekonopsis.PNG",
-    seedImg: "./images/flowers/seed_mekonopsis.jpg",
+    seedImg: "./images/flowers/seed_mekonopsis.png",
     level: 3,
     growTime: 1440,   // 24時間
     seedPrice: 30,
@@ -232,7 +232,7 @@ const flowerData = [
     name: "タンポポ",
     nameI18n:{"ja":"タンポポ","en":"Dandelion","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/tanpopo.PNG",
-    seedImg: "./images/flowers/seed_tanpopo.jpg",
+    seedImg: "./images/flowers/seed_tanpopo.png",
     level: 3,
     growTime: 1440,   // 24時間
     seedPrice: 30,
@@ -248,7 +248,7 @@ const flowerData = [
     name: "積み木フラワー",
     nameI18n:{"ja":"積み木フラワー","en":"Building Block Flower","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/tsumiki_flower.PNG",
-    seedImg: "./images/flowers/seed_tsumiki_flower.jpg",
+    seedImg: "./images/flowers/seed_tsumiki_flower.png",
     level: 3,
     growTime: 1440,   // 24時間
     seedPrice: 30,
@@ -265,7 +265,7 @@ const flowerData = [
     name: "スイセン",
     nameI18n:{"ja":"スイセン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/suisen.PNG",
-    seedImg: "./images/flowers/seed_suisen.jpg",
+    seedImg: "./images/flowers/seed_suisen.png",
     level: 3,
     growTime: 1440,   // 24時間
     seedPrice: 30,
@@ -281,7 +281,7 @@ const flowerData = [
     name: "リュウカデンドロン・サマーサン",
     nameI18n:{"ja":"リュウカデンドロン・サマーサン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/summer.PNG",
-    seedImg: "./images/flowers/seed_summer.jpg",
+    seedImg: "./images/flowers/seed_summer.png",
     level: 1,
     growTime: 1440,   // 24時間
     seedPrice: 30,
@@ -298,7 +298,7 @@ const flowerData = [
     name: "ヒガンバナ",
     nameI18n:{"ja":"ヒガンバナ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/higanbana.PNG",
-    seedImg: "./images/flowers/seed_higanbana.jpg",
+    seedImg: "./images/flowers/seed_higanbana.png",
     level: 1,
     growTime: 1440,   // 1日(24時間)
     seedPrice: 30,

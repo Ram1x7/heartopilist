@@ -20,7 +20,10 @@ const SP = vm.runInNewContext(spotsSrc + ';REAL_DAILY_SPOTS', { HD: null });
 const linksSrc = proto.match(/var MAP_LINK_LOCATIONS = (?:\(HD && HD\.\w+\) \|\| )?(\{.*?\});/)[1];
 // キーの並び順はちがっても同じとみなす
 const sortKeys = v => Array.isArray(v) ? v.map(sortKeys) : (v && typeof v === 'object') ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v;
-const plain = x => sortKeys(JSON.parse(JSON.stringify(x)));
+// 画像の場所は拡張子をのぞいて比べる（素材・種の画像は、切り抜きにしたときに .jpg → .png にしたため。new-ui/build/jpg-to-png.json）
+const imgStem = v => typeof v === 'string' && /^images\/.+\.(jpg|png|PNG|webp)$/.test(v) ? v.replace(/\.[^.\/]+$/, '') : v;
+const stemAll = v => Array.isArray(v) ? v.map(stemAll) : (v && typeof v === 'object') ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, stemAll(x)])) : imgStem(v);
+const plain = x => sortKeys(stemAll(JSON.parse(JSON.stringify(x))));
 // 並びや中身のちがいを、わかりやすく出す
 function diff(name, a, b) {
   a = plain(a); b = plain(b);
