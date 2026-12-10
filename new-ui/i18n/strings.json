@@ -1219,10 +1219,6 @@
   "ja": "定時クエスト",
   "ctx": "+ '<div class=\"tsec-title\"><span>定時クエスト</span><span class=\"tsec-right\">時刻はJST</span></div>'"
  },
- "nu_8497a33ffb": {
-  "ja": "時刻はJST",
-  "ctx": "+ '<div class=\"tsec-title\"><span>定時クエスト</span><span class=\"tsec-right\">時刻はJST</span></div>'"
- },
  "nu_f8baa18256": {
   "ja": "ガチャ ",
   "ctx": "var label = (ev.category === \"gacha\" ? \"ガチャ \" : \"\") + ev.name;"
@@ -2765,6 +2761,18 @@
  },
  "nu_in_dh": {
   "ja": "{d}日{h}時間後",
+  "ctx": "manual"
+ },
+ "nu_srv_label": {
+  "ja": "サーバー",
+  "ctx": "manual"
+ },
+ "nu_srv_time_of": {
+  "ja": "{s}の時刻",
+  "ctx": "manual"
+ },
+ "nu_srv_help": {
+  "ja": "時計の横のサーバー選択で表示時刻を切り替えられます。出現判定自体は常に日本時間（JST）基準で、表示のみ選んだサーバーの時間帯に変換されます。",
   "ctx": "manual"
  }
 }

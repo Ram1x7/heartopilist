@@ -594,6 +594,9 @@ body::before{
 .today-card{ background:var(--paper); border:1.5px solid var(--card-b); border-radius:var(--r); padding:14px 16px; display:flex; flex-direction:column; gap:12px; }
 .icon-btn-sm{ flex-shrink:0; width:32px; height:32px; border-radius:50%; border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink); font-size:15px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 
+.srv-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.srv-clock{ font-size:20px; font-weight:800; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); }
+.srv-sel{ flex-shrink:0; height:32px; border-radius:999px; border:1.5px solid var(--card-b); padding:0 12px; background:var(--paper2); color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; max-width:60%; }
 .weather-compact{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .wc-col{ display:flex; flex-direction:column; align-items:center; gap:2px; background:var(--paper2); border-radius:var(--rb); padding:8px 4px; }
 .wc-label{ font-size:11px; color:var(--ink2); font-weight:700; }
@@ -1659,6 +1662,24 @@ function fmtDexTime(arr){
   if(start) result.push(start.split("-")[0]+"〜"+prev.split("-")[1]);
   return result.join("/");
 }
+// 出現時間帯を選んだサーバーの時間で（本サイト js/main.js の formatTimeForServer() と同じ。Asia は fmtDexTime と同じ）
+function fmtDexTimeSrv(arr){
+  if(arr.length === 4) return T("nu_3cfe174eed","全時間");
+  var delta = serverOffset() - 9;
+  if(delta === 0) return fmtDexTime(arr);
+  var zoneHours = { "0-6":[0,6], "6-12":[6,12], "12-18":[12,18], "18-0":[18,24] };
+  var covered = []; for(var i = 0; i < 24; i++) covered.push(false);
+  arr.forEach(function(z){ var r = zoneHours[z]; if(!r) return; for(var h = r[0]; h < r[1]; h++) covered[((h + delta) % 24 + 24) % 24] = true; });
+  if(covered.every(function(v){ return !v; })) return "";
+  var ranges = [], start = null;
+  for(var h2 = 0; h2 < 24; h2++){
+    if(covered[h2] && start === null) start = h2;
+    if(!covered[h2] && start !== null){ ranges.push([start, h2]); start = null; }
+  }
+  if(start !== null) ranges.push([start, 24]);
+  if(ranges.length > 1 && ranges[0][0] === 0 && ranges[ranges.length-1][1] === 24){ var first = ranges.shift(); ranges[ranges.length-1][1] = 24 + first[1]; }
+  return ranges.map(function(r){ return (r[0] % 24)+"〜"+(r[1] % 24); }).join("/");
+}
 // 料理・園芸の時間表記（本サイト foods.html / garden.html の formatTime() と同じ）
 function fmtMinutes(min){
   if(!min) return T("nu_4e20186bf6","即時");
@@ -1688,7 +1709,7 @@ function catalogDetailRows(catKey, item){
   var rows = [[T("nu_loc", "場所"), escHTML(LOC(item.location || "")) + (hasMapLink(item.location) ? ' <a class="cm-maplink" href="#map">'+mapIcon("pin",11)+T("nu_view_map", "地図で見る")+'</a>' : '')]];
   if(catKey !== "kabotya"){
     rows.push([T("nu_26c9825af1","天気"), fmtDexWeather(item.weather)]);
-    rows.push([T("nu_75e2e17545","時間"), fmtDexTime(item.time)]);
+    rows.push([T("nu_75e2e17545","時間"), fmtDexTimeSrv(item.time)]);
   }
   if(item.designShape) rows.push([T("nu_8207ee2424","デザイン"), item.designShape]);
   if(item.craftAnswer) rows.push([T("nu_e793bcb10f","回答"), item.craftAnswer]);
@@ -2308,8 +2329,8 @@ function renderNowFilterSheet(){
 document.getElementById("nowFilterReset").addEventListener("click", function(){ nowResetFilters(); renderNowFilterSheet(); });
 document.getElementById("nowFilterApply").addEventListener("click", function(){ closeSheet(); renderNow(); });
 function renderNow(){
-  var now = new Date();
-  var ny = now.getFullYear(), nm = now.getMonth(), nd = now.getDate(), nh = now.getHours();
+  var jp = jstNowParts();
+  var ny = jp.y, nm = jp.m, nd = jp.d, nh = jp.h;
   var curWin = nh < 6 ? 0 : nh < 12 ? 1 : nh < 18 ? 2 : 3;
   var curWeatherName = dayWindowWeatherName(ny, nm, nd, curWin);
   var zone = ZONE_BY_WINDOW[curWin];
@@ -2320,7 +2341,7 @@ function renderNow(){
   +   '<div class="ph-text">'
   +     '<div class="ph-eyebrow">Now</div>'
   +     ('<h1 class="ph-title">'+T("nu_b9a83adc46",'いま出現中')+'</h1>')
-  +     ('<p class="ph-sub">'+T("nu_cb20ee0d33",'今の天気（'))+W(curWeatherName)+T("nu_f67ea207f6",'）・時間帯（')+zone+(T("nu_e324b20c88",'）に合わせて、今つかまえられる生き物や彫刻をまとめて確認できます。')+'</p>')+helpBtn()
+  +     ('<p class="ph-sub">'+T("nu_cb20ee0d33",'今の天気（'))+W(curWeatherName)+T("nu_f67ea207f6",'）・時間帯（')+srvZone(zone)+(T("nu_e324b20c88",'）に合わせて、今つかまえられる生き物や彫刻をまとめて確認できます。')+'</p>')+helpBtn()
   +   '</div>'
   +   '<div class="ph-deco">'+birdDecoSvg()+'</div>'
   + '</div></div>'
@@ -2509,7 +2530,7 @@ function renderBugTimerWidget(show){
     q("fabtxt").innerHTML = nextT ? '<span class="bt-fab-sec">'+T("nu_bt_sec", "{s}秒", {s: fmtSec(nextT - now)})+'</span><small>'+T("nu_bt_next", "次のリポップ")+'</small>' : T("nu_bt_fab1", "虫リポップ")+'<small>'+T("nu_bt_fab2", "タイマー")+'</small>';
     q("fabn").hidden = !n; q("fabn").textContent = n;
     // 大きいタイマー
-    q("clock").textContent = new Date(now).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    q("clock").textContent = serverClockText(now);
     q("count").textContent = bugTimerCount;
     var box = q("nextbox");
     box.classList.toggle("live", !!nextT); box.classList.toggle("ready", !nextT);
@@ -2743,23 +2764,24 @@ function homeHero(){
 }
 function featherIconStatic(){ return '<svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;display:inline;vertical-align:-1px;"><path d="M19 5c-5 0-11 2-13 10-.4 1.6 1 3 2.6 2.6C16.5 15.6 19 10 19 5z"/></svg>'; }
 function renderHome(){
-  var now = new Date();
-  var ny = now.getFullYear(), nm = now.getMonth(), nd = now.getDate(), nh = now.getHours();
+  var jp = jstNowParts();
+  var ny = jp.y, nm = jp.m, nd = jp.d, nh = jp.h;
   var todayKey = dateKeyOf(ny, nm, nd);
   var curWin = nh < 6 ? 0 : nh < 12 ? 1 : nh < 18 ? 2 : 3;
   var curWeatherName = dayWindowWeatherName(ny, nm, nd, curWin);
   var nextWin = (curWin + 1) % 4;
-  var nextDate = curWin === 3 ? new Date(ny, nm, nd + 1) : new Date(ny, nm, nd);
-  var nextWeatherName = dayWindowWeatherName(nextDate.getFullYear(), nextDate.getMonth(), nextDate.getDate(), nextWin);
+  var nextDate = curWin === 3 ? new Date(Date.UTC(ny, nm, nd + 1)) : new Date(Date.UTC(ny, nm, nd));
+  var nextWeatherName = dayWindowWeatherName(nextDate.getUTCFullYear(), nextDate.getUTCMonth(), nextDate.getUTCDate(), nextWin);
   var html = homeHero()
   + '<div class="wrap">'
   +   ('<div class="sectitle"><h2>'+T("nu_d3ed7312f0",'今日の天気と場所')+'</h2></div>')
   +   '<div class="today-card rv">'
+  +     '<div class="srv-row"><span class="srv-clock" id="srvClock">'+serverClockText()+'</span>'+serverSelectHTML("srvSel")+'</div>'
   +     '<div class="weather-compact">'
   +       ('<div class="wc-col"><span class="wc-label">'+T("nu_2f6d0df025",'今の天気')+'</span><span class="wc-val">')+weatherIconHTMLByName(curWeatherName,18,nh)+W(curWeatherName)+'</span></div>'
   +       ('<div class="wc-col"><span class="wc-label">'+T("nu_d0c1eeccb5",'次の天気')+'</span><span class="wc-val">')+weatherIconHTMLByName(nextWeatherName,18,WINDOW_REP_HOUR[nextWin])+W(nextWeatherName)+'</span></div>'
   +     '</div>'
-  +     '<div class="today-hourstrip">'+todayHourChipsHTML(now)+'</div>'
+  +     '<div class="today-hourstrip">'+todayHourChipsHTML(jp)+'</div>'
   +     '<div class="spot-cols">'
   +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("hotaruishi",56)+'</div><div class="spot-addr">'+escHTML(SPOT(realSpotLabel("hotaru",todayKey)))+'</div></div>'
   +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("oku",56)+'</div><div class="spot-addr">'+escHTML(SPOT(realSpotLabel("oak",todayKey)))+'</div></div>'
@@ -2773,7 +2795,7 @@ function renderHome(){
   +   homeGardenHTML()
   +   ('<div class="sectitle"><h2>'+T("nu_340ba3962c",'カレンダー')+'</h2></div>')
   +   '<div class="cal-card rv" id="calCard"></div>'
-  +   ('<div class="sectitle"><h2>'+T("nu_3be156a58a",'いま出現中（'))+W(curWeatherName)+T("nu_6ddb737e5e",'・')+ZONE_BY_WINDOW[curWin]+(T("nu_76f984e78f",'）')+'</h2><a class="now-more" href="#zukan">'+T("nu_55675569a2",'もっと見る →')+'</a></div>')
+  +   ('<div class="sectitle"><h2>'+T("nu_3be156a58a",'いま出現中（'))+W(curWeatherName)+T("nu_6ddb737e5e",'・')+srvZone(ZONE_BY_WINDOW[curWin])+(T("nu_76f984e78f",'）')+'</h2><a class="now-more" href="#zukan">'+T("nu_55675569a2",'もっと見る →')+'</a></div>')
   +   '<div class="now-strip rv" id="nowStrip"></div>'
   +   ('<div class="sectitle"><h2>'+T("nu_22ae3de486",'記録の進み具合')+'</h2></div>')
   +   homeProgressHTML()
@@ -2790,6 +2812,7 @@ function renderHome(){
   document.getElementById("openTasksBtn").addEventListener("click", openTasksSheet);
   document.getElementById("openExpiringBtn").addEventListener("click", openExpiringSheet);
   document.getElementById("openUpcomingBtn").addEventListener("click", openUpcomingSheet);
+  document.getElementById("srvSel").addEventListener("change", function(e){ setServer(e.target.value); });
   renderCalendar();
   var nowResults = nowAppearingAll(curWeatherName, ZONE_BY_WINDOW[curWin]).slice(0, 12);
   var strip = document.getElementById("nowStrip");
@@ -2814,12 +2837,12 @@ function gicon(key, size){
   return '<img class="gico" src="'+GENRE_IMG[key]+'" alt=""'+(size?' style="width:'+size+'px;height:'+size+'px;"':'')+'>';
 }
 var TODAY_HOUR_LABELS = [T("nu_4c49a5ba25","今"),T("nu_f2494c5cfd","1時間後"),T("nu_68808ec7db","2時間後"),T("nu_916d7e3c8d","3時間後"),T("nu_7023cf2be0","4時間後"),T("nu_4b4299d3b2","5時間後")];
-function todayHourChipsHTML(now){
+function todayHourChipsHTML(jp){
   var html = "";
   for(var i=0;i<6;i++){
-    var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours()+i);
-    var wname = dayHourWeatherName(dt.getFullYear(), dt.getMonth(), dt.getDate(), dt.getHours());
-    html += '<div class="today-hourchip">'+weatherIconHTMLByName(wname,20,dt.getHours())+'<span>'+TODAY_HOUR_LABELS[i]+'</span><span>'+W(wname)+'</span></div>';
+    var dt = new Date(Date.UTC(jp.y, jp.m, jp.d, jp.h+i));
+    var wname = dayHourWeatherName(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), dt.getUTCHours());
+    html += '<div class="today-hourchip">'+weatherIconHTMLByName(wname,20,dt.getUTCHours())+'<span>'+TODAY_HOUR_LABELS[i]+'</span><span>'+W(wname)+'</span></div>';
   }
   return html;
 }
@@ -3000,6 +3023,51 @@ document.addEventListener("click", function(e){
   if(location.hash === "#events"){ e.preventDefault(); closeSheet(); ROUTES.events(); window.scrollTo(0,0); }
 }, true);
 function jstNowDate(){ return new Date(Date.now() + 9 * 3600000); }
+/* ---------- サーバーの選択（本サイト js/main.js の SERVERS / setServer と同じ） ----------
+   天気・出現の判定は常にJST（UTC+9）。サーバーを選ぶと、時計と時刻の「表示」だけがそのサーバーの時間になる。
+   保存名は本サイトと同じ gameServer */
+var SERVERS = {
+  asia:     { label:"Asia",     offset: 9  },
+  tw_hk_mo: { label:"TW/HK/MO", offset: 8  },
+  sea:      { label:"SEA",      offset: 7  },
+  global:   { label:"Global",   offset: 1  },
+  america:  { label:"America",  offset: -5 }
+};
+var SERVER_ORDER = ["asia","tw_hk_mo","sea","global","america"];
+var currentServer = S.prefs.server();
+if(!SERVERS[currentServer]) currentServer = "asia";
+function serverOffset(){ return (SERVERS[currentServer] || SERVERS.asia).offset; }
+function serverOptionLabel(k){ var o = SERVERS[k].offset; return SERVERS[k].label+" (UTC"+(o >= 0 ? "+" : "")+o+")"; }
+function setServer(k){
+  if(!SERVERS[k]) return;
+  currentServer = k;
+  S.prefs.setServer(k);
+  route();
+}
+// 今のJSTの年・月(0-11)・日・時（天気・出現・カレンダーの「今日」の判定用）
+function jstNowParts(){ var d = jstNowDate(); return { y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), h:d.getUTCHours() }; }
+// JSTの時(0-23)を、選んだサーバーの時に（表示専用）
+function srvHour(h){ return ((h + serverOffset() - 9) % 24 + 24) % 24; }
+// "HH:MM"（JST）を表示用の "H:MM" に（本サイトの jstTimeStrToServerDisplay と同じ）
+function srvTimeStr(hhmm){ var hm = hhmm.split(":").map(Number); return srvHour(hm[0])+":"+String(hm[1]).padStart(2, "0"); }
+// 時間帯 "0-6" などを表示用に（Asia はそのまま）
+function srvZone(z){
+  if(serverOffset() === 9) return z;
+  var p = z.split("-").map(Number), a = srvHour(p[0]), b = srvHour(p[1] % 24);
+  return a+"-"+(b === 0 ? 24 : b);
+}
+// サーバーの時計 "HH:MM:SS"
+function serverClockText(ts){
+  var d = new Date((ts == null ? Date.now() : ts) + serverOffset() * 3600000);
+  return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(function(n){ return String(n).padStart(2, "0"); }).join(":");
+}
+function serverSelectHTML(id){
+  return '<select class="srv-sel" id="'+id+'" aria-label="'+T("nu_srv_label", "サーバー")+'">'
+    + SERVER_ORDER.map(function(k){ return '<option value="'+k+'"'+(k === currentServer ? " selected" : "")+'>'+serverOptionLabel(k)+'</option>'; }).join("")
+    + '</select>';
+}
+// ホームの時計を1秒ごとに進める
+setInterval(function(){ var el = document.getElementById("srvClock"); if(el) el.textContent = serverClockText(); }, 1000);
 function jstTodayAt(hhmm, offsetDays){
   var hm = hhmm.split(":").map(Number);
   var d = jstNowDate();
@@ -3100,7 +3168,7 @@ function renderTasksBody(){
     var soon = m !== null && m <= 60;
     var qsrc = questIconSrc(q.name);
     return '<div class="quest-row">'
-      + '<span class="quest-time">'+q.times.join(" / ")+'</span>'
+      + '<span class="quest-time">'+q.times.map(srvTimeStr).join(" / ")+'</span>'
       + '<span class="quest-name">'+(qsrc ? '<img class="quest-ico" src="'+qsrc+'" alt="">' : '')+'<span>'+nameHtml+'</span></span>'
       + '<span class="quest-left'+(soon?" soon":"")+'">'+(m === null ? "-" : fmtMinutesUntil(m))+'</span>'
     + '</div>';
@@ -3109,7 +3177,7 @@ function renderTasksBody(){
   document.getElementById("infoBody").innerHTML =
     ('<div class="tsec-title"><span>'+T("nu_2750b41779",'毎日更新系')+' <b class="tsec-count">')+doneCount+' / '+updates.length+('</b></span><span class="tsec-right">'+T("nu_997686e5a5",'次の更新まで')+' ')+(nextMins.length ? fmtMinutesUntil(nextMins[0]) : "-")+'</span></div>'
     + updateRows
-    + ('<div class="tsec-title"><span>'+T("nu_61abf905a4",'定時クエスト')+'</span><span class="tsec-right">'+T("nu_8497a33ffb",'時刻はJST')+'</span></div>')
+    + ('<div class="tsec-title"><span>'+T("nu_61abf905a4",'定時クエスト')+'</span><span class="tsec-right">'+T("nu_srv_time_of", "{s}の時刻", {s: SERVERS[currentServer].label})+'</span></div>')
     + questRows;
 
   document.querySelectorAll("#infoBody .task-check").forEach(function(btn){
@@ -3138,9 +3206,9 @@ var REAL_DAILY_SPOTS = {
 // （同じ日付なら常に同じ内容になるが、実際の出現地・天気とは一致しない）
 var calViewYear, calViewMonth; // calViewMonth: 0-11
 (function initCalendarState(){
-  var now = new Date();
-  calViewYear = now.getFullYear();
-  calViewMonth = now.getMonth();
+  var jp = jstNowParts();
+  calViewYear = jp.y;
+  calViewMonth = jp.m;
 })();
 var WEEKDAY_LABELS_JA = ["日","月","火","水","木","金","土"];
 var WINDOW_WEATHER_POOL_JA = ["晴れ","雨","くもり","小雨","虹"]; // 実データが無い日だけのフォールバック用
@@ -3282,7 +3350,7 @@ function renderCalendar(){
     var nextCount = 7 - rem;
     for(var d2 = 1; d2 <= nextCount; d2++){ cells.push({ y: m === 11 ? y + 1 : y, m: (m + 1) % 12, d: d2, other: true }); }
   }
-  var now = new Date();
+  var jpToday = jstNowParts();
 
   var weekHeader = WEEKDAY_LABELS_JA.map(function(wd, i){
     var cls = i === 0 ? "sun" : (i === 6 ? "sat" : "weekday");
@@ -3290,7 +3358,7 @@ function renderCalendar(){
   }).join("");
 
   var dayCells = cells.map(function(c){
-    var isToday = !c.other && c.y === now.getFullYear() && c.m === now.getMonth() && c.d === now.getDate();
+    var isToday = !c.other && c.y === jpToday.y && c.m === jpToday.m && c.d === jpToday.d;
     var dk = dateKeyOf(c.y, c.m, c.d);
     var hours = [0,1,2,3].map(function(w){ return dayWindowSummaryIconsHTML(c.y, c.m, c.d, w, 8); }).join("");
     return '<button type="button" class="cal-day'+(isToday?" today":"")+(c.other?" other-month":"")+'" data-y="'+c.y+'" data-m="'+c.m+'" data-d="'+c.d+'">'
@@ -3337,7 +3405,7 @@ function openDayDetail(y, m, d){
   var hourRows = [];
   for(var h = 0; h < 24; h++){
     var name = dayHourWeatherName(y, m, d, h);
-    hourRows.push('<div class="cal-detail-row">'+weatherIconHTMLByName(name, 20, h)+'<span>'+String(h).padStart(2,"0")+':00</span><span>'+W(name)+'</span></div>');
+    hourRows.push('<div class="cal-detail-row">'+weatherIconHTMLByName(name, 20, h)+'<span>'+String(srvHour(h)).padStart(2,"0")+':00</span><span>'+W(name)+'</span></div>');
   }
   document.getElementById("infoHeadLabel").textContent = (m+1)+T("nu_cc80b2f742","月")+d+T("nu_91f4d6ad91","日の詳細");
   document.getElementById("infoBody").innerHTML =
@@ -3348,7 +3416,7 @@ function openDayDetail(y, m, d){
     +   ('<div class="cal-spot" style="gap:4px;"><span class="wi wi-hotaruishi" style="width:40px;height:40px;"></span><span style="font-size:12.5px;color:var(--ink);">'+T("nu_0ff88ce48d",'蛍石：'))+escHTML(SPOT(hotaru))+'</span></div>'
     +   ('<div class="cal-spot" style="gap:4px;"><span class="wi wi-oku" style="width:40px;height:40px;"></span><span style="font-size:12.5px;color:var(--ink);">'+T("nu_70df7340b4",'オーク：'))+escHTML(SPOT(oak))+'</span></div>'
     + '</div>'
-    + ('<p class="badge-note" style="margin:10px 0 0;">'+T("nu_ef8110e03d",'1時間ごとの天気'))+(isReal?T("nu_930a5591e6","（実データ）"):T("nu_880bceb9ce","（収集範囲外のため仮データ）"))+'</p>'
+    + ('<p class="badge-note" style="margin:10px 0 0;">'+T("nu_ef8110e03d",'1時間ごとの天気'))+(isReal?T("nu_930a5591e6","（実データ）"):T("nu_880bceb9ce","（収集範囲外のため仮データ）"))+(serverOffset() === 9 ? '' : '<br>'+T("forecast_server_time_note", "時刻は選択中のサーバー時間で表示しています"))+'</p>'
     + '<div class="hourly-scroll">'+hourRows.join("")+'</div>';
   openSheet(document.getElementById("infoSheet"));
 }
@@ -4132,9 +4200,9 @@ function createMapView(host, opts){
 
   // 現在の天気・時間帯（ホームの「いま出現中」と同じ判定）
   function currentWeatherAndZone(){
-    var now = new Date(), h = now.getHours();
+    var jp = jstNowParts(), h = jp.h;
     var win = h < 6 ? 0 : h < 12 ? 1 : h < 18 ? 2 : 3;
-    var name = dayWindowWeatherName(now.getFullYear(), now.getMonth(), now.getDate(), win);
+    var name = dayWindowWeatherName(jp.y, jp.m, jp.d, win);
     return { zone: ZONE_BY_WINDOW[win], weather: WEATHER_DEX_CATEGORY[name] || name, cat: WEATHER_DEX_CATEGORY[name] || "晴れ" };
   }
 
@@ -4584,7 +4652,8 @@ function renderUpdates(){
 var HELP = {
   home:[[T("nu_fec4c454dd","このページで分かること"),T("nu_565bd87925","今日の天気、蛍石・オークの木の場所、今日やること、お知らせ、カレンダーなど、毎日見たい情報をまとめています。")],
     [T("nu_de234f7934","使い方"),T("nu_4d2784451b","「今日やることリスト」で、定時クエストや毎日更新系の作業にチェックを付けられます。カレンダーの日付をおすと、その日の6時間ごとの天気が見られます。「図鑑と一覧」から、それぞれのページへ進めます。")],
-    [T("nu_bfc0b0d7d8","知っておくとよいこと"),T("nu_be92564591","毎日更新系は、朝6:00から次の日の5:59までを1日として切りかわります。カレンダーの●は、イベント・ガチャ・ギフトコードがはじまる日やおわる日です。")]],
+    [T("nu_bfc0b0d7d8","知っておくとよいこと"),T("nu_be92564591","毎日更新系は、朝6:00から次の日の5:59までを1日として切りかわります。カレンダーの●は、イベント・ガチャ・ギフトコードがはじまる日やおわる日です。")],
+    [T("nu_srv_label","サーバー"),T("nu_srv_help","時計の横のサーバー選択で表示時刻を切り替えられます。出現判定自体は常に日本時間（JST）基準で、表示のみ選んだサーバーの時間帯に変換されます。")]],
   now:[[T("nu_fec4c454dd","このページで分かること"),T("nu_499a4dced4","今の天気と時間帯に合わせて、今つかまえられる生き物や、作れる彫刻をまとめてのせています。")],
     [T("nu_5f5e16ca0b","使い方"),T("nu_59f7f45d23","上のボタンで、魚・虫・鳥などに分けて見られます。名前で検索もできます。右下の「虫リポップ」をおすと、虫のリポップタイマーが大きく開きます。虫を捕まえた瞬間に「1分タイマー開始」をおすと、また出てくるまでの1分をはかります。ダブルバブルで2匹とれたときは「ダブルバブル」をおすと、タイマーは1つのまま捕獲数が2つふえます。「▾」で小さくもどせます。検索のらんの横の「絞り込み」で、出現モード（今出現するもの全て・今の天気限定・今は出現しない・すべて）や、シーズン・フェス限定のみ、レベルのはんいをえらべます。右の並べかえで、レベル順・未コンプ順・未認証順・売値順にできます。カードをおすと、くわしい情報が出ます。")],
     [T("nu_bfc0b0d7d8","知っておくとよいこと"),T("nu_3a4f333ec9","天気と時間帯がかわると、出てくるものもかわります。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、出現モードに関係なくいつも出ます。")]],

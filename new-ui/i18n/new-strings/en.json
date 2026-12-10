@@ -273,7 +273,6 @@
  "nu_2750b41779": "Daily refreshes",
  "nu_997686e5a5": "Until next refresh",
  "nu_61abf905a4": "Scheduled quests",
- "nu_8497a33ffb": "Times in JST",
  "nu_f8baa18256": "Gacha ",
  "nu_187c49ea74": " (exchange deadline)",
  "nu_e41d67d68d": " expires",
@@ -658,5 +657,8 @@
  "nu_in_h": "{h} hr later",
  "nu_in_hm": "{h} hr {m} min later",
  "nu_in_d": "{d} d later",
- "nu_in_dh": "{d} d {h} hr later"
+ "nu_in_dh": "{d} d {h} hr later",
+ "nu_srv_label": "Server",
+ "nu_srv_time_of": "{s} time",
+ "nu_srv_help": "Use the server selector next to the clock to change the displayed time. Appearance is always calculated in Japan time (JST); only the displayed time is converted to the selected server's time zone."
 }

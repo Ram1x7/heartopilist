@@ -91,3 +91,10 @@ TR.update({
 "in_d": ["{d} d later", "{d}天后", "{d}天後", "{d}일 후", "{d} วันข้างหน้า"],
 "in_dh": ["{d} d {h} hr later", "{d}天{h}小时后", "{d}天{h}小時後", "{d}일 {h}시간 후", "{d} วัน {h} ชั่วโมงข้างหน้า"],
 })
+TR.update({
+"srv_label": ["Server", "服务器", "伺服器", "서버", "เซิร์ฟเวอร์"],
+"srv_time_of": ["{s} time", "{s}时间", "{s}時間", "{s} 시간", "เวลา {s}"],
+})
+TR.update({
+"srv_help": ["Use the server selector next to the clock to change the displayed time. Appearance is always calculated in Japan time (JST); only the displayed time is converted to the selected server's time zone.", "可通过时钟旁的服务器选择切换显示时间。出现判定始终以日本时间（JST）为准，仅显示时间会转换为所选服务器的时区。", "可透過時鐘旁的伺服器選擇切換顯示時間。出現判定始終以日本時間（JST）為準，僅顯示時間會轉換為所選伺服器的時區。", "시계 옆의 서버 선택으로 표시 시간을 바꿀 수 있어요. 출현 판정은 항상 일본 시간(JST) 기준이며, 표시 시간만 선택한 서버의 시간대로 바뀌어요.", "เปลี่ยนเวลาที่แสดงได้จากตัวเลือกเซิร์ฟเวอร์ข้างนาฬิกา การคำนวณการปรากฏใช้เวลาญี่ปุ่น (JST) เสมอ เฉพาะเวลาที่แสดงเท่านั้นที่แปลงเป็นเขตเวลาของเซิร์ฟเวอร์ที่เลือก"],
+})
