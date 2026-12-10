@@ -226,6 +226,7 @@
     server: function () { return readRaw(KEYS.gameServer) || "asia"; },
     setServer: function (s) { return writeRaw(KEYS.gameServer, s); },
     lang: function () { return readRaw(KEYS.lang); },
+    setLang: function (l) { return writeRaw(KEYS.lang, l); },
     ui: function (name, fallback) { var k = UI_KEYS[name]; if (!k) return fallback; var v = readJSON(k, undefined); return v === undefined ? fallback : v; },
     setUi: function (name, value) { var k = UI_KEYS[name]; if (!k) return false; return value === undefined ? removeRaw(k) : writeJSON(k, value); }
   };
