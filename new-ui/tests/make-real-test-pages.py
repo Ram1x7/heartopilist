@@ -13,9 +13,18 @@ for name in os.listdir(ROOT):
     if not os.path.lexists(dst): os.symlink(os.path.join(ROOT, name), dst)
 files = sorted(f for f in os.listdir(os.path.join(ROOT, "js")) if re.match(r"data-.*\.js$", f) and f != "data-sync.js")
 files.sort(key=lambda f: 1 if re.search(r"apk|reviewed", f) else 0)  # 追加データは本体のあと
-head = '<meta name="hatopi-urls" content="real">\n' + "".join('<script src="js/%s"></script>\n' % f for f in files) + '<script src="new-ui/js/hatopi-data.js"></script>\n'
+head = ('<meta name="hatopi-urls" content="real">\n' + "".join('<script src="js/%s"></script>\n' % f for f in files)
+        + '<script src="new-ui/js/hatopi-data.js"></script>\n<script src="new-ui/js/hatopi-cutouts.js"></script>\n')
 src = open(proto, encoding="utf-8").read()
 src = src.replace('<script src="assets/catalog.js"></script>\n', "")  # 試作の写したデータは読みこまない
+# ページに埋めこんだ画像（data:image/...）を、images/new-ui/ のファイルの場所に置きかえる
+import hashlib, json
+manifest = json.load(open(os.path.join(ROOT, "new-ui", "build", "inline-images.json")))
+def to_file(m):
+    path = manifest.get(hashlib.sha1(m.group(0).encode()).hexdigest())
+    if not path: raise SystemExit("埋めこみの画像が表にありません。export_images.py をやりなおしてください")
+    return path
+src = re.sub(r"data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+", to_file, src)
 for p in PAGES:
     open(os.path.join(out, p + ".html"), "w", encoding="utf-8").write(head + src)
 print("pages", len(PAGES), "data files", len(files))
