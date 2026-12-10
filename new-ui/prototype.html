@@ -1660,9 +1660,11 @@ function imgSrc(k){
   if(!k) return "";
   if(IMG[k]) return IMG[k];
   if(!HD) return "";
-  // 本サイト：マップの画像は名前から場所を引く（無いものは絵文字で出す）。ほかは画像の場所そのもの
+  // 本サイト：マップの画像は名前から場所を引く（無いものは絵文字で出す）
   if(k.indexOf("map:") === 0) return (HD.mapImages || {})[k.slice(4)] || "";
-  return k;
+  // 新しい切り抜きがあれば images/cutout/ のものを使う（new-ui/js/hatopi-cutouts.js の表）。無ければ元の画像
+  var cut = window.HATOPI_CUTOUTS && window.HATOPI_CUTOUTS[k.replace(/\.[^.\/]+$/, "")];
+  return cut || k;
 }
 function needAsset(name, cb){
   if(HD && HD[name] && !/^i18n-/.test(name)){ cb(HD[name]); return; }
