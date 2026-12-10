@@ -98,3 +98,9 @@ TR.update({
 TR.update({
 "srv_help": ["Use the server selector next to the clock to change the displayed time. Appearance is always calculated in Japan time (JST); only the displayed time is converted to the selected server's time zone.", "可通过时钟旁的服务器选择切换显示时间。出现判定始终以日本时间（JST）为准，仅显示时间会转换为所选服务器的时区。", "可透過時鐘旁的伺服器選擇切換顯示時間。出現判定始終以日本時間（JST）為準，僅顯示時間會轉換為所選伺服器的時區。", "시계 옆의 서버 선택으로 표시 시간을 바꿀 수 있어요. 출현 판정은 항상 일본 시간(JST) 기준이며, 표시 시간만 선택한 서버의 시간대로 바뀌어요.", "เปลี่ยนเวลาที่แสดงได้จากตัวเลือกเซิร์ฟเวอร์ข้างนาฬิกา การคำนวณการปรากฏใช้เวลาญี่ปุ่น (JST) เสมอ เฉพาะเวลาที่แสดงเท่านั้นที่แปลงเป็นเขตเวลาของเซิร์ฟเวอร์ที่เลือก"],
 })
+TR.update({
+"notif_arrived": ["Notification received", "收到通知", "收到通知", "알림이 도착했어요", "มีการแจ้งเตือนเข้ามา"],
+"notif_unsupported": ["This device or browser can't receive notifications. On iPhone or iPad, open the site from the app added to your Home Screen.", "此设备或浏览器无法接收通知。iPhone、iPad 请从添加到主屏幕的应用打开。", "此裝置或瀏覽器無法接收通知。iPhone、iPad 請從加入主畫面的 App 開啟。", "이 기기·브라우저에서는 알림을 받을 수 없어요. iPhone·iPad에서는 홈 화면에 추가한 앱에서 열어 주세요.", "อุปกรณ์หรือเบราว์เซอร์นี้รับการแจ้งเตือนไม่ได้ บน iPhone หรือ iPad ให้เปิดจากแอปที่เพิ่มไว้ในหน้าจอโฮม"],
+"gn_normal_on": ["Normal: on", "普通：通知中", "普通：通知中", "일반: 알림 중", "ปกติ: กำลังแจ้งเตือน"],
+"gn_weed_on": ["Weeding: on", "除草：通知中", "除草：通知中", "잡초 뽑기: 알림 중", "ถอนหญ้า: กำลังแจ้งเตือน"],
+})

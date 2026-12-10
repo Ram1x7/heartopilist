@@ -71,8 +71,10 @@
     pets: "pets",
     // 園芸の収穫通知：{ [作物名_モード]: { end, start, total, mode } }
     gardenNotifTimers: "gardenNotifTimers",
-    gardenNotifEngaged: "gardenNotifEngaged",
-    fcmToken: "fcmToken",
+    gardenNotifEngaged: "gardenNotifEngaged",   // 通知の許可の案内を出したことがあるか "1"
+    fcmToken: "fcmToken",                       // 通知用の端末トークン（バックアップには入れない）
+    // アップデートのお知らせ：最後に見たお知らせの id（js/update-popup.js と同じ）
+    lastSeenUpdateId: "lastSeenUpdateId",
     // 虫のリポップタイマー：捕獲数（数字の文字列）と、動いているタイマー [{ id, endAt }]
     bugTimerCount: "hatopiBugTimerCount",
     bugTimerActive: "hatopiBugTimerActive",

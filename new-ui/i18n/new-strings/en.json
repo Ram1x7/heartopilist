@@ -660,5 +660,9 @@
  "nu_in_dh": "{d} d {h} hr later",
  "nu_srv_label": "Server",
  "nu_srv_time_of": "{s} time",
- "nu_srv_help": "Use the server selector next to the clock to change the displayed time. Appearance is always calculated in Japan time (JST); only the displayed time is converted to the selected server's time zone."
+ "nu_srv_help": "Use the server selector next to the clock to change the displayed time. Appearance is always calculated in Japan time (JST); only the displayed time is converted to the selected server's time zone.",
+ "nu_gn_normal_on": "Normal: on",
+ "nu_gn_weed_on": "Weeding: on",
+ "nu_notif_arrived": "Notification received",
+ "nu_notif_unsupported": "This device or browser can't receive notifications. On iPhone or iPad, open the site from the app added to your Home Screen."
 }

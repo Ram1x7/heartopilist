@@ -2774,5 +2774,21 @@
  "nu_srv_help": {
   "ja": "時計の横のサーバー選択で表示時刻を切り替えられます。出現判定自体は常に日本時間（JST）基準で、表示のみ選んだサーバーの時間帯に変換されます。",
   "ctx": "manual"
+ },
+ "nu_gn_normal_on": {
+  "ja": "通常：通知中",
+  "ctx": "manual"
+ },
+ "nu_gn_weed_on": {
+  "ja": "草抜き：通知中",
+  "ctx": "manual"
+ },
+ "nu_notif_arrived": {
+  "ja": "通知が届きました",
+  "ctx": "manual"
+ },
+ "nu_notif_unsupported": {
+  "ja": "この端末・ブラウザでは通知を受け取れません。iPhone・iPad では、ホーム画面に追加したアプリから開いてください。",
+  "ctx": "manual"
  }
 }

@@ -384,6 +384,21 @@ body::before{
 .cm-value{ font-weight:700; text-align:right; }
 .cm-value svg{ width:15px; height:15px; color:var(--gold-fill); vertical-align:-2px; margin-right:3px; }
 body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body.embed-mode .ph, body.embed-mode .bt-fab{ display:none !important; }
+.notif-banner{ margin:8px 0; padding:10px 12px; border-radius:var(--rb); background:var(--paper2); border:1.5px dashed var(--card-b); font-size:12.5px; line-height:1.6; color:var(--ink); }
+.notif-allow{ display:block; margin-top:8px; height:34px; padding:0 16px; border-radius:999px; border:none; background:var(--acc); color:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.tl-em{ color:#b1503b; font-weight:700; }
+:root[data-theme="dark"] .tl-em{ color:#ee9a86; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tl-em{ color:#ee9a86; } }
+.up-overlay{ position:fixed; inset:0; z-index:200; background:rgba(20,30,40,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+.up-box{ width:min(420px,100%); max-height:85vh; overflow:auto; background:var(--paper); border:1.5px solid var(--card-b); border-radius:var(--r); padding:18px 18px 16px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+.up-head{ display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; }
+.up-icon{ flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--paper2); color:var(--acc); display:flex; align-items:center; justify-content:center; }
+.up-icon svg{ width:18px; height:18px; }
+.up-date{ font-size:11.5px; color:var(--ink2); }
+.up-title{ font-size:15.5px; font-weight:800; color:var(--ink); }
+.up-body{ font-size:13px; line-height:1.75; color:var(--ink); }
+.up-link{ display:block; margin:12px 0; font-size:12.5px; font-weight:700; color:var(--acc); text-decoration:none; }
+.up-close{ width:100%; }
 .cm-maplink{ display:inline-flex; align-items:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--acc); text-decoration:none; vertical-align:middle; white-space:nowrap; }
 .cm-price{ width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
 .cm-price th{ background:var(--paper2); color:var(--ink2); padding:6px; font-weight:500; font-size:12px; }
@@ -1201,8 +1216,10 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     pets: "pets",
     // 園芸の収穫通知：{ [作物名_モード]: { end, start, total, mode } }
     gardenNotifTimers: "gardenNotifTimers",
-    gardenNotifEngaged: "gardenNotifEngaged",
-    fcmToken: "fcmToken",
+    gardenNotifEngaged: "gardenNotifEngaged",   // 通知の許可の案内を出したことがあるか "1"
+    fcmToken: "fcmToken",                       // 通知用の端末トークン（バックアップには入れない）
+    // アップデートのお知らせ：最後に見たお知らせの id（js/update-popup.js と同じ）
+    lastSeenUpdateId: "lastSeenUpdateId",
     // 虫のリポップタイマー：捕獲数（数字の文字列）と、動いているタイマー [{ id, endAt }]
     bugTimerCount: "hatopiBugTimerCount",
     bugTimerActive: "hatopiBugTimerActive",
@@ -1822,7 +1839,34 @@ function gardenTimerHTML(item){
   return '<div class="g-timer" data-gt-text="'+escHTML(item.name)+'"></div><div class="g-track"><i data-gt-bar="'+escHTML(item.name)+'" style="width:0%"></i>'+markers+'</div>';
 }
 function setGardenTimer(item, mode){
-  var now = Date.now(), growMs = item.growTime * 60 * 1000;
+  if(!SERVER_FEATURES){ saveGardenTimer(item, mode); return; }
+  // 本サイト：garden.html と同じく、先に通知用のトークンを用意してから登録する
+  startGardenNotifications();
+  var token = null; try{ token = localStorage.getItem(S.KEYS.fcmToken); }catch(e){}
+  (token ? Promise.resolve(token) : getFCMToken()).then(function(tk){
+    if(!tk){
+      // ここで初めて通知の許可の案内を出す（初めて開いたときから出しっぱなしにはしない）
+      try{ localStorage.setItem(S.KEYS.gardenNotifEngaged, "1"); }catch(e){}
+      refreshNotifBanner();
+      toast(T("garden_toast_allow_first", "先に通知を許可してください"));
+      return;
+    }
+    var now = Date.now();
+    saveGardenTimer(item, mode, now);
+    // 通知サーバーへはうしろで送る。失敗したらタイマーを取り消す
+    postJSON(REGISTER_URL, { fcmToken: tk, cropName: item.name, mode: mode, notifyTimes: gardenNotifyTimes(item, mode, now) })
+      .then(function(res){ if(!res.ok) throw new Error("HTTP " + res.status); })
+      .catch(function(e){
+        console.error(e);
+        var timers = gardenTimers(); delete timers[item.name + "_" + mode]; lsSet(GARDEN_TIMER_KEY, timers);
+        toast(T("garden_toast_notif_set_failed", "通知のセットに失敗しました"));
+        refreshGardenViews(item);
+      });
+  });
+}
+function saveGardenTimer(item, mode, now){
+  now = now || Date.now();
+  var growMs = item.growTime * 60 * 1000;
   var timers = gardenTimers();
   timers[item.name + "_" + mode] = { end: now + growMs, start: now, total: growMs, mode: mode };
   lsSet(GARDEN_TIMER_KEY, timers);
@@ -1835,6 +1879,9 @@ function cancelGardenTimer(item, mode){
   lsSet(GARDEN_TIMER_KEY, timers);
   toast(T("nu_7418fcbe8a","通知をキャンセルしました"));
   refreshGardenViews(item);
+  if(!SERVER_FEATURES) return;
+  var token = null; try{ token = localStorage.getItem(S.KEYS.fcmToken); }catch(e){}
+  if(token) postJSON(CANCEL_URL, { fcmToken: token, cropName: item.name }).catch(function(e){ console.error(e); });
 }
 function cleanExpiredGardenTimers(){
   var timers = gardenTimers(), now = Date.now(), changed = false;
@@ -1848,13 +1895,16 @@ function gardenNotifSectionHTML(item){
   var n = gardenActive(item, "normal"), w = gardenActive(item, "weed"), cur = n || w;
   return '<div class="cm-sec">'+bellIcon().replace('<svg ', '<svg style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;" ')+(T("nu_6b85380ff1",'収穫通知')+'</div>')
     + (cur ? '<div class="cm-timer">'+gardenTimerHTML(item)+'</div>' : '')
+    + notifBannerHTML()
     + '<div class="notif-btns">'
-    +   '<button type="button" class="notif-btn'+(n?" set":"")+'" data-gn="'+(n?"cancel":"register")+'" data-mode="normal">'+(n ? checkMiniIcon()+'通常：通知中' : bellIcon()+T("nu_f789804d67",'通常モード'))+'</button>'
-    +   '<button type="button" class="notif-btn'+(w?" set":"")+'" data-gn="'+(w?"cancel":"register")+'" data-mode="weed">'+(w ? checkMiniIcon()+'草抜き：通知中' : sproutIcon()+T("nu_ff64d670a6",'草抜きモード'))+'</button>'
+    +   '<button type="button" class="notif-btn'+(n?" set":"")+'" data-gn="'+(n?"cancel":"register")+'" data-mode="normal">'+(n ? checkMiniIcon()+T("nu_gn_normal_on", "通常：通知中") : bellIcon()+T("nu_f789804d67",'通常モード'))+'</button>'
+    +   '<button type="button" class="notif-btn'+(w?" set":"")+'" data-gn="'+(w?"cancel":"register")+'" data-mode="weed">'+(w ? checkMiniIcon()+T("nu_gn_weed_on", "草抜き：通知中") : sproutIcon()+T("nu_ff64d670a6",'草抜きモード'))+'</button>'
     + '</div>'
     + ('<p class="cm-hint">'+T("nu_a21669b59a",'通常：収穫タイムにバックグラウンド通知')+'<br>'+T("nu_3cce78294c",'草抜き：草抜きタイミング3回＋収穫時に通知')+'<br>'+T("nu_65e1c9c12b",'通知は、ホーム画面に追加し、通知を許可した状態でのみ届きます。最大1分ほどずれることがあります。')+'</p>');
 }
 function bindGardenNotif(box, item){
+  var allow = box.querySelector("[data-notif-allow]");
+  if(allow) allow.addEventListener("click", requestNotifPermission);
   box.querySelectorAll("[data-gn]").forEach(function(b){
     b.addEventListener("click", function(){
       if(b.getAttribute("data-gn") === "register") setGardenTimer(item, b.getAttribute("data-mode"));
@@ -1946,7 +1996,7 @@ function openCatalogDetail(catKey, id){
     + (catKey === "crop" ? '<div id="cmGardenNotif">'+gardenNotifSectionHTML(item)+'</div>' : '')
     + ('<button type="button" class="cm-close" data-close-sheet>'+T("nu_27014d458d",'閉じる')+'</button>');
   gardenDetailItem = catKey === "crop" ? item : null;
-  if(catKey === "crop") bindGardenNotif(document.getElementById("cmGardenNotif"), item);
+  if(catKey === "crop"){ bindGardenNotif(document.getElementById("cmGardenNotif"), item); startGardenNotifications(); }
   updateGardenTimers();
   modal.querySelector(".cm-close").addEventListener("click", closeSheet);
   var mapLink = modal.querySelector(".cm-maplink");
@@ -4647,9 +4697,55 @@ function renderUpdates(){
     return '<div class="tl-item">'
       + '<div class="tl-date num">'+escHTML(u.date)+(u.version ? '　ver.'+escHTML(u.version) : '')+'</div>'
       + '<div class="tl-title">'+escHTML(u.title)+'</div>'
-      + '<div class="tl-body">'+String(u.body||"").replace(/<br>\s*/g,"\n").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }).replace(/\n\s*/g,"<br>")+'</div>'
+      + '<div class="tl-body">'+updateBodyHTML(u.body)+'</div>'
     + '</div>';
   }).join("");
+}
+
+/* ---------- アップデートのお知らせ（本サイト js/update-popup.js と同じ決まり） ----------
+   最新のお知らせ（UPDATES_DATA の最後）をまだ見ていないときだけ、ページを開いたときに1回出す。
+   見たかどうかは lastSeenUpdateId（今と同じ保存名）。アプデ履歴のページでは出さない。
+   はじめて来た人（図鑑に何も記録していない）には出さず、今の分を見たことにする */
+// お知らせの本文（js/data-updates.js）：本サイトと同じく <br>・<strong>・強調の <span> だけを生かし、ほかはそのまま文字として出す
+function updateBodyHTML(raw){
+  var h = String(raw || "").replace(/<br>\s*/g, "\n").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }).replace(/\n\s*/g, "<br>");
+  h = h.replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");
+  var SPAN = /&lt;span style=&quot;color:#b1503b; font-weight:700;&quot;&gt;/g;
+  var open = (h.match(SPAN) || []).length, close = (h.match(/&lt;\/span&gt;/g) || []).length;
+  if(open && open === close) h = h.replace(SPAN, '<span class="tl-em">').replace(/&lt;\/span&gt;/g, "</span>");
+  return h;
+}
+var updatePopupDone = false;
+function maybeShowUpdatePopup(){
+  if(updatePopupDone) return;
+  updatePopupDone = true;
+  if(routeKey() === "updates" || !UPDATES_DATA.length) return;
+  var latest = UPDATES_DATA[UPDATES_DATA.length - 1];
+  var KEY = S.KEYS.lastSeenUpdateId, seen = null;
+  try{ var raw = localStorage.getItem(KEY); seen = raw === null ? null : Number(raw); }catch(e){}
+  var setSeen = function(){ try{ localStorage.setItem(KEY, String(latest.id)); }catch(e){} };
+  if(seen === null){
+    var engaged = false;
+    try{ var cd = JSON.parse(localStorage.getItem(S.KEYS.creatureComp) || "null"); engaged = !!(cd && Object.keys(cd).length); }catch(e){}
+    if(!engaged){ setSeen(); return; }
+    seen = 0;
+  }
+  if(seen >= latest.id) return;
+  var body = updateBodyHTML(latest.body);
+  var ov = document.createElement("div");
+  ov.className = "up-overlay";
+  ov.innerHTML = '<div class="up-box" role="dialog" aria-modal="true" aria-labelledby="upTitle">'
+    + '<div class="up-head"><span class="up-icon">'+bellIcon()+'</span><div><div class="up-date num">'+escHTML(latest.date)+'</div><div class="up-title" id="upTitle">'+escHTML(latest.title)+'</div></div></div>'
+    + '<div class="up-body">'+body+'</div>'
+    + '<a class="up-link" href="#updates">'+T("update_popup_history_link", "アプデ履歴ページで過去の更新も見られます")+' →</a>'
+    + '<button type="button" class="btn solid up-close">'+T("update_popup_close", "閉じる")+'</button>'
+    + '</div>';
+  var close = function(){ setSeen(); ov.remove(); };
+  ov.addEventListener("click", function(e){ if(e.target === ov) close(); });
+  ov.querySelector(".up-close").addEventListener("click", close);
+  ov.querySelector(".up-link").addEventListener("click", function(){ setSeen(); ov.remove(); });
+  document.body.appendChild(ov);
+  ov.querySelector(".up-close").focus({ preventScroll: true });
 }
 
 /* ---------- このページの見かた（ぷちぷら図鑑と同じ形：ページ見出しの「？このページの見かた」から開く。
@@ -4821,7 +4917,7 @@ function renderPrivacy(){
   + '</article></div>';
   document.getElementById("gaOff").addEventListener("click", function(e){
     var b = e.currentTarget, v = b.getAttribute("aria-checked") !== "true";
-    b.setAttribute("aria-checked", v); lsSet(GA_OFF_KEY, v);
+    b.setAttribute("aria-checked", v); lsSet(GA_OFF_KEY, v); setAnalyticsOff(v);
     toast(v ? "このスマホ・パソコンでアクセス解析を止めました" : "アクセス解析を再開しました");
   });
 }
@@ -5024,6 +5120,152 @@ function initRealURLs(){
   });
   window.addEventListener("popstate", function(){ routeFromEvent(); });
 }
+/* ---------- サーバーにつながる機能（本サイトのページでだけ動かす。試作では動かさない） ----------
+   ・アクセス解析（Google アナリティクス）… 「アクセス解析を止める」がオフのときだけ読みこむ
+   ・アプリ化（service-worker.js の登録）… js/sw-register.js と同じ
+   ・園芸の収穫通知（Firebase Cloud Messaging）… garden.html と同じ設定・同じ送り先・同じ中身 */
+var SERVER_FEATURES = REAL_URLS;
+
+// アクセス解析（今の各ページの gtag と同じID。止めているときは読みこまない）
+var GA_ID = "G-92DMJB0KET";
+var gaLoaded = false;
+function analyticsOff(){ return S.prefs.ui("gaOff", false) === true; }
+function loadAnalytics(){
+  if(!SERVER_FEATURES || gaLoaded || analyticsOff()) return;
+  gaLoaded = true;
+  window["ga-disable-" + GA_ID] = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  var sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(sc);
+}
+// 「アクセス解析を止める」を切りかえたとき：止めたらその場で送るのをやめる。再開したら読みこむ
+function setAnalyticsOff(off){
+  window["ga-disable-" + GA_ID] = !!off;
+  if(!off) loadAnalytics();
+}
+
+// アプリ化（js/sw-register.js と同じ）
+function registerServiceWorker(){
+  if(!SERVER_FEATURES || !("serviceWorker" in navigator)) return;
+  var reg = function(){ navigator.serviceWorker.register("./service-worker.js").catch(function(err){ console.warn("Service Worker registration failed:", err); }); };
+  if(document.readyState === "complete") reg(); else window.addEventListener("load", reg);
+}
+
+// 園芸の収穫通知（garden.html と同じ）
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB6aGH4BCn2NFNUMeon9LTM_ck2vKoWYFI",
+  authDomain: "heartopilist-c8b69.firebaseapp.com",
+  projectId: "heartopilist-c8b69",
+  storageBucket: "heartopilist-c8b69.firebasestorage.app",
+  messagingSenderId: "906963149499",
+  appId: "1:906963149499:web:14ab2b1bd7c079f616bf9e"
+};
+var VAPID_KEY = "BHsuetgZxjPnNS1eiqkIRwmFhddZkN0FweRiAbwCv3ixBEnTODksIpyOoHi72HLtOLYdYZ9xno-K1RJE93247LQ";
+var REGISTER_URL = "https://registertimer-e67djhnlrq-uc.a.run.app";
+var CANCEL_URL   = "https://canceltimer-e67djhnlrq-uc.a.run.app";
+var FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.0/";
+var fbMessagingPromise = null, fcmStarted = false;
+// iPhone の Safari（ホーム画面に追加していないとき）などは、通知のしくみ自体が無い
+function notifSupported(){ return typeof Notification !== "undefined" && "serviceWorker" in navigator; }
+function notifPermission(){ return notifSupported() ? Notification.permission : "unsupported"; }
+function loadScriptOnce(src){
+  return new Promise(function(resolve, reject){
+    if(document.querySelector('script[src="'+src+'"]')){ resolve(); return; }
+    var sc = document.createElement("script"); sc.src = src; sc.onload = resolve; sc.onerror = reject; document.head.appendChild(sc);
+  });
+}
+// Firebase は、通知を使うときにはじめて読みこむ（garden.html は最初から読みこんでいる）
+function fbMessaging(){
+  if(!fbMessagingPromise){
+    fbMessagingPromise = loadScriptOnce(FIREBASE_SDK + "firebase-app-compat.js")
+      .then(function(){ return loadScriptOnce(FIREBASE_SDK + "firebase-messaging-compat.js"); })
+      .then(function(){
+        if(!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
+        var m = window.firebase.messaging();
+        m.onMessage(function(payload){ toast((payload.notification && payload.notification.title) || T("nu_notif_arrived", "通知が届きました")); });
+        return m;
+      });
+    fbMessagingPromise.catch(function(){ fbMessagingPromise = null; });
+  }
+  return fbMessagingPromise;
+}
+function getFCMToken(){
+  if(!notifSupported()) return Promise.resolve(null);
+  return fbMessaging().then(function(m){
+    return navigator.serviceWorker.register("./firebase-messaging-sw.js").then(function(sw){
+      return navigator.serviceWorker.ready.then(function(){ return m.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: sw }); });
+    });
+  }).then(function(token){
+    if(token){ try{ localStorage.setItem(S.KEYS.fcmToken, token); }catch(e){} return token; }
+    return null;
+  }).catch(function(e){ console.error("FCMトークン取得失敗:", e); return null; });
+}
+// 園芸のページを開いたとき（garden.html を開いたときと同じ）：許可済みならトークンを取りなおす
+function startGardenNotifications(){
+  if(!SERVER_FEATURES || fcmStarted) return;
+  fcmStarted = true;
+  if(notifPermission() === "granted"){
+    try{ localStorage.removeItem(S.KEYS.fcmToken); }catch(e){}
+    getFCMToken();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState !== "visible") return;
+    refreshNotifBanner();
+    if(notifPermission() === "granted" && !localStorage.getItem(S.KEYS.fcmToken)) getFCMToken();
+  });
+}
+// 通知の許可の案内（garden.html の notifBanner と同じ出しかた：通知を使おうとするまでは出さない）
+function notifBannerHTML(){
+  if(!SERVER_FEATURES) return "";
+  var st = notifPermission();
+  if(st === "granted") return "";
+  var engaged = false; try{ engaged = !!localStorage.getItem(S.KEYS.gardenNotifEngaged); }catch(e){}
+  if(!engaged) return "";
+  if(st === "unsupported") return '<div class="notif-banner">'+T("nu_notif_unsupported", "この端末・ブラウザでは通知を受け取れません。iPhone・iPad では、ホーム画面に追加したアプリから開いてください。")+'</div>';
+  if(st === "denied") return '<div class="notif-banner">'+T("garden_notif_blocked_text", "通知がブロックされています。<br>端末・ブラウザの設定からこのサイトの通知を「許可」に変更後、下のボタンを押してください。")+'<button type="button" class="notif-allow" data-notif-allow>'+T("garden_notif_recheck_btn", "再確認する")+'</button></div>';
+  return '<div class="notif-banner">'+escHTML(T("garden_notif_permission_text", "バックグラウンド通知を受け取るには通知の許可が必要です"))+'<button type="button" class="notif-allow" data-notif-allow>'+T("garden_notif_permission_btn", "通知を許可する")+'</button></div>';
+}
+function refreshNotifBanner(){
+  if(gardenDetailItem){ var sec = document.getElementById("cmGardenNotif"); if(sec){ sec.innerHTML = gardenNotifSectionHTML(gardenDetailItem); bindGardenNotif(sec, gardenDetailItem); } }
+}
+function requestNotifPermission(){
+  if(!notifSupported()){ refreshNotifBanner(); return; }
+  if(Notification.permission === "denied"){
+    // もう一度ダイアログは出せないので、設定を変えたかどうかを確かめるだけ
+    refreshNotifBanner();
+    if(Notification.permission === "granted"){ getFCMToken().then(function(t){ if(t) toast(T("garden_toast_notif_enabled", "通知が有効になりました！")); }); }
+    else toast(T("garden_toast_still_blocked", "まだブロックされています。設定をご確認ください"));
+    return;
+  }
+  Notification.requestPermission().then(function(permission){
+    refreshNotifBanner();
+    if(permission === "granted"){
+      getFCMToken().then(function(t){ toast(t ? T("garden_toast_notif_enabled", "通知が有効になりました！") : T("garden_toast_token_failed", "トークン取得に失敗しました")); });
+    } else toast(T("garden_toast_notif_denied", "通知が拒否されました"));
+  });
+}
+// 通知サーバーへの登録（garden.html の registerNotification と同じ中身）
+function gardenNotifyTimes(item, mode, now){
+  var growMs = item.growTime * 60 * 1000;
+  if(mode === "weed"){
+    var third = Math.floor(growMs / 3);
+    return [
+      { label:"草抜き1回目", time: now + third },
+      { label:"草抜き2回目", time: now + third * 2 },
+      { label:"草抜き3回目", time: now + growMs - 90000 },
+      { label:"harvest",    time: now + growMs }
+    ];
+  }
+  return [{ label:"harvest", time: now + growMs }];
+}
+function postJSON(url, body){
+  return fetch(url, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) });
+}
 var ROUTES = {
   now: renderNow, zukan: renderZukan, foods: renderFoods, garden: renderGarden, pet: renderPet,
   info: renderInfo, achievements: renderAchievements, codes: renderCodes, events: renderEvents,
@@ -5081,7 +5323,9 @@ document.getElementById("brandBadgeImg").src = BRAND_ICON;
   sel.addEventListener("change", function(){ setLang(sel.value); });
 })();
 initRealURLs();
-loadLang(LANG, function(){ applyStaticText(); route(); });
+loadAnalytics();
+registerServiceWorker();
+loadLang(LANG, function(){ applyStaticText(); route(); setTimeout(maybeShowUpdatePopup, 400); });
 
 /* ---------- 改行の調整（BudouX：日本語の文の区切り目を見つけて、そこにだけ改行の候補 <wbr> を入れる） ----------
    BudouX（Google, Apache License 2.0）の日本語モデルと判定のしかたを、そのまま使っている（外部の読み込み無し）。

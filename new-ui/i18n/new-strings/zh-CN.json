@@ -660,5 +660,9 @@
  "nu_in_dh": "{d}天{h}小时后",
  "nu_srv_label": "服务器",
  "nu_srv_time_of": "{s}时间",
- "nu_srv_help": "可通过时钟旁的服务器选择切换显示时间。出现判定始终以日本时间（JST）为准，仅显示时间会转换为所选服务器的时区。"
+ "nu_srv_help": "可通过时钟旁的服务器选择切换显示时间。出现判定始终以日本时间（JST）为准，仅显示时间会转换为所选服务器的时区。",
+ "nu_gn_normal_on": "普通：通知中",
+ "nu_gn_weed_on": "除草：通知中",
+ "nu_notif_arrived": "收到通知",
+ "nu_notif_unsupported": "此设备或浏览器无法接收通知。iPhone、iPad 请从添加到主屏幕的应用打开。"
 }

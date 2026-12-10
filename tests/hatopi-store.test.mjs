@@ -170,8 +170,8 @@ test('ペットページの古いバックアップ形式も読める', () => {
 
 test('今のページが使っている保存名と、窓口の保存名が一致している', () => {
   const { S } = load({});
-  const pages = ['js/main.js', 'pet.html', 'codes.html', 'achievements.html', 'garden.html', 'js/shop.js', 'js/order-trend.js', 'js/bug-timer.js'].map(src).join('\n');
-  for (const name of ['checkedData', 'authData', 'food_checked', 'food_auth', 'garden_checked', 'garden_auth', 'achievement_obtained', 'shopChecked', 'orderTrendOwned', 'receivedCodes', 'dailyUpdateChecks', 'weeklyShopChecks', 'pets', 'gardenNotifTimers', 'hatopiBugTimerCount', 'hatopiBugTimerActive', 'darkMode', 'gameServer']) {
+  const pages = ['js/main.js', 'pet.html', 'codes.html', 'achievements.html', 'garden.html', 'js/shop.js', 'js/order-trend.js', 'js/bug-timer.js', 'js/update-popup.js'].map(src).join('\n');
+  for (const name of ['checkedData', 'authData', 'food_checked', 'food_auth', 'garden_checked', 'garden_auth', 'achievement_obtained', 'shopChecked', 'orderTrendOwned', 'receivedCodes', 'dailyUpdateChecks', 'weeklyShopChecks', 'pets', 'gardenNotifTimers', 'hatopiBugTimerCount', 'hatopiBugTimerActive', 'darkMode', 'gameServer', 'gardenNotifEngaged', 'fcmToken', 'lastSeenUpdateId']) {
     assert.ok(Object.values(S.KEYS).includes(name), `窓口に ${name} がある`);
     assert.ok(pages.includes(`"${name}"`), `今のページに ${name} がある`);
   }
