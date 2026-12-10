@@ -29,7 +29,7 @@ if "pets" in which:
     # ペットのエサの画像は、図鑑で使っている切り抜き（魚・料理など）と同じものを使う。
     # 名前で図鑑の品目と対応させ、図鑑に無いもの（エサ袋・キノコ・リンゴ・イチゴジャム）は
     # cutout/newpm に切り抜いたものを使う。ペットのデータ側の表記ゆれは PET_NAME_ALIAS で直す
-    PET_NAME_ALIAS = {"シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード"}
+    PET_NAME_ALIAS = {"シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード", "イチゴジャム": "いちごジャム"}
     cs = open(os.path.join(B, "assets", "catalog.js"), encoding="utf-8").read()
     cat = json.loads(cs[cs.index("={") + 1:cs.rindex("}") + 1])["data"]
     by_name = {}

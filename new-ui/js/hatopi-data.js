@@ -117,7 +117,7 @@
       flower: catalogList(g("flowerData"))
     };
     // ── ペットのエサ（名前は日本語。図鑑に同じ名前の品目があれば、その切り抜き画像を使う） ──
-    var PET_NAME_ALIAS = { "シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード" };
+    var PET_NAME_ALIAS = { "シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード", "イチゴジャム": "いちごジャム" };
     var byName = {};
     Object.keys(d.catalog).forEach(function (k) { d.catalog[k].forEach(function (it) { if (it.img && !byName[it.name]) byName[it.name] = it.img; }); });
     function pets(list) {

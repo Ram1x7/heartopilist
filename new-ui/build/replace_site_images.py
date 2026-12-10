@@ -70,7 +70,7 @@ for name in ["data-foods.js", "data-crops.js", "data-flowers.js"]:
     print(name, "参照を直した数", n)
 
 # ペットのエサ：図鑑に同じ名前の品目があれば、その切り抜き（新UIと同じ対応。表記ゆれは PET_NAME_ALIAS）
-PET_NAME_ALIAS = {"シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード"}
+PET_NAME_ALIAS = {"シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード", "イチゴジャム": "いちごジャム"}
 js = subprocess.run(["node", "-e", r"""
 const fs=require('fs'),vm=require('vm'),c=vm.createContext({});
 for(const f of ['fish','bugs','birds','sand','snow','shell','kabotya','foods','crops','flowers','dogs','cats'])
