@@ -21,6 +21,8 @@ for li,l in enumerate(LANGS):
     nu={k:t[k] for k in st if k in t}
     os.makedirs(REPO+'new-ui/i18n/new-strings',exist_ok=True)
     json.dump(nu,open(REPO+f'new-ui/i18n/new-strings/{l}.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    # 本サイトで新UIが読む、新しい文言の訳（今の locales/<言語>.json に足して使う）
+    json.dump(nu,open(REPO+f'locales/new-ui-{l}.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     d=json.load(open(P+f'i18n/data/data-i18n-{l}.json',encoding='utf-8'))
     js='window.HATOPI_ASSET=window.HATOPI_ASSET||{};HATOPI_ASSET["i18n-%s"]=%s;\n'%(l, json.dumps({'data':{'t':t,'d':d}},ensure_ascii=False,separators=(',',':')))
     open(P+f'assets/i18n-{l}.js','w',encoding='utf-8').write(js)
