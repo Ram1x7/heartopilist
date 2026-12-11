@@ -131,64 +131,32 @@
   "ja": "魚",
   "ctx": "fish:{ noun:\"魚\", genre:\"fish\", search:\"魚の名前で検索\" },"
  },
- "nu_d86cfb490f": {
-  "ja": "魚の名前で検索",
-  "ctx": "fish:{ noun:\"魚\", genre:\"fish\", search:\"魚の名前で検索\" },"
- },
  "nu_edf0459c56": {
   "ja": "虫",
-  "ctx": "bug:{ noun:\"虫\", genre:\"bug\", search:\"虫の名前で検索\" },"
- },
- "nu_ec6f6a233d": {
-  "ja": "虫の名前で検索",
   "ctx": "bug:{ noun:\"虫\", genre:\"bug\", search:\"虫の名前で検索\" },"
  },
  "nu_84f14b65fa": {
   "ja": "野鳥",
   "ctx": "bird:{ noun:\"野鳥\", genre:\"bird\", search:\"野鳥の名前で検索\" },"
  },
- "nu_2428ce2d4a": {
-  "ja": "野鳥の名前で検索",
-  "ctx": "bird:{ noun:\"野鳥\", genre:\"bird\", search:\"野鳥の名前で検索\" },"
- },
  "nu_f2404ba65c": {
   "ja": "砂像",
-  "ctx": "sand:{ noun:\"砂像\", genre:\"sand\", search:\"砂像の名前で検索\" },"
- },
- "nu_bb1bcdc75c": {
-  "ja": "砂像の名前で検索",
   "ctx": "sand:{ noun:\"砂像\", genre:\"sand\", search:\"砂像の名前で検索\" },"
  },
  "nu_7f387b216f": {
   "ja": "雪像",
   "ctx": "snow:{ noun:\"雪像\", genre:\"snow\", search:\"雪像の名前で検索\" },"
  },
- "nu_911415eee7": {
-  "ja": "雪像の名前で検索",
-  "ctx": "snow:{ noun:\"雪像\", genre:\"snow\", search:\"雪像の名前で検索\" },"
- },
  "nu_99eb896865": {
   "ja": "貝殻",
-  "ctx": "shell:{ noun:\"貝殻\", genre:\"shell\", search:\"貝殻の名前で検索\" },"
- },
- "nu_2f8b3a0b66": {
-  "ja": "貝殻の名前で検索",
   "ctx": "shell:{ noun:\"貝殻\", genre:\"shell\", search:\"貝殻の名前で検索\" },"
  },
  "nu_12438be7b0": {
   "ja": "かぼちゃ",
   "ctx": "kabotya:{ noun:\"かぼちゃ\", genre:\"kabotya\", search:\"かぼちゃの名前で検索\" },"
  },
- "nu_7290e8689f": {
-  "ja": "かぼちゃの名前で検索",
-  "ctx": "kabotya:{ noun:\"かぼちゃ\", genre:\"kabotya\", search:\"かぼちゃの名前で検索\" },"
- },
  "nu_5ed6460a06": {
   "ja": "料理",
-  "ctx": "food:{ noun:\"料理\", genre:\"food\", search:\"料理名で検索\" },"
- },
- "nu_d1b64403c3": {
-  "ja": "料理名で検索",
   "ctx": "food:{ noun:\"料理\", genre:\"food\", search:\"料理名で検索\" },"
  },
  "nu_c9235fd481": {
@@ -666,10 +634,6 @@
  "nu_97d7d22cfe": {
   "ja": "すべて",
   "ctx": "+     '<button role=\"tab\" aria-selected=\"'+(!nowFilters.cat)+'\" data-now-cat=\"\">すべて</button>'"
- },
- "nu_3ee7591b91": {
-  "ja": "名前で検索",
-  "ctx": "+     '<label class=\"searchbox\">'+searchIcon()+'<input type=\"search\" id=\"nowSearch\" placeholder=\"名前で検索\" aria-label=\"検索\" value=\"'+escHTML(nowFilters.q)+'\"></labe"
  },
  "nu_cb6066b7f0": {
   "ja": "絞り込み",
@@ -2881,6 +2845,10 @@
  },
  "nu_qaform_note": {
   "ja": "ここにない質問や、要望、まちがい・不具合の連絡は、お問い合わせフォーム（<span class=\\\"nw\\\">Google フォーム</span>）から送れます。いただいたお問い合わせは、名前や連絡先をのせずに、ここで答えることがあります。",
+  "ctx": "manual"
+ },
+ "nu_food_search": {
+  "ja": "料理名・材料で検索",
   "ctx": "manual"
  }
 }

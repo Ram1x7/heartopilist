@@ -1668,7 +1668,16 @@ function setLang(l){
 function NM(o){ return o ? TD("ja.name", o.name, o.name) : ""; }
 function LOC(l){ return l ? TD("ja.location", l, l) : ""; }
 // 検索：日本語の名前でも、表示中の言語の名前でも見つかるようにする
-function nameHit(o, q){ if(!q) return true; q = String(q).toLowerCase(); return String(o.name || "").toLowerCase().indexOf(q) !== -1 || String(NM(o)).toLowerCase().indexOf(q) !== -1; }
+// 検索：今のサイトと同じく、名前・場所（どちらも表示中の言語と、ほかの全部の言語）、料理は材料でも引ける。
+// 本サイトでは全部の言語の名前・場所を HD.searchText に持っている（new-ui/js/hatopi-data.js）
+function nameHit(o, q){
+  if(!q) return true;
+  q = String(q).toLowerCase();
+  var hay = [o.name, NM(o), o.location, LOC(o.location)].concat(Array.isArray(o.materials) ? o.materials : []);
+  if(HD && HD.searchText && HD.searchText[o.id]) hay.push(HD.searchText[o.id]);
+  for(var i = 0; i < hay.length; i++){ if(hay[i] && String(hay[i]).toLowerCase().indexOf(q) !== -1) return true; }
+  return false;
+}
 // 天気名（本サイト js/weather-master.js の i18nKey と同じキー＝locales の weather_*）
 var WEATHER_KEY = {"晴れ":"weather_sunny","雨":"weather_rain","くもり":"weather_cloudy","小雨":"weather_light_rain","大雨":"weather_heavy_rain","豪雨":"weather_storm","天気雨":"weather_sun_shower","月雨":"weather_moon_rain","虹":"weather_rainbow","月虹":"weather_moon_rainbow","流星雨":"weather_meteor","流星雨1":"weather_meteor","流星雨2":"weather_meteor","流星雨3":"weather_meteor","オーロラ":"weather_aurora","オーロラ1":"weather_aurora","オーロラ2":"weather_aurora","オーロラ3":"weather_aurora","弱い雪":"weather_light_snow","大雪":"weather_heavy_snow","豪雪":"weather_blizzard","猛暑":"weather_heatwave","花吹雪":"weather_sakura_blizzard","雪":"weather_snow"};
 // 天気の名前。データの無い日（天気が分からないとき）は「不明」（今のサイトと同じ）
@@ -1843,14 +1852,14 @@ var FES_PERIODS = [
   });
 })();
 var CATALOG_META = {
-  fish:{ noun:T("nu_987f469a22","魚"), genre:"fish", search:T("nu_d86cfb490f","魚の名前で検索") },
-  bug:{ noun:T("nu_edf0459c56","虫"), genre:"bug", search:T("nu_ec6f6a233d","虫の名前で検索") },
-  bird:{ noun:T("nu_84f14b65fa","野鳥"), genre:"bird", search:T("nu_2428ce2d4a","野鳥の名前で検索") },
-  sand:{ noun:T("nu_f2404ba65c","砂像"), genre:"sand", search:T("nu_bb1bcdc75c","砂像の名前で検索") },
-  snow:{ noun:T("nu_7f387b216f","雪像"), genre:"snow", search:T("nu_911415eee7","雪像の名前で検索") },
-  shell:{ noun:T("nu_99eb896865","貝殻"), genre:"shell", search:T("nu_2f8b3a0b66","貝殻の名前で検索") },
-  kabotya:{ noun:T("nu_12438be7b0","かぼちゃ"), genre:"kabotya", search:T("nu_7290e8689f","かぼちゃの名前で検索") },
-  food:{ noun:T("nu_5ed6460a06","料理"), genre:"food", search:T("nu_d1b64403c3","料理名で検索") },
+  fish:{ noun:T("nu_987f469a22","魚"), genre:"fish", search:T("search_placeholder","名前・場所で検索") },
+  bug:{ noun:T("nu_edf0459c56","虫"), genre:"bug", search:T("search_placeholder","名前・場所で検索") },
+  bird:{ noun:T("nu_84f14b65fa","野鳥"), genre:"bird", search:T("search_placeholder","名前・場所で検索") },
+  sand:{ noun:T("nu_f2404ba65c","砂像"), genre:"sand", search:T("search_placeholder","名前・場所で検索") },
+  snow:{ noun:T("nu_7f387b216f","雪像"), genre:"snow", search:T("search_placeholder","名前・場所で検索") },
+  shell:{ noun:T("nu_99eb896865","貝殻"), genre:"shell", search:T("search_placeholder","名前・場所で検索") },
+  kabotya:{ noun:T("nu_12438be7b0","かぼちゃ"), genre:"kabotya", search:T("search_placeholder","名前・場所で検索") },
+  food:{ noun:T("nu_5ed6460a06","料理"), genre:"food", search:T("nu_food_search","料理名・材料で検索") },
   crop:{ noun:T("nu_c9235fd481","作物"), genre:"crop", search:T("nu_06fd882d4a","作物名で検索") },
   flower:{ noun:T("nu_cbe35f52e7","花"), genre:"flower", search:T("nu_0a21d71ccb","花の名前で検索") }
 };
@@ -2658,7 +2667,7 @@ function renderNow(){
         }).join("")
   +   '</div>'
   +   '<div class="toolbar"><div class="searchrow">'
-  +     '<label class="searchbox">'+searchIcon()+'<input type="search" id="nowSearch" placeholder="'+T("nu_3ee7591b91",'名前で検索')+'" aria-label="'+T("nu_search",'検索')+'" value="'+escHTML(nowFilters.q)+'"></label>'
+  +     '<label class="searchbox">'+searchIcon()+'<input type="search" id="nowSearch" placeholder="'+T("search_placeholder","名前・場所で検索")+'" aria-label="'+T("nu_search",'検索')+'" value="'+escHTML(nowFilters.q)+'"></label>'
   +     '<button class="fbtn" id="openNowFilter">'+filterIcon()+('<span>'+T("nu_cb6066b7f0",'絞り込み')+'</span>')+(cnt?'<span class="fbadge">'+cnt+'</span>':'')+'</button>'
   +   '</div>'
   +   '<div class="factive" id="nowChips">'+nowActiveChipsHTML()+'</div>'

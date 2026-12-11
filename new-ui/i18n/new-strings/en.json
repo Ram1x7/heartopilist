@@ -1,21 +1,13 @@
 {
  "nu_d1c13ac5cc": "Loading…",
  "nu_987f469a22": "Fish",
- "nu_d86cfb490f": "Search fish by name",
  "nu_edf0459c56": "Bugs",
- "nu_ec6f6a233d": "Search bugs by name",
  "nu_84f14b65fa": "Birds",
- "nu_2428ce2d4a": "Search birds by name",
  "nu_f2404ba65c": "Sand",
- "nu_bb1bcdc75c": "Search sand sculptures",
  "nu_7f387b216f": "Snow",
- "nu_911415eee7": "Search snow sculptures",
  "nu_99eb896865": "Shells",
- "nu_2f8b3a0b66": "Search shells by name",
  "nu_12438be7b0": "Pumpkin",
- "nu_7290e8689f": "Search pumpkins by name",
  "nu_5ed6460a06": "Recipes",
- "nu_d1b64403c3": "Search recipes by name",
  "nu_c9235fd481": "Crops",
  "nu_06fd882d4a": "Search crops by name",
  "nu_cbe35f52e7": "Flowers",
@@ -135,7 +127,6 @@
  "nu_e324b20c88": "). Check everything you can catch or carve right now.",
  "nu_f8cee83c5f": "Category",
  "nu_97d7d22cfe": "All",
- "nu_3ee7591b91": "Search by name",
  "nu_cb6066b7f0": "Filter",
  "nu_64fdf039be": " items",
  "nu_61eaf6851d": "Sort",
@@ -687,5 +678,6 @@
  "nu_wx_clock_h": "Clock color",
  "nu_wx_clock_b": "When the clock changes color, the weather will change in the next hour (only during minute 59 of each hour, based on the hourly weather).",
  "nu_qaform_title": "Questions, requests and bug reports here",
- "nu_qaform_note": "Questions not listed here, requests, and reports of mistakes or bugs can be sent from the contact form (Google Forms). We may answer them here without your name or contact details."
+ "nu_qaform_note": "Questions not listed here, requests, and reports of mistakes or bugs can be sent from the contact form (Google Forms). We may answer them here without your name or contact details.",
+ "nu_food_search": "Search by dish or ingredient"
 }

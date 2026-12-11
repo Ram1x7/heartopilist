@@ -136,6 +136,20 @@
       crop: catalogList(g("cropData")),
       flower: catalogList(g("flowerData"))
     };
+    // ── 図鑑の検索用の文字（今のサイトの検索と同じく、全部の言語の名前・場所でも引けるように） ──
+    // 今のサイト：生き物などは 名前・場所（どちらも全部の言語）、料理は 名前・材料 で検索できる。
+    // 画面に出すデータ（catalog）からは ○○I18n を外すので、検索に使う文字だけ別に持つ（id → 小文字にした文字）
+    var searchText = {};
+    [["fishData"], ["bugData"], ["birdData"], ["sandData"], ["snowData"], ["shellData"], ["kabotyaData"], ["foodsData"], ["cropData"], ["flowerData"]].forEach(function (v) {
+      (g(v[0]) || []).forEach(function (x) {
+        if (!x || x.id == null) return;
+        var parts = [x.name, x.location];
+        [x.nameI18n, x.locationI18n].forEach(function (o) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { parts.push(o[k]); }); });
+        if (Array.isArray(x.materials)) parts = parts.concat(x.materials);
+        searchText[x.id] = parts.filter(function (t) { return typeof t === "string" && t; }).join("\n").toLowerCase();
+      });
+    });
+    d.searchText = searchText;
     // ── ペットのエサ（名前は日本語。図鑑に同じ名前の品目があれば、その切り抜き画像を使う） ──
     var PET_NAME_ALIAS = { "シーフードリゾート": "シーフードリゾット", "タフ・ガーナード": "タブ・ガーナード", "イチゴジャム": "いちごジャム" };
     var byName = {};
