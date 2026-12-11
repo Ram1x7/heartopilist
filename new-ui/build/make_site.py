@@ -89,6 +89,46 @@ if "data:image" in css + markup + main_js + boot_js:
     fail("埋めこみの画像が残っています")
 
 
+# iPhone の古い Safari（iOS 16.1 以前）は color-mix() を読めず、その行が無かったことになる（色や線が抜ける）。
+# そこで color-mix を使う行の前に、混ぜる色のうち多い方の色だけで書いた行を足しておく
+# （読める Safari・ほかのブラウザでは、あとの color-mix の行が使われるので見た目は変わらない）
+def split_args(s):
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+            continue
+        depth += ch == "("
+        depth -= ch == ")"
+        cur += ch
+    out.append(cur.strip())
+    return out
+
+
+def color_mix_fallback(value):
+    while "color-mix(" in value:
+        i = value.find("color-mix(")
+        k, depth = i + len("color-mix("), 1
+        while depth:
+            depth += value[k] == "("
+            depth -= value[k] == ")"
+            k += 1
+        args = split_args(value[i + len("color-mix("):k - 1])  # ["in srgb", "色A 18%", "色B"]
+        a, b = args[1], args[2]
+        pa = re.search(r"\s(\d+(?:\.\d+)?)%$", a)
+        pb = re.search(r"\s(\d+(?:\.\d+)?)%$", b)
+        wa = float(pa.group(1)) if pa else (100 - float(pb.group(1)) if pb else 50)
+        a = a[:pa.start()] if pa else a
+        b = b[:pb.start()] if pb else b
+        value = value[:i] + (a if wa >= 50 else b) + value[k:]
+    return value
+
+
+css = re.sub(r"([{;]\s*)([a-z-]+)\s*:\s*([^;{}]*color-mix\([^;{}]*)",
+             lambda mm: "%s%s:%s;%s:%s" % (mm.group(1), mm.group(2), color_mix_fallback(mm.group(3)), mm.group(2), mm.group(3)), css)
+
+
 # 本サイトでは js/data-*.js から作るデータを使うので、試作用の写しを外す（データが無いときは空にする）
 def end_of_literal(s, i):
     """s[i] の [ か { に対応する閉じかっこの次の位置（文字列の中のかっこは数えない）"""
@@ -159,6 +199,18 @@ scripts = [site_url("js/" + f) for f in data_files] + [
     "./new-ui/js/app.js?v=" + ver("new-ui/js/app.js"),
 ]
 css_url = "./new-ui/css/app.css?v=" + ver("new-ui/css/app.css")
+# ダークモードの人が開いたとき、本体（ページの最後で読む）が動くまで明るい画面が一瞬出ないように、
+# 保存されているテーマ（darkMode：今のサイトと同じ保存名）を <head> の中で先に当てておく（applyTheme と同じ決め方）
+THEME_EARLY = ('<script>try{var d=localStorage.getItem("darkMode");'
+               'if(d==="true")document.documentElement.setAttribute("data-theme","dark");'
+               'else if(d==="false")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>')
+# ヘッダーのマーク（ブランドの絵）も、本体が動く前から出しておく
+brand = re.search(r'var BRAND_ICON = "([^"]+)";', main_js)
+if not brand or brand.group(1).startswith("data:"):
+    fail("ヘッダーのマークの画像が見つかりません")
+if markup.count('<img id="brandBadgeImg" alt="" src="">') != 1:
+    fail("ヘッダーのマークの場所が見つかりません")
+markup = markup.replace('<img id="brandBadgeImg" alt="" src="">', '<img id="brandBadgeImg" alt="" src="%s">' % brand.group(1))
 fonts = re.search(r'<link href="https://fonts\.googleapis\.com[^>]*>', proto_head)
 if not fonts:
     fail("フォントの読みこみが見つかりません")
@@ -203,6 +255,7 @@ def build_page(page):
     lines += keep
     lines += ['', '<!-- 新しい画面（new-ui/build/make_site.py が作る。直すときは new-ui/prototype.html を直して作りなおす） -->',
               '<meta name="hatopi-urls" content="real">',
+              THEME_EARLY,
               fonts.group(0),
               '<link rel="stylesheet" href="%s">' % css_url,
               '</head>', '<body>', markup.strip("\n"), '']

@@ -138,6 +138,12 @@ function loadingHTML(){ return ('<p class="badge-note" style="text-align:center;
 var CUR_IMG = {"azuki":"images/new-ui/cur-img/azuki.webp","beginner":"images/new-ui/cur-img/beginner.webp","beteran":"images/new-ui/cur-img/beteran.webp","chef_salad":"images/new-ui/cur-img/chef_salad.webp","coffee_mame":"images/new-ui/cur-img/coffee_mame.webp","coin":"images/new-ui/cur-img/coin.webp","eiyouzai":"images/new-ui/cur-img/eiyouzai.webp","fescoin":"images/new-ui/cur-img/fescoin.webp","heart_ishi":"images/new-ui/cur-img/heart_ishi.webp","hiryo":"images/new-ui/cur-img/hiryo.webp","ine_seed":"images/new-ui/cur-img/ine_seed.webp","kaifuku":"images/new-ui/cur-img/kaifuku.webp","kawaii_panda":"images/new-ui/cur-img/kawaii_panda.webp","kosame":"images/new-ui/cur-img/kosame.webp","kumori":"images/new-ui/cur-img/kumori.webp","kuro_panda":"images/new-ui/cur-img/kuro_panda.webp","master":"images/new-ui/cur-img/master.webp","mermaid_shippo":"images/new-ui/cur-img/mermaid_shippo.webp","milk":"images/new-ui/cur-img/milk.webp","muku_hotaruishi":"images/new-ui/cur-img/muku_hotaruishi.webp","negaiboshi":"images/new-ui/cur-img/negaiboshi.webp","niji_hanabi":"images/new-ui/cur-img/niji_hanabi.webp","niku":"images/new-ui/cur-img/niku.webp","ooame":"images/new-ui/cur-img/ooame.webp","orderticket":"images/new-ui/cur-img/orderticket.webp","r_hiryo":"images/new-ui/cur-img/r_hiryo.webp","rainbow":"images/new-ui/cur-img/rainbow.webp","rainbow_hanataba":"images/new-ui/cur-img/rainbow_hanataba.webp","rainbow_powder":"images/new-ui/cur-img/rainbow_powder.webp","rainy":"images/new-ui/cur-img/rainy.webp","ringo":"images/new-ui/cur-img/ringo.webp","rookie":"images/new-ui/cur-img/rookie.webp","ryoshitsu_hiryo":"images/new-ui/cur-img/ryoshitsu_hiryo.webp","ryoshitsu_mokuzai":"images/new-ui/cur-img/ryoshitsu_mokuzai.webp","seed_kabotya":"images/new-ui/cur-img/seed_kabotya.webp","seed_wheat":"images/new-ui/cur-img/seed_wheat.webp","senshokuzai":"images/new-ui/cur-img/senshokuzai.webp","shuribako":"images/new-ui/cur-img/shuribako.webp","starrain":"images/new-ui/cur-img/starrain.webp","sunny":"images/new-ui/cur-img/sunny.webp","surprise_gacha":"images/new-ui/cur-img/surprise_gacha.webp","teiboku_eda":"images/new-ui/cur-img/teiboku_eda.webp","tenjikaipass":"images/new-ui/cur-img/tenjikaipass.webp","tenkiame":"images/new-ui/cur-img/tenkiame.webp","trendcoin":"images/new-ui/cur-img/trendcoin.webp","tsuki_houseki":"images/new-ui/cur-img/tsuki_houseki.webp","tsukiame":"images/new-ui/cur-img/tsukiame.webp","tsukiniji":"images/new-ui/cur-img/tsukiniji.webp","tsurutsuru_oak":"images/new-ui/cur-img/tsurutsuru_oak.webp","waribiki_30":"images/new-ui/cur-img/waribiki_30.webp","waribiki_5":"images/new-ui/cur-img/waribiki_5.webp","yoru_sunny":"images/new-ui/cur-img/yoru_sunny.webp","yuuyafes_coin":"images/new-ui/cur-img/yuuyafes_coin.webp"};
 // 実サイト js/currency-icons.js の injectCurrencyIcons と同じ置換順（テキストはエスケープ済みで渡す）
 function curInline(name){ return CUR_IMG[name] ? '<img class="currency-icon" src="'+CUR_IMG[name]+'" alt="">' : ""; }
+// str の at の位置の直前が、words のどれでもないか（正規表現の後読み (?<!…) の代わり。
+// 後読みは iOS 16.3 以前の Safari で読めず、このファイル全体が動かなくなるため使わない）
+function notAfter(str, at, words){
+  for(var i = 0; i < words.length; i++){ if(str.slice(Math.max(0, at - words[i].length), at) === words[i]) return false; }
+  return true;
+}
 function injectCurrencyIcons(text, overrides){
   if(!text) return text;
   overrides = overrides || {};
@@ -146,7 +152,7 @@ function injectCurrencyIcons(text, overrides){
     .replace(/展示会パス/g, c("tenjikaipass")+T("nu_d9c51fa567","展示会パス"))
     .replace(/フェスコイン/g, c("fescoin")+T("nu_c8f5633849","フェスコイン"))
     .replace(/マーメイドの魚寄せ装置/g, c("mermaid_shippo")+T("nu_aa35851299","マーメイドの魚寄せ装置"))
-    .replace(/(?<!トレンド)(?<!フェス)コイン/g, c("coin")+T("nu_d5f49e9e07","コイン"))
+    .replace(/コイン/g, function(m, at, str){ return notAfter(str, at, ["トレンド", "フェス"]) ? c("coin")+T("nu_d5f49e9e07","コイン") : m; })
     .replace(/願い星/g, c("negaiboshi")+T("nu_131856c2e3","願い星"))
     .replace(/シェフ特製サラダ/g, c("chef_salad")+T("nu_0cc94e8118","シェフ特製サラダ"))
     .replace(/コーヒー豆/g, c("coffee_mame")+T("nu_1a0c20ecae","コーヒー豆"))
@@ -168,7 +174,7 @@ function injectCurrencyIcons(text, overrides){
     .replace(/月の水晶/g, c("tsuki_houseki")+T("nu_0b4fe360c4","月の水晶"))
     .replace(/ツルツルオーク/g, c("tsurutsuru_oak")+T("nu_19bade580b","ツルツルオーク"))
     .replace(/あずき/g, c("azuki")+T("nu_03f06247d9","あずき"))
-    .replace(/(?<!良質)肥料/g, c("hiryo")+T("nu_611e2116b1","肥料"))
+    .replace(/肥料/g, function(m, at, str){ return notAfter(str, at, ["良質"]) ? c("hiryo")+T("nu_611e2116b1","肥料") : m; })
     .replace(/肉/g, c("niku")+T("nu_a2cacd210d","肉"))
     .replace(/りんご/g, c("ringo")+T("nu_baa0430926","りんご"))
     .replace(/栄養剤/g, c("eiyouzai")+T("nu_6ebcdd1289","栄養剤"))
@@ -797,9 +803,12 @@ function openSheet(el){
   el.hidden = false;
   scrim.classList.add("show");
   document.body.style.overflow = "hidden";
+  el.scrollTop = 0;
   requestAnimationFrame(function(){ el.classList.add("show"); });
+  // 閉じるボタンへ移す（キーボードで使う人のため）。いちばん下にある閉じるボタンまで
+  // 中身がスクロールしてしまわないよう、スクロールはさせない（スマホでは上から見せる）
   var closeBtn = el.querySelector("[data-close-sheet]");
-  if(closeBtn) closeBtn.focus();
+  if(closeBtn) closeBtn.focus({ preventScroll: true });
 }
 function closeSheet(){
   if(!openSheetEl) return;
@@ -810,7 +819,7 @@ function closeSheet(){
   // 閉じた直後に同じシートを再度開いた場合、この遅延hiddenが新しい表示を
   // 巻き戻してしまわないよう、閉じたタイミングのままなら再チェックしてから隠す
   setTimeout(function(){ if(!el.classList.contains("show")) el.hidden = true; }, 450);
-  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 scrim.addEventListener("click", closeSheet);
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
@@ -2447,13 +2456,36 @@ function codesListHTML(){
     + '<div class="list-stack">'+(active.length ? active.map(function(c){ return row(c, true); }).join("") : ('<p class="badge-note">'+T("nu_700e44dae4",'現在有効なコードはありません。')+'</p>'))+'</div>'
     + ('<details class="ended-box"><summary>'+T("nu_0dd49a5c2e",'配布終了したコード（'))+ended.length+(T("nu_c32e5a891a",'件）')+'</summary><div class="list-stack">')+ended.map(function(c){ return row(c, false); }).join("")+'</div></details>';
 }
+// 文字をコピーする。使えないとき・ことわられたときは、今のサイト（codes.html の copyCode）と同じく
+// 見えない入力欄を使うやりかたでコピーする（iPhone の Safari でも選べるように setSelectionRange も使う）
+function copyText(text){
+  return new Promise(function(resolve, reject){
+    function legacy(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+        document.body.appendChild(ta);
+        ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        ta.remove();
+        if(ok) resolve(); else reject(new Error("copy"));
+      }catch(e){ reject(e); }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(resolve, legacy);
+      else legacy();
+    }catch(e){ legacy(); }
+  });
+}
 function bindCopyButtons(root){
   root.querySelectorAll(".copy-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
       var code = btn.getAttribute("data-code");
-      try{ if(navigator.clipboard) navigator.clipboard.writeText(code); }catch(e){}
-      btn.classList.add("done"); toast(T("nu_4773671744", "「{code}」をコピーしました", {code: code}));
-      setTimeout(function(){ btn.classList.remove("done"); }, 1200);
+      copyText(code).then(function(){
+        btn.classList.add("done"); toast(T("nu_4773671744", "「{code}」をコピーしました", {code: code}));
+        setTimeout(function(){ btn.classList.remove("done"); }, 1200);
+      }, function(){ toast(T("nu_2b0e66c982", "コピーできませんでした。コードを長おしして選んでください")); });
     });
   });
   root.querySelectorAll(".recv-btn").forEach(function(btn){
@@ -4194,7 +4226,7 @@ try{
   if(window.HATOPI_DATA && window.HatopiData && window.fetch){
     // 本サイト：今のページと同じ locales/<言語>.json に、新UIで増えた文言（locales/new-ui-<言語>.json）を足す
     var get = function(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); };
-    Promise.all([get("locales/" + lang + ".json?v=91"), get("locales/new-ui-" + lang + ".json?v=7e985b7b")]).then(function(r){
+    Promise.all([get("locales/" + lang + ".json?v=91"), get("locales/new-ui-" + lang + ".json?v=7ddb859c")]).then(function(r){
       var t = {}; [r[0], r[1]].forEach(function(o){ Object.keys(o || {}).forEach(function(k){ t[k] = o[k]; }); });
       window.HATOPI_ASSET = window.HATOPI_ASSET || {};
       window.HATOPI_ASSET["i18n-" + lang] = { data: { t: t, d: window.HatopiData.buildI18n(lang) } };
