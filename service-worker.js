@@ -150,12 +150,12 @@ const CACHE_FILES = [
   "./js/hatopi-store.js?v=1902882f",
   "./new-ui/js/hatopi-data.js?v=fdfdb00b",
   "./new-ui/js/hatopi-cutouts.js?v=8f89c1f5",
-  "./new-ui/js/app.js?v=a514feab",
-  "./locales/new-ui-en.json?v=b4cce3d4",
-  "./locales/new-ui-zh-CN.json?v=b4cce3d4",
-  "./locales/new-ui-zh-TW.json?v=b4cce3d4",
-  "./locales/new-ui-ko.json?v=b4cce3d4",
-  "./locales/new-ui-th.json?v=b4cce3d4",
+  "./new-ui/js/app.js?v=f0ad4591",
+  "./locales/new-ui-en.json?v=7e985b7b",
+  "./locales/new-ui-zh-CN.json?v=7e985b7b",
+  "./locales/new-ui-zh-TW.json?v=7e985b7b",
+  "./locales/new-ui-ko.json?v=7e985b7b",
+  "./locales/new-ui-th.json?v=7e985b7b",
   // <<< 新UI
 ];
 

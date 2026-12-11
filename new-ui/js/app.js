@@ -3406,10 +3406,10 @@ function renderArt(){
   // 本サイトでは同じサイトの art-create.html へ。試作（アーティファクト）では公開中の本サイトのページを別のタブで開く
   var artHref = REAL_URLS ? "art-create.html" : "https://ram1x7.github.io/heartopilist/art-create.html";
   document.getElementById("page").innerHTML =
-    phBand("Art Tools", T("nu_61d8b1d90e","アート作成ツール"), T("nu_64aa8070a5","マイデザイン用のドット絵や楽譜を作成できるツール群です。"))
+    phBand("Art Tools", T("nu_61d8b1d90e","アート作成ツール"), T("nu_166a6bbad2","マイデザイン用のドット絵を作成できるツールです。"))
     + '<div class="wrap"><div class="feature-card rv"><div class="ico">🎨</div>'
-    +   ('<h2 style="margin-bottom:8px;">'+T("nu_fe0582ef62",'ドット絵エディタ・楽譜作成')+'</h2>')
-    +   ('<p style="color:var(--ink2);font-size:13.5px;max-width:48ch;margin:0 auto 16px;">'+T("nu_24a17cf0e9",'画像の読み込み・ドット変換・3Dプレビュー・楽譜入力など、実際のツールは別画面の専用エディタです。')+'</p>')
+    +   ('<h2 style="margin-bottom:8px;">'+T("nu_eb11d46688",'ドット絵エディタ')+'</h2>')
+    +   ('<p style="color:var(--ink2);font-size:13.5px;max-width:48ch;margin:0 auto 16px;">'+T("nu_8e18cf39e8",'画像の読み込み・ドット変換・3Dプレビューなど、実際のツールは別画面の専用エディタです。')+'</p>')
     +   ('<a class="btn solid" href="'+artHref+'"'+(REAL_URLS ? '' : ' target="_blank" rel="noopener"')+' style="display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 24px;text-decoration:none;">'+T("nu_552d9347e5",'エディタを開く')+'</a>')
     + '</div></div>';
 }
@@ -3511,7 +3511,7 @@ var HELP = {
   videos:[[T("nu_fec4c454dd","このページで分かること"),T("nu_f598f33a95","ピンクバブル・虹の日・流星雨の発生記録動画です。")],
     [T("nu_b31551158f","現象を切り替え"),T("nu_88a37b015a","ピンクバブル・虹の日・流星雨のタブを切り替えられます。")],
     [T("nu_e3f90bdc4a","タップで動画再生"),T("nu_a9e3ef4ebb","日付をタップすると、その日の発生記録動画が展開表示されます。")]],
-  art:[[T("nu_fec4c454dd","このページで分かること"),T("nu_cc228bb1b3","マイデザイン用のドット絵や、楽譜を作れるツールのしょうかいです。")],
+  art:[[T("nu_fec4c454dd","このページで分かること"),T("nu_7ec4a4a794","マイデザイン用のドット絵を作れるツールのしょうかいです。")],
     [T("nu_ed2ee72b2e","使い方"),T("nu_b0d1e083c8","「エディタを開く」をおすと、ツールの画面が開きます。")]],
   updates:[[T("nu_fec4c454dd","このページで分かること"),T("nu_49ea3297a6","はとぴ図鑑のアップデートの記録です。新しいものから順にのせています。")]],
   record:[[T("nu_fec4c454dd","このページで分かること"),T("nu_f4eec096e7","図鑑や実績などを、それぞれどれだけ記録したかが見られます。")],
@@ -3604,7 +3604,6 @@ function renderPrivacy(){
     + '<p>次のサービスへは、利用者がその機能を使ったときだけ、情報が送られます。</p>'
     + sendCard("Firebase（Firebase Cloud Messaging）", "Google LLC（米国）", "通知用の番号（FCM トークン）、作物の名前、通知する時刻", "園芸の通知をとどけること（通知をオンにしたときだけ）", extLink("https://firebase.google.com/support/privacy?hl=ja", "Firebase のプライバシーとセキュリティ") + '<br>' + G_PRIV)
     + sendCard("YouTube", "Google LLC（米国）", "YouTube を使うときの情報（YouTube の決まりによります）", "場所動画を見ること（動画を開いたときだけ）", G_PRIV)
-    + sendCard("jsDelivr", "jsDelivr（CDN）", "IP アドレス、ブラウザの情報など、プログラムを読みこむために必要な情報", "楽譜作成ツールで、音から楽譜を作る機能を使うこと（使ったときだけ）", extLink("https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net", "jsDelivr プライバシーポリシー"))
     + '<p>次のサービスへは、利用者がこのサイトのリンクを開いたときだけ、情報が送られます。リンク先では、それぞれのサービスの決まりにしたがって、情報があつかわれます。</p>'
     + sendCard("お問い合わせフォーム（Google フォーム）", "Google LLC（米国）", "フォームに書いた内容、通信に必要な情報", "お問い合わせの受け付け", G_PRIV)
     + sendCard("X（旧Twitter）", "X Corp.（米国）", "X を使うときの情報（X の決まりによります）", "お問い合わせの受け付け、運営者からのお知らせ", extLink("https://x.com/ja/privacy", "X プライバシーポリシー")))
@@ -3679,7 +3678,6 @@ function renderTerms(){
     + '<div><dt>three.js</dt><dd>MIT License<small>Copyright © 2010-2023 Three.js Authors</small></dd></div>'
     + '<div><dt>qrcode-generator</dt><dd>MIT License<small>Copyright (c) 2009 Kazuhiko Arase</small></dd></div>'
     + '<div><dt>lz-string</dt><dd>MIT License<small>Copyright (c) 2013 pieroxy</small></dd></div>'
-    + '<div><dt>Basic Pitch（@spotify/basic-pitch）</dt><dd>Apache License 2.0<small>Copyright 2022 Spotify AB（楽譜作成ツールの、音から楽譜を作る機能で使っています）</small></dd></div>'
     + '<div><dt>BudouX</dt><dd>Apache License 2.0<small>Copyright 2021 Google LLC（文章の改行位置を決めるのに使っています）</small></dd></div>'
     + '<div><dt>Zen Maru Gothic</dt><dd>SIL Open Font License 1.1<small>Copyright 2021 The Zen Project Authors</small></dd></div>'
     + '<div><dt>Quicksand</dt><dd>SIL Open Font License 1.1<small>Copyright 2011 The Quicksand Project Authors</small></dd></div>'
@@ -4209,7 +4207,7 @@ try{
   if(window.HATOPI_DATA && window.HatopiData && window.fetch){
     // 本サイト：今のページと同じ locales/<言語>.json に、新UIで増えた文言（locales/new-ui-<言語>.json）を足す
     var get = function(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); };
-    Promise.all([get("locales/" + lang + ".json?v=91"), get("locales/new-ui-" + lang + ".json?v=b4cce3d4")]).then(function(r){
+    Promise.all([get("locales/" + lang + ".json?v=91"), get("locales/new-ui-" + lang + ".json?v=7e985b7b")]).then(function(r){
       var t = {}; [r[0], r[1]].forEach(function(o){ Object.keys(o || {}).forEach(function(k){ t[k] = o[k]; }); });
       window.HATOPI_ASSET = window.HATOPI_ASSET || {};
       window.HATOPI_ASSET["i18n-" + lang] = { data: { t: t, d: window.HatopiData.buildI18n(lang) } };

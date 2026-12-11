@@ -451,8 +451,6 @@
  "nu_a7a172ba0f": "Drag to move, pinch or scroll to zoom",
  "nu_b473ce38df": "Close",
  "nu_61d8b1d90e": "Art tools",
- "nu_64aa8070a5": "Tools for making pixel art for My Designs and music scores.",
- "nu_fe0582ef62": "Pixel art editor & score maker",
  "nu_05ae27cd45": "Update history",
  "nu_9c13e37cfc": "The site's update history.",
  "nu_fec4c454dd": "What this page shows",
@@ -502,7 +500,6 @@
  "nu_88a37b015a": "Switch between the Pink Bubble, Rainbow Day and Meteor Shower tabs.",
  "nu_e3f90bdc4a": "Tap to play",
  "nu_a9e3ef4ebb": "Tap a date to expand that day's recording.",
- "nu_cc228bb1b3": "An introduction to tools for making pixel art for My Designs and music scores.",
  "nu_ed2ee72b2e": "How to use",
  "nu_49ea3297a6": "Hatopi Dex update log, newest first.",
  "nu_f4eec096e7": "See how much you've recorded for the Dex, achievements and more.",
@@ -660,9 +657,12 @@
  "nu_gn_weed_on": "Weeding: on",
  "nu_notif_arrived": "Notification received",
  "nu_notif_unsupported": "This device or browser can't receive notifications. On iPhone or iPad, open the site from the app added to your Home Screen.",
- "nu_24a17cf0e9": "Image import, pixel conversion, 3D preview and score input live in separate editors.",
  "nu_552d9347e5": "Open editor",
  "nu_b0d1e083c8": "Tap “Open editor” to open the tool screen.",
  "nu_f2e6f6bc54": "Importing overwrites with the records in the file (records not in the file are kept). Backups made with “Backup & Device Transfer” on the old home page or on the Pets page can also be imported.",
- "nu_6fa31efbfe": "The weather for this day isn't available yet."
+ "nu_6fa31efbfe": "The weather for this day isn't available yet.",
+ "nu_166a6bbad2": "A tool for making pixel art for My Designs.",
+ "nu_eb11d46688": "Pixel art editor",
+ "nu_8e18cf39e8": "Image import, pixel conversion and 3D preview live in a separate editor.",
+ "nu_7ec4a4a794": "An introduction to the tool for making pixel art for My Designs."
 }
