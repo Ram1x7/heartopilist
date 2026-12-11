@@ -1,0 +1,9 @@
+{
+  "name": "hatopi-new-ui-build",
+  "private": true,
+  "description": "新しい画面のファイルを小さくするための道具（make_site.py が使う）。new-ui/build で npm install してから使う",
+  "devDependencies": {
+    "csso": "5.0.5",
+    "terser": "5.31.6"
+  }
+}

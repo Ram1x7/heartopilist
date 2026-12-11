@@ -74,7 +74,8 @@ test('No Image entries retain order information, search and season filters',()=>
  assert.ok(placeholders.every(x=>x.img==='./images/000.PNG'));
  assert.equal(vm.runInContext('orderTrendSeasons.yukimi_onsen.label',c),'雪見温泉');
  assert.equal(vm.runInContext(`Object.keys(orderTrendSeasons).sort((a,b)=>(orderTrendSeasons[a].order||0)-(orderTrendSeasons[b].order||0))[0]`,c),'yukimi_onsen');
- const html=src('order-trend.html');
+ // 今までのオーダートレンドのページ（新しい画面に置きかえる前。tests/old-site/ に写しがある）
+ const html=src('tests/old-site/order-trend.html');
  assert.equal((html.match(/data-i18n="order_trend_help_details_body"/g)||[]).length,1);
  assert.ok(html.indexOf('order_trend_help_details_body')<html.indexOf('id="otSearch"'));
  assert.equal(after.filter(x=>x.season==='yukimi_onsen').length,77);

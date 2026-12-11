@@ -1,0 +1,2854 @@
+{
+ "nu_d1c13ac5cc": {
+  "ja": "読み込み中…",
+  "ctx": "function loadingHTML(){ return '<p class=\"badge-note\" style=\"text-align:center;padding:40px 0;\">読み込み中…</p>'; }"
+ },
+ "nu_d9c51fa567": {
+  "ja": "展示会パス",
+  "ctx": ".replace(/展示会パス/g, c(\"tenjikaipass\")+\"展示会パス\")"
+ },
+ "nu_c8f5633849": {
+  "ja": "フェスコイン",
+  "ctx": ".replace(/フェスコイン/g, c(\"fescoin\")+\"フェスコイン\")"
+ },
+ "nu_aa35851299": {
+  "ja": "マーメイドの魚寄せ装置",
+  "ctx": ".replace(/マーメイドの魚寄せ装置/g, c(\"mermaid_shippo\")+\"マーメイドの魚寄せ装置\")"
+ },
+ "nu_d5f49e9e07": {
+  "ja": "コイン",
+  "ctx": ".replace(/(?<!トレンド)(?<!フェス)コイン/g, c(\"coin\")+\"コイン\")"
+ },
+ "nu_131856c2e3": {
+  "ja": "願い星",
+  "ctx": ".replace(/願い星/g, c(\"negaiboshi\")+\"願い星\")"
+ },
+ "nu_0cc94e8118": {
+  "ja": "シェフ特製サラダ",
+  "ctx": ".replace(/シェフ特製サラダ/g, c(\"chef_salad\")+\"シェフ特製サラダ\")"
+ },
+ "nu_1a0c20ecae": {
+  "ja": "コーヒー豆",
+  "ctx": ".replace(/コーヒー豆/g, c(\"coffee_mame\")+\"コーヒー豆\")"
+ },
+ "nu_9d90763784": {
+  "ja": "ハート石",
+  "ctx": ".replace(/ハート石/g, c(\"heart_ishi\")+\"ハート石\")"
+ },
+ "nu_e70a7ef467": {
+  "ja": "稲の種",
+  "ctx": ".replace(/稲の種/g, c(\"ine_seed\")+\"稲の種\")"
+ },
+ "nu_c77515ec1b": {
+  "ja": "小麦の種",
+  "ctx": ".replace(/小麦の種/g, c(\"seed_wheat\")+\"小麦の種\")"
+ },
+ "nu_3bcb7a19af": {
+  "ja": "かぼちゃの種",
+  "ctx": ".replace(/かぼちゃの種/g, c(\"seed_kabotya\")+\"かぼちゃの種\")"
+ },
+ "nu_4e5de28a4c": {
+  "ja": "良質肥料",
+  "ctx": ".replace(/良質肥料/g, c(overrides.ryoshitsu_hiryo || \"ryoshitsu_hiryo\")+\"良質肥料\")"
+ },
+ "nu_fdfa9bd12b": {
+  "ja": "牛乳",
+  "ctx": ".replace(/牛乳/g, c(\"milk\")+\"牛乳\")"
+ },
+ "nu_3ebf238911": {
+  "ja": "可愛いパンダのシャボン玉液",
+  "ctx": ".replace(/可愛いパンダのシャボン玉液/g, c(\"kawaii_panda\")+\"可愛いパンダのシャボン玉液\")"
+ },
+ "nu_23bb00cd3d": {
+  "ja": "黒顔パンダのシャボン玉液",
+  "ctx": ".replace(/黒顔パンダのシャボン玉液/g, c(\"kuro_panda\")+\"黒顔パンダのシャボン玉液\")"
+ },
+ "nu_e9cafd2817": {
+  "ja": "無垢な蛍石",
+  "ctx": ".replace(/無垢な蛍石/g, c(\"muku_hotaruishi\")+\"無垢な蛍石\")"
+ },
+ "nu_da8681aafb": {
+  "ja": "虹の花火ツリー",
+  "ctx": ".replace(/虹の花火ツリー/g, c(\"niji_hanabi\")+\"虹の花火ツリー\")"
+ },
+ "nu_a3dbad037b": {
+  "ja": "レインボー育成パウダー",
+  "ctx": ".replace(/レインボー育成パウダー/g, c(\"rainbow_powder\")+\"レインボー育成パウダー\")"
+ },
+ "nu_e1450c1048": {
+  "ja": "良質木材",
+  "ctx": ".replace(/良質木材/g, c(\"ryoshitsu_mokuzai\")+\"良質木材\")"
+ },
+ "nu_699e3457c2": {
+  "ja": "染色剤",
+  "ctx": ".replace(/染色剤/g, c(\"senshokuzai\")+\"染色剤\")"
+ },
+ "nu_c03297a77c": {
+  "ja": "修理箱",
+  "ctx": ".replace(/修理箱/g, c(\"shuribako\")+\"修理箱\")"
+ },
+ "nu_c1e51f2029": {
+  "ja": "低木の枝",
+  "ctx": ".replace(/低木の枝/g, c(\"teiboku_eda\")+\"低木の枝\")"
+ },
+ "nu_0b4fe360c4": {
+  "ja": "月の水晶",
+  "ctx": ".replace(/月の水晶/g, c(\"tsuki_houseki\")+\"月の水晶\")"
+ },
+ "nu_19bade580b": {
+  "ja": "ツルツルオーク",
+  "ctx": ".replace(/ツルツルオーク/g, c(\"tsurutsuru_oak\")+\"ツルツルオーク\")"
+ },
+ "nu_03f06247d9": {
+  "ja": "あずき",
+  "ctx": ".replace(/あずき/g, c(\"azuki\")+\"あずき\")"
+ },
+ "nu_611e2116b1": {
+  "ja": "肥料",
+  "ctx": ".replace(/(?<!良質)肥料/g, c(\"hiryo\")+\"肥料\")"
+ },
+ "nu_a2cacd210d": {
+  "ja": "肉",
+  "ctx": ".replace(/肉/g, c(\"niku\")+\"肉\")"
+ },
+ "nu_baa0430926": {
+  "ja": "りんご",
+  "ctx": ".replace(/りんご/g, c(\"ringo\")+\"りんご\")"
+ },
+ "nu_6ebcdd1289": {
+  "ja": "栄養剤",
+  "ctx": ".replace(/栄養剤/g, c(\"eiyouzai\")+\"栄養剤\")"
+ },
+ "nu_c9c27f2417": {
+  "ja": "レインボー花束",
+  "ctx": ".replace(/レインボー花束/g, c(\"rainbow_hanataba\")+\"レインボー花束\")"
+ },
+ "nu_076513ffba": {
+  "ja": "サプライズガチャ",
+  "ctx": ".replace(/サプライズガチャ/g, c(\"surprise_gacha\")+\"サプライズガチャ\");"
+ },
+ "nu_987f469a22": {
+  "ja": "魚",
+  "ctx": "fish:{ noun:\"魚\", genre:\"fish\", search:\"魚の名前で検索\" },"
+ },
+ "nu_edf0459c56": {
+  "ja": "虫",
+  "ctx": "bug:{ noun:\"虫\", genre:\"bug\", search:\"虫の名前で検索\" },"
+ },
+ "nu_84f14b65fa": {
+  "ja": "野鳥",
+  "ctx": "bird:{ noun:\"野鳥\", genre:\"bird\", search:\"野鳥の名前で検索\" },"
+ },
+ "nu_f2404ba65c": {
+  "ja": "砂像",
+  "ctx": "sand:{ noun:\"砂像\", genre:\"sand\", search:\"砂像の名前で検索\" },"
+ },
+ "nu_7f387b216f": {
+  "ja": "雪像",
+  "ctx": "snow:{ noun:\"雪像\", genre:\"snow\", search:\"雪像の名前で検索\" },"
+ },
+ "nu_99eb896865": {
+  "ja": "貝殻",
+  "ctx": "shell:{ noun:\"貝殻\", genre:\"shell\", search:\"貝殻の名前で検索\" },"
+ },
+ "nu_12438be7b0": {
+  "ja": "かぼちゃ",
+  "ctx": "kabotya:{ noun:\"かぼちゃ\", genre:\"kabotya\", search:\"かぼちゃの名前で検索\" },"
+ },
+ "nu_5ed6460a06": {
+  "ja": "料理",
+  "ctx": "food:{ noun:\"料理\", genre:\"food\", search:\"料理名で検索\" },"
+ },
+ "nu_c9235fd481": {
+  "ja": "作物",
+  "ctx": "crop:{ noun:\"作物\", genre:\"crop\", search:\"作物名で検索\" },"
+ },
+ "nu_06fd882d4a": {
+  "ja": "作物名で検索",
+  "ctx": "crop:{ noun:\"作物\", genre:\"crop\", search:\"作物名で検索\" },"
+ },
+ "nu_cbe35f52e7": {
+  "ja": "花",
+  "ctx": "flower:{ noun:\"花\", genre:\"flower\", search:\"花の名前で検索\" }"
+ },
+ "nu_0a21d71ccb": {
+  "ja": "花の名前で検索",
+  "ctx": "flower:{ noun:\"花\", genre:\"flower\", search:\"花の名前で検索\" }"
+ },
+ "nu_6d9c181d22": {
+  "ja": "全天気",
+  "ctx": "function fmtDexWeather(arr){ return arr.length === 3 ? \"全天気\" : arr.join(\"・\"); }"
+ },
+ "nu_3cfe174eed": {
+  "ja": "全時間",
+  "ctx": "if(arr.length === 4) return \"全時間\";"
+ },
+ "nu_4e20186bf6": {
+  "ja": "即時",
+  "ctx": "if(!min) return \"即時\";"
+ },
+ "nu_5fcca32dde": {
+  "ja": "フェス限定",
+  "ctx": "return (item.fes ? \"フェス限定\" : \"シーズン限定\") + (item.ended ? \"（終了）\" : \"（開催中）\");"
+ },
+ "nu_6f3f475ce7": {
+  "ja": "シーズン限定",
+  "ctx": "return (item.fes ? \"フェス限定\" : \"シーズン限定\") + (item.ended ? \"（終了）\" : \"（開催中）\");"
+ },
+ "nu_33672aa308": {
+  "ja": "（終了）",
+  "ctx": "return (item.fes ? \"フェス限定\" : \"シーズン限定\") + (item.ended ? \"（終了）\" : \"（開催中）\");"
+ },
+ "nu_1f183fe9d1": {
+  "ja": "（開催中）",
+  "ctx": "return (item.fes ? \"フェス限定\" : \"シーズン限定\") + (item.ended ? \"（終了）\" : \"（開催中）\");"
+ },
+ "nu_473ab4e50e": {
+  "ja": "レベル",
+  "ctx": "var r = [[\"レベル\", \"Lv.\"+item.level],[\"成長時間\", fmtMinutes(item.growTime)],[\"種の値段\", coinText(item.seedPrice)]];"
+ },
+ "nu_d5b7dd2e0e": {
+  "ja": "成長時間",
+  "ctx": "var r = [[\"レベル\", \"Lv.\"+item.level],[\"成長時間\", fmtMinutes(item.growTime)],[\"種の値段\", coinText(item.seedPrice)]];"
+ },
+ "nu_17cddbe8b4": {
+  "ja": "種の値段",
+  "ctx": "var r = [[\"レベル\", \"Lv.\"+item.level],[\"成長時間\", fmtMinutes(item.growTime)],[\"種の値段\", coinText(item.seedPrice)]];"
+ },
+ "nu_ebb31a2c37": {
+  "ja": "草抜き",
+  "ctx": "if(catKey === \"crop\" && item.weedCount != null) r.push([\"草抜き\", \"最大\"+item.weedCount+\"回\"]);"
+ },
+ "nu_67c84c3e8b": {
+  "ja": "最大",
+  "ctx": "if(catKey === \"crop\" && item.weedCount != null) r.push([\"草抜き\", \"最大\"+item.weedCount+\"回\"]);"
+ },
+ "nu_e206e275fc": {
+  "ja": "回",
+  "ctx": "if(catKey === \"crop\" && item.weedCount != null) r.push([\"草抜き\", \"最大\"+item.weedCount+\"回\"]);"
+ },
+ "nu_13f12fcdbd": {
+  "ja": "フェス",
+  "ctx": "if((item.isEvent || item.fes || item.season) && item.eventName) r.push([item.fes ? \"フェス\" : \"シーズン\", item.eventName+(item.ended ? \"（終了）\" : \"（開催中）\")]);"
+ },
+ "nu_e172d42374": {
+  "ja": "シーズン",
+  "ctx": "if((item.isEvent || item.fes || item.season) && item.eventName) r.push([item.fes ? \"フェス\" : \"シーズン\", item.eventName+(item.ended ? \"（終了）\" : \"（開催中）\")]);"
+ },
+ "nu_8ad7ad968b": {
+  "ja": "（終了）",
+  "ctx": "if((item.isEvent || item.fes || item.season) && item.eventName) r.push([item.fes ? \"フェス\" : \"シーズン\", item.eventName+(item.ended ? \"（終了）\" : \"（開催中）\")]);"
+ },
+ "nu_65fc499bb8": {
+  "ja": "材料費",
+  "ctx": "var fr = [[\"材料費\", item.cost != null ? coinText(item.cost) : \"未確認\"],[\"調理時間\", item.time != null ? fmtMinutes(item.time) : \"未確認\"]];"
+ },
+ "nu_8620198293": {
+  "ja": "未確認",
+  "ctx": "var fr = [[\"材料費\", item.cost != null ? coinText(item.cost) : \"未確認\"],[\"調理時間\", item.time != null ? fmtMinutes(item.time) : \"未確認\"]];"
+ },
+ "nu_98fc07bbe7": {
+  "ja": "調理時間",
+  "ctx": "var fr = [[\"材料費\", item.cost != null ? coinText(item.cost) : \"未確認\"],[\"調理時間\", item.time != null ? fmtMinutes(item.time) : \"未確認\"]];"
+ },
+ "nu_549884da78": {
+  "ja": "未確認",
+  "ctx": "var fr = [[\"材料費\", item.cost != null ? coinText(item.cost) : \"未確認\"],[\"調理時間\", item.time != null ? fmtMinutes(item.time) : \"未確認\"]];"
+ },
+ "nu_c3bb28fbc0": {
+  "ja": "レベル",
+  "ctx": "if(item.level != null) fr.push([\"レベル\", \"Lv.\"+item.level]);"
+ },
+ "nu_271102cfbf": {
+  "ja": "期間限定",
+  "ctx": "if(limitedLabel(item)) fr.push([\"期間限定\", limitedLabel(item)]);"
+ },
+ "nu_20dda24ccd": {
+  "ja": "認証に必要な数",
+  "ctx": "if(item.authTarget && item.auth !== false) fr.push([\"認証に必要な数\", curIcon(\"master\",16)+item.authTarget.toLocaleString()]);"
+ },
+ "nu_26c9825af1": {
+  "ja": "天気",
+  "ctx": "rows.push([\"天気\", fmtDexWeather(item.weather)]);"
+ },
+ "nu_75e2e17545": {
+  "ja": "時間",
+  "ctx": "rows.push([\"時間\", fmtDexTime(item.time)]);"
+ },
+ "nu_8207ee2424": {
+  "ja": "デザイン",
+  "ctx": "if(item.designShape) rows.push([\"デザイン\", item.designShape]);"
+ },
+ "nu_e793bcb10f": {
+  "ja": "回答",
+  "ctx": "if(item.craftAnswer) rows.push([\"回答\", item.craftAnswer]);"
+ },
+ "nu_680174c55e": {
+  "ja": "★5条件",
+  "ctx": "if(item.star5) rows.push([\"★5条件\", item.star5]);"
+ },
+ "nu_4674fd334f": {
+  "ja": "期間限定",
+  "ctx": "if(limitedLabel(item)) rows.push([\"期間限定\", limitedLabel(item)]);"
+ },
+ "nu_7604f46a93": {
+  "ja": "レア度",
+  "ctx": "var head = '<tr><th>レア度</th><th>売価</th>' + ((isFood || isGarden) ? '<th>利益</th>' : '') + (fes ? '<th>フェスコイン</th>' : '') + (isFood ? '<th>回復量</th>' : '') + '</tr"
+ },
+ "nu_853c049a04": {
+  "ja": "売価",
+  "ctx": "var head = '<tr><th>レア度</th><th>売価</th>' + ((isFood || isGarden) ? '<th>利益</th>' : '') + (fes ? '<th>フェスコイン</th>' : '') + (isFood ? '<th>回復量</th>' : '') + '</tr"
+ },
+ "nu_32eeca4bff": {
+  "ja": "利益",
+  "ctx": "var head = '<tr><th>レア度</th><th>売価</th>' + ((isFood || isGarden) ? '<th>利益</th>' : '') + (fes ? '<th>フェスコイン</th>' : '') + (isFood ? '<th>回復量</th>' : '') + '</tr"
+ },
+ "nu_c55cd7fbcf": {
+  "ja": "回復量",
+  "ctx": "var head = '<tr><th>レア度</th><th>売価</th>' + ((isFood || isGarden) ? '<th>利益</th>' : '') + (fes ? '<th>フェスコイン</th>' : '') + (isFood ? '<th>回復量</th>' : '') + '</tr"
+ },
+ "nu_ef93d471d3": {
+  "ja": "未確認",
+  "ctx": "if(cost == null || p == null) cells += '<td class=\"na\">未確認</td>';"
+ },
+ "nu_784cab71a2": {
+  "ja": "未確認",
+  "ctx": "if(isFood) cells += '<td>'+(item.restore && Number.isFinite(item.restore[i]) ? curIcon(\"kaifuku\")+item.restore[i] : \"未確認\")+'</td>';"
+ },
+ "nu_96055b0eea": {
+  "ja": "素材",
+  "ctx": "return '<div class=\"cm-sec\">素材</div><div class=\"cm-mats\">'+mats+'</div>'"
+ },
+ "nu_e7592b51ab": {
+  "ja": "交配で作れる色",
+  "ctx": "return '<div class=\"cm-sec\">交配で作れる色</div><div class=\"cm-colors\">'+item.colors.map(function(c){ return '<span>'+c+'</span>'; }).join(\"\")+'</div>'"
+ },
+ "nu_ab17db9e0d": {
+  "ja": "毎朝6時に交配が行われます。同じ色を2株並べると上のレア度の種ができます。",
+  "ctx": "+ '<p class=\"cm-hint\">毎朝6時に交配が行われます。同じ色を2株並べると上のレア度の種ができます。</p>';"
+ },
+ "nu_8f2f345a06": {
+  "ja": "通知をセットしました（",
+  "ctx": "toast(\"通知をセットしました（\" + fmtGrowTime(item.growTime) + \"後）\");"
+ },
+ "nu_12998be525": {
+  "ja": "後）",
+  "ctx": "toast(\"通知をセットしました（\" + fmtGrowTime(item.growTime) + \"後）\");"
+ },
+ "nu_7418fcbe8a": {
+  "ja": "通知をキャンセルしました",
+  "ctx": "toast(\"通知をキャンセルしました\");"
+ },
+ "nu_6b85380ff1": {
+  "ja": "収穫通知",
+  "ctx": "return '<div class=\"cm-sec\">'+bellIcon().replace('<svg ', '<svg style=\"width:14px;height:14px;vertical-align:-2px;margin-right:4px;\" ')+'収穫通知</div>'"
+ },
+ "nu_f789804d67": {
+  "ja": "通常モード",
+  "ctx": "+   '<button type=\"button\" class=\"notif-btn'+(n?\" set\":\"\")+'\" data-gn=\"'+(n?\"cancel\":\"register\")+'\" data-mode=\"normal\">'+(n ? checkMiniIcon()+'通常：通知中' : bellIco"
+ },
+ "nu_ff64d670a6": {
+  "ja": "草抜きモード",
+  "ctx": "+   '<button type=\"button\" class=\"notif-btn'+(w?\" set\":\"\")+'\" data-gn=\"'+(w?\"cancel\":\"register\")+'\" data-mode=\"weed\">'+(w ? checkMiniIcon()+'草抜き：通知中' : sproutIc"
+ },
+ "nu_a21669b59a": {
+  "ja": "通常：収穫タイムにバックグラウンド通知",
+  "ctx": "+ '<p class=\"cm-hint\">通常：収穫タイムにバックグラウンド通知<br>草抜き：草抜きタイミング3回＋収穫時に通知<br>通知は、ホーム画面に追加し、通知を許可した状態でのみ届きます。最大1分ほどずれることがあります。</p>';"
+ },
+ "nu_3cce78294c": {
+  "ja": "草抜き：草抜きタイミング3回＋収穫時に通知",
+  "ctx": "+ '<p class=\"cm-hint\">通常：収穫タイムにバックグラウンド通知<br>草抜き：草抜きタイミング3回＋収穫時に通知<br>通知は、ホーム画面に追加し、通知を許可した状態でのみ届きます。最大1分ほどずれることがあります。</p>';"
+ },
+ "nu_65e1c9c12b": {
+  "ja": "通知は、ホーム画面に追加し、通知を許可した状態でのみ届きます。最大1分ほどずれることがあります。",
+  "ctx": "+ '<p class=\"cm-hint\">通常：収穫タイムにバックグラウンド通知<br>草抜き：草抜きタイミング3回＋収穫時に通知<br>通知は、ホーム画面に追加し、通知を許可した状態でのみ届きます。最大1分ほどずれることがあります。</p>';"
+ },
+ "nu_1c13b7c67e": {
+  "ja": "（",
+  "ctx": "el.textContent = \"⏱ \" + fmtClock(Math.ceil(ms / 1000)) + \"（\" + fmtClockTime(t.end) + \"完了）\" + (t.mode === \"weed\" ? \"・草抜き\" : \"\");"
+ },
+ "nu_6dcf7bf98e": {
+  "ja": "完了）",
+  "ctx": "el.textContent = \"⏱ \" + fmtClock(Math.ceil(ms / 1000)) + \"（\" + fmtClockTime(t.end) + \"完了）\" + (t.mode === \"weed\" ? \"・草抜き\" : \"\");"
+ },
+ "nu_6358e3c554": {
+  "ja": "・草抜き",
+  "ctx": "el.textContent = \"⏱ \" + fmtClock(Math.ceil(ms / 1000)) + \"（\" + fmtClockTime(t.end) + \"完了）\" + (t.mode === \"weed\" ? \"・草抜き\" : \"\");"
+ },
+ "nu_974a21a018": {
+  "ja": "園芸タイマー",
+  "ctx": "return '<div id=\"homeGarden\"><div class=\"sectitle\"><h2>園芸タイマー</h2><a class=\"now-more\" href=\"#garden\">作物を見る →</a></div><div class=\"g-home\">'"
+ },
+ "nu_b42a6d4761": {
+  "ja": "作物を見る →",
+  "ctx": "return '<div id=\"homeGarden\"><div class=\"sectitle\"><h2>園芸タイマー</h2><a class=\"now-more\" href=\"#garden\">作物を見る →</a></div><div class=\"g-home\">'"
+ },
+ "nu_15b697f42e": {
+  "ja": "の詳細を見る",
+  "ctx": "+ '<button class=\"hit\" data-cat=\"'+catKey+'\" data-id=\"'+item.id+'\" aria-label=\"'+item.name+'の詳細を見る\"></button>'"
+ },
+ "nu_e64c72480d": {
+  "ja": "をコンプ済みにする",
+  "ctx": "+   '<button class=\"check-btn'+(rec.comp?\" checked\":\"\")+'\" data-id=\"'+item.id+'\" data-kind=\"comp\" aria-pressed=\"'+(!!rec.comp)+'\" aria-label=\"'+item.name+'をコンプ済"
+ },
+ "nu_9f4b50e306": {
+  "ja": "を認証マスターにする",
+  "ctx": "+   (item.auth !== false ? '<button class=\"auth-btn'+(rec.auth?\" checked\":\"\")+'\" data-id=\"'+item.id+'\" data-kind=\"auth\" aria-pressed=\"'+(!!rec.auth)+'\" aria-lab"
+ },
+ "nu_0b5d9e4e46": {
+  "ja": "通知中",
+  "ctx": "+   (catKey === \"crop\" && gardenNotifAllowed(item) && gardenCurrent(item) ? '<div class=\"notif-badge\" aria-label=\"通知中\">'+bellIcon()+'</div>' : '')"
+ },
+ "nu_da3a8188da": {
+  "ja": "種",
+  "ctx": "? '<div class=\"cm-img cm-img2\"><figure><img src=\"'+imgSrc(item.seedImg)+'\" alt=\"\"><figcaption>種</figcaption></figure><figure>'+catalogTileImgHTML(catKey,item)+'"
+ },
+ "nu_6730c29dcf": {
+  "ja": "花",
+  "ctx": "? '<div class=\"cm-img cm-img2\"><figure><img src=\"'+imgSrc(item.seedImg)+'\" alt=\"\"><figcaption>種</figcaption></figure><figure>'+catalogTileImgHTML(catKey,item)+'"
+ },
+ "nu_48845bb10e": {
+  "ja": "作物",
+  "ctx": "? '<div class=\"cm-img cm-img2\"><figure><img src=\"'+imgSrc(item.seedImg)+'\" alt=\"\"><figcaption>種</figcaption></figure><figure>'+catalogTileImgHTML(catKey,item)+'"
+ },
+ "nu_27014d458d": {
+  "ja": "閉じる",
+  "ctx": "+ '<button type=\"button\" class=\"cm-close\" data-close-sheet>閉じる</button>';"
+ },
+ "nu_6ea145b72e": {
+  "ja": "いま",
+  "ctx": "{hash:\"now\", label:\"いま\", icon:navIcon(\"clock\")},"
+ },
+ "nu_798e65cd34": {
+  "ja": "図鑑",
+  "ctx": "{hash:\"zukan\", label:\"図鑑\", icon:navIcon(\"book\")},"
+ },
+ "nu_09315b3d4c": {
+  "ja": "ペット",
+  "ctx": "{hash:\"pet\", label:\"ペット\", icon:navIcon(\"paw\")},"
+ },
+ "nu_750dbf6797": {
+  "ja": "情報",
+  "ctx": "{hash:\"info\", label:\"情報\", icon:navIcon(\"info\")},"
+ },
+ "nu_d1bb9d597c": {
+  "ja": "実績",
+  "ctx": "{hash:\"achievements\", label:\"実績\", icon:navIcon(\"medal\")},"
+ },
+ "nu_f9db92dd84": {
+  "ja": "商店",
+  "ctx": "{hash:\"shop\", label:\"商店\", icon:navIcon(\"shop\")},"
+ },
+ "nu_6b5f523f0a": {
+  "ja": "マップ",
+  "ctx": "{hash:\"map\", label:\"マップ\", icon:navIcon(\"map\")},"
+ },
+ "nu_6168eeac63": {
+  "ja": "オーダー",
+  "ctx": "{hash:\"order-trend\", label:\"オーダー\", icon:navIcon(\"trend\")},"
+ },
+ "nu_14a61a2bbd": {
+  "ja": "場所動画",
+  "ctx": "{hash:\"videos\", label:\"場所動画\", icon:navIcon(\"video\")}"
+ },
+ "nu_674a6ed250": {
+  "ja": "ホーム",
+  "ctx": "return [{hash:\"home\", label:\"ホーム\", icon:navIcon(\"home\")}]"
+ },
+ "nu_175c94e03c": {
+  "ja": "もっと",
+  "ctx": ".concat([{hash:\"__more__\", label:\"もっと\", icon:navIcon(\"more\")}]);"
+ },
+ "nu_3fea0942f3": {
+  "ja": "ホーム",
+  "ctx": "{hash:\"home\", label:\"ホーム\"},"
+ },
+ "nu_68242de130": {
+  "ja": "いま",
+  "ctx": "{hash:\"now\", label:\"いま\"},"
+ },
+ "nu_cde7d5cedd": {
+  "ja": "図鑑",
+  "ctx": "{hash:\"zukan\", label:\"図鑑\"},"
+ },
+ "nu_e0cd034140": {
+  "ja": "ペット",
+  "ctx": "{hash:\"pet\", label:\"ペット\"},"
+ },
+ "nu_b68beea991": {
+  "ja": "情報",
+  "ctx": "{hash:\"info\", label:\"情報\"},"
+ },
+ "nu_d1986d2aa4": {
+  "ja": "実績",
+  "ctx": "{hash:\"achievements\", label:\"実績\"},"
+ },
+ "nu_03a247b0ce": {
+  "ja": "商店",
+  "ctx": "{hash:\"shop\", label:\"商店\"},"
+ },
+ "nu_d697cd675a": {
+  "ja": "マップ",
+  "ctx": "{hash:\"map\", label:\"マップ\"},"
+ },
+ "nu_b836010aec": {
+  "ja": "オーダー",
+  "ctx": "{hash:\"order-trend\", label:\"オーダー\"},"
+ },
+ "nu_0fea4b5a18": {
+  "ja": "場所動画",
+  "ctx": "{hash:\"videos\", label:\"場所動画\"},"
+ },
+ "nu_a9a18525c1": {
+  "ja": "アート",
+  "ctx": "{hash:\"art\", label:\"アート\"},"
+ },
+ "nu_e5694e1d49": {
+  "ja": "アプデ履歴",
+  "ctx": "{hash:\"updates\", label:\"アプデ履歴\"}"
+ },
+ "nu_83654de599": {
+  "ja": "ナビの並び替え",
+  "ctx": "return '<div class=\"fgroup\"><h3>ナビの並び替え</h3>'"
+ },
+ "nu_847c128252": {
+  "ja": "ホームと「もっと」は固定です。残り4つの枠は好きなページに入れ替えられます。",
+  "ctx": "+ '<p style=\"font-size:12px;color:var(--ink2);margin:0 0 10px;\">ホームと「もっと」は固定です。残り4つの枠は好きなページに入れ替えられます。</p>'"
+ },
+ "nu_beb6eab428": {
+  "ja": "その他のページ",
+  "ctx": "+ '<div class=\"fgroup\"><h3>その他のページ</h3><div class=\"list-stack\">' + morePages().map(function(p){"
+ },
+ "nu_0a3a764ffc": {
+  "ja": "このサイトについて",
+  "ctx": "+ '<div class=\"fgroup\"><h3>このサイトについて</h3><div class=\"list-stack\">'"
+ },
+ "nu_2486092c61": {
+  "ja": "ナビの並びを変更しました",
+  "ctx": "toast(\"ナビの並びを変更しました\");"
+ },
+ "nu_cfd93467d5": {
+  "ja": "今出現するもの全て",
+  "ctx": "var NOW_MODES = [[\"current\",\"今出現するもの全て\"],[\"only\",\"今の天気限定\"],[\"hidden\",\"今は出現しない\"],[\"all\",\"すべて\"]];"
+ },
+ "nu_e5b5ed8a85": {
+  "ja": "今の天気限定",
+  "ctx": "var NOW_MODES = [[\"current\",\"今出現するもの全て\"],[\"only\",\"今の天気限定\"],[\"hidden\",\"今は出現しない\"],[\"all\",\"すべて\"]];"
+ },
+ "nu_b42a98cc1f": {
+  "ja": "今は出現しない",
+  "ctx": "var NOW_MODES = [[\"current\",\"今出現するもの全て\"],[\"only\",\"今の天気限定\"],[\"hidden\",\"今は出現しない\"],[\"all\",\"すべて\"]];"
+ },
+ "nu_d3a01580ea": {
+  "ja": "すべて",
+  "ctx": "var NOW_MODES = [[\"current\",\"今出現するもの全て\"],[\"only\",\"今の天気限定\"],[\"hidden\",\"今は出現しない\"],[\"all\",\"すべて\"]];"
+ },
+ "nu_2b343e1a1e": {
+  "ja": "図鑑順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_e3953fdead": {
+  "ja": "レベル順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_96e2b0dc44": {
+  "ja": "未コンプ順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_52a184aaf9": {
+  "ja": "未認証順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_f03c563f05": {
+  "ja": "売値が高い順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_4f02031ad8": {
+  "ja": "売値が安い順",
+  "ctx": "var NOW_SORTS = [[\"book\",\"図鑑順\"],[\"level\",\"レベル順\"],[\"uncomp\",\"未コンプ順\"],[\"unauth\",\"未認証順\"],[\"priceDesc\",\"売値が高い順\"],[\"priceAsc\",\"売値が安い順\"]];"
+ },
+ "nu_9080c1b93d": {
+  "ja": "解除",
+  "ctx": "function chip(label, key){ return '<span class=\"chip\">'+label+'<button aria-label=\"解除\" data-now-clear=\"'+key+'\">✕</button></span>'; }"
+ },
+ "nu_ab669ed76c": {
+  "ja": "出現モード：",
+  "ctx": "if(nowFilters.mode !== \"current\") chips.push(chip(\"出現モード：\"+NOW_MODES.filter(function(m){ return m[0]===nowFilters.mode; })[0][1], \"mode\"));"
+ },
+ "nu_bf20b8fa84": {
+  "ja": "シーズン・フェス限定のみ",
+  "ctx": "if(nowFilters.limited) chips.push(chip(\"シーズン・フェス限定のみ\", \"limited\"));"
+ },
+ "nu_7aaa399679": {
+  "ja": "すべて解除",
+  "ctx": "return chips.join(\"\") + '<span class=\"chip reset\" data-now-reset>すべて解除</span>';"
+ },
+ "nu_c283503c4a": {
+  "ja": "出現モード",
+  "ctx": "'<div class=\"fgroup\"><h3>出現モード</h3><div class=\"fchips\">'"
+ },
+ "nu_cb20ee0d33": {
+  "ja": "今の天気（",
+  "ctx": "+ '</div><p class=\"fnote\">今の天気（'+escHTML(nowCtx.weather)+'）・時間帯（'+escHTML(nowCtx.zone)+'）で判定します。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、いつも表示します。</p></div>'"
+ },
+ "nu_f67ea207f6": {
+  "ja": "）・時間帯（",
+  "ctx": "+ '</div><p class=\"fnote\">今の天気（'+escHTML(nowCtx.weather)+'）・時間帯（'+escHTML(nowCtx.zone)+'）で判定します。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、いつも表示します。</p></div>'"
+ },
+ "nu_8dcff1a1e9": {
+  "ja": "）で判定します。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、いつも表示します。",
+  "ctx": "+ '</div><p class=\"fnote\">今の天気（'+escHTML(nowCtx.weather)+'）・時間帯（'+escHTML(nowCtx.zone)+'）で判定します。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、いつも表示します。</p></div>'"
+ },
+ "nu_664b0df4d1": {
+  "ja": "表示範囲",
+  "ctx": "+ '<div class=\"fgroup\"><h3>表示範囲</h3><div class=\"fchips\">'"
+ },
+ "nu_2d4d77b74d": {
+  "ja": "シーズン・フェス限定のみ",
+  "ctx": "+   '<button class=\"fchip\" data-now-flag=\"limited\" aria-pressed=\"'+nowFilters.limited+'\">シーズン・フェス限定のみ</button>'"
+ },
+ "nu_85404a97f6": {
+  "ja": "レベル範囲",
+  "ctx": "+ '<div class=\"fgroup\"><h3>レベル範囲</h3><div class=\"lv-range\">'"
+ },
+ "nu_3e1a3d0a09": {
+  "ja": "レベルの下限",
+  "ctx": "+   '<select id=\"nowLvMin\" aria-label=\"レベルの下限\">'+lvOpts(lo)+'</select><span>〜</span><select id=\"nowLvMax\" aria-label=\"レベルの上限\">'+lvOpts(hi)+'</select>'"
+ },
+ "nu_e420c065f6": {
+  "ja": "レベルの上限",
+  "ctx": "+   '<select id=\"nowLvMin\" aria-label=\"レベルの下限\">'+lvOpts(lo)+'</select><span>〜</span><select id=\"nowLvMax\" aria-label=\"レベルの上限\">'+lvOpts(hi)+'</select>'"
+ },
+ "nu_b9a83adc46": {
+  "ja": "いま出現中",
+  "ctx": "+     '<h1 class=\"ph-title\">いま出現中</h1>'"
+ },
+ "nu_e324b20c88": {
+  "ja": "）に合わせて、今つかまえられる生き物や彫刻をまとめて確認できます。",
+  "ctx": "+     '<p class=\"ph-sub\">今の天気（'+curWeatherName+'）・時間帯（'+zone+'）に合わせて、今つかまえられる生き物や彫刻をまとめて確認できます。</p>'+helpBtn()"
+ },
+ "nu_f8cee83c5f": {
+  "ja": "カテゴリ",
+  "ctx": "+   '<div class=\"subcats\" role=\"tablist\" aria-label=\"カテゴリ\">'"
+ },
+ "nu_97d7d22cfe": {
+  "ja": "すべて",
+  "ctx": "+     '<button role=\"tab\" aria-selected=\"'+(!nowFilters.cat)+'\" data-now-cat=\"\">すべて</button>'"
+ },
+ "nu_cb6066b7f0": {
+  "ja": "絞り込み",
+  "ctx": "+     '<button class=\"fbtn\" id=\"openNowFilter\">'+filterIcon()+'<span>絞り込み</span>'+(cnt?'<span class=\"fbadge\">'+cnt+'</span>':'')+'</button>'"
+ },
+ "nu_64fdf039be": {
+  "ja": "件",
+  "ctx": "+   '<div class=\"metarow\"><span><b class=\"num\" id=\"nowCount\">0</b> 件</span>'"
+ },
+ "nu_61eaf6851d": {
+  "ja": "並び替え",
+  "ctx": "+     '<select aria-label=\"並び替え\" id=\"nowSort\">'+NOW_SORTS.map(function(o){ return '<option value=\"'+o[0]+'\">'+o[1]+'</option>'; }).join(\"\")+'</select></div></di"
+ },
+ "nu_639209a4db": {
+  "ja": "該当するものがありません",
+  "ctx": "grid.innerHTML = results.length ? results.map(function(r){ return catalogCardHTML(r.catKey, r.item); }).join(\"\") : '<p class=\"badge-note\" style=\"grid-column:1/-"
+ },
+ "nu_93411e3131": {
+  "ja": "情報",
+  "ctx": "var html = phBand(\"Info\", \"情報\", \"イベント・ガチャ・ギフトコード・Q&Aをまとめて確認できます。\")"
+ },
+ "nu_d7530f75e2": {
+  "ja": "イベント・ガチャ・ギフトコード・Q&Aをまとめて確認できます。",
+  "ctx": "var html = phBand(\"Info\", \"情報\", \"イベント・ガチャ・ギフトコード・Q&Aをまとめて確認できます。\")"
+ },
+ "nu_a8db67ffff": {
+  "ja": "情報カテゴリ",
+  "ctx": "+   '<div class=\"seg even\" role=\"tablist\" aria-label=\"情報カテゴリ\" style=\"margin:14px 0 10px;\">'"
+ },
+ "nu_e282a76485": {
+  "ja": "イベント",
+  "ctx": "var label = {event:\"イベント\", gacha:\"ガチャ\", codes:\"コード\", faq:\"Q&A\"}[t];"
+ },
+ "nu_8d57f17f0f": {
+  "ja": "ガチャ",
+  "ctx": "var label = {event:\"イベント\", gacha:\"ガチャ\", codes:\"コード\", faq:\"Q&A\"}[t];"
+ },
+ "nu_1ed7ecbb3a": {
+  "ja": "コード",
+  "ctx": "var label = {event:\"イベント\", gacha:\"ガチャ\", codes:\"コード\", faq:\"Q&A\"}[t];"
+ },
+ "nu_2a5e712f43": {
+  "ja": "データを読み込めませんでした。",
+  "ctx": "panel.innerHTML = events ? eventListHTML(events, cat) : '<p class=\"badge-note\">データを読み込めませんでした。</p>';"
+ },
+ "nu_a66e3533d3": {
+  "ja": "虫リポップタイマーを開く",
+  "ctx": "'<button type=\"button\" class=\"bt-fab\" data-bt=\"fab\" aria-label=\"虫リポップタイマーを開く\"><img src=\"'+bugImg+'\" alt=\"\"><span class=\"bt-fab-txt\" data-bt=\"fabtxt\"></span><spa"
+ },
+ "nu_fd03c93070": {
+  "ja": "虫リポップタイマー",
+  "ctx": "+ '<section class=\"bt-panel\" data-bt=\"panel\" aria-label=\"虫リポップタイマー\" hidden>'"
+ },
+ "nu_603c65312a": {
+  "ja": "虫リポップタイマー",
+  "ctx": "+   '<div class=\"bt-head\"><span class=\"ttl\"><img src=\"'+bugImg+'\" alt=\"\">虫リポップタイマー</span><span class=\"clock\" data-bt=\"clock\"></span><button type=\"button\" class="
+ },
+ "nu_92d05cd9b6": {
+  "ja": "タイマーを小さくする",
+  "ctx": "+   '<div class=\"bt-head\"><span class=\"ttl\"><img src=\"'+bugImg+'\" alt=\"\">虫リポップタイマー</span><span class=\"clock\" data-bt=\"clock\"></span><button type=\"button\" class="
+ },
+ "nu_76e5a0b541": {
+  "ja": "捕獲数",
+  "ctx": "+     '<div class=\"bt-stat\"><span class=\"lb\">捕獲数</span><span class=\"big\" data-bt=\"count\">0</span><span class=\"sub\">リセットするまで数えます</span></div>'"
+ },
+ "nu_4eb6d615e8": {
+  "ja": "リセットするまで数えます",
+  "ctx": "+     '<div class=\"bt-stat\"><span class=\"lb\">捕獲数</span><span class=\"big\" data-bt=\"count\">0</span><span class=\"sub\">リセットするまで数えます</span></div>'"
+ },
+ "nu_f3fe2315aa": {
+  "ja": "次のリポップまで",
+  "ctx": "+     '<div class=\"bt-stat next\" data-bt=\"nextbox\"><span class=\"lb\">次のリポップまで</span><span class=\"big\" data-bt=\"next\"></span><div class=\"bar\"><i data-bt=\"bar\"></i"
+ },
+ "nu_cb38490a34": {
+  "ja": "虫を1匹捕獲した（1分のリポップタイマーを開始・捕獲数+1）",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go\" data-bt=\"go\" aria-label=\"虫を1匹捕獲した（1分のリポップタイマーを開始・捕獲数+1）\"><img src=\"'+bugImg+'\" alt=\"\"><span>1分タイマー開始<small>捕獲した瞬間に（+1"
+ },
+ "nu_a1c24c6854": {
+  "ja": "1分タイマー開始",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go\" data-bt=\"go\" aria-label=\"虫を1匹捕獲した（1分のリポップタイマーを開始・捕獲数+1）\"><img src=\"'+bugImg+'\" alt=\"\"><span>1分タイマー開始<small>捕獲した瞬間に（+1"
+ },
+ "nu_8dece4812e": {
+  "ja": "捕獲した瞬間に（+1匹）",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go\" data-bt=\"go\" aria-label=\"虫を1匹捕獲した（1分のリポップタイマーを開始・捕獲数+1）\"><img src=\"'+bugImg+'\" alt=\"\"><span>1分タイマー開始<small>捕獲した瞬間に（+1"
+ },
+ "nu_87d15a65fe": {
+  "ja": "ダブルバブルで2匹捕獲した（1分のリポップタイマーを開始・捕獲数+2）",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go dbl\" data-bt=\"go2\" aria-label=\"ダブルバブルで2匹捕獲した（1分のリポップタイマーを開始・捕獲数+2）\"><span class=\"x2\">×2</span>ダブルバブル<small>+2匹・タイマー1つ<"
+ },
+ "nu_8c50a486a2": {
+  "ja": "ダブルバブル",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go dbl\" data-bt=\"go2\" aria-label=\"ダブルバブルで2匹捕獲した（1分のリポップタイマーを開始・捕獲数+2）\"><span class=\"x2\">×2</span>ダブルバブル<small>+2匹・タイマー1つ<"
+ },
+ "nu_231d2237f3": {
+  "ja": "+2匹・タイマー1つ",
+  "ctx": "+     '<button type=\"button\" class=\"bt-go dbl\" data-bt=\"go2\" aria-label=\"ダブルバブルで2匹捕獲した（1分のリポップタイマーを開始・捕獲数+2）\"><span class=\"x2\">×2</span>ダブルバブル<small>+2匹・タイマー1つ<"
+ },
+ "nu_801d08529a": {
+  "ja": "ひとつ取り消す",
+  "ctx": "+   '<div class=\"bt-tools\"><button type=\"button\" data-bt=\"undo\">ひとつ取り消す</button><button type=\"button\" data-bt=\"reset\">リセット</button></div>'"
+ },
+ "nu_26f9a735f3": {
+  "ja": "リセット",
+  "ctx": "+   '<div class=\"bt-tools\"><button type=\"button\" data-bt=\"undo\">ひとつ取り消す</button><button type=\"button\" data-bt=\"reset\">リセット</button></div>'"
+ },
+ "nu_408b2808f1": {
+  "ja": "虫がリポップしました",
+  "ctx": "if(!bugTimerOpen) toast(\"虫がリポップしました\");"
+ },
+ "nu_c32d0caf55": {
+  "ja": "虫を捕獲した瞬間に下のボタンを押すと、また出てくるまでの1分を数えます。何回押しても別々に数えます。ダブルバブルで2匹とれたときは右のボタン（タイマーは1つ、捕獲数は+2）。",
+  "ctx": ": '<span class=\"hint\">虫を捕獲した瞬間に下のボタンを押すと、また出てくるまでの1分を数えます。何回押しても別々に数えます。ダブルバブルで2匹とれたときは右のボタン（タイマーは1つ、捕獲数は+2）。</span>';"
+ },
+ "nu_22f6866620": {
+  "ja": "あと",
+  "ctx": "bugTimerActive.slice().sort(function(a, b){ return a.endAt - b.endAt; }).forEach(function(t, i){ if(cs[i]) cs[i].innerHTML = \"あと\"+fmtSec(t.endAt - now)+\"秒\"+((t."
+ },
+ "nu_6c7254bd6e": {
+  "ja": "秒",
+  "ctx": "bugTimerActive.slice().sort(function(a, b){ return a.endAt - b.endAt; }).forEach(function(t, i){ if(cs[i]) cs[i].innerHTML = \"あと\"+fmtSec(t.endAt - now)+\"秒\"+((t."
+ },
+ "nu_78f4151afc": {
+  "ja": "もう一度押すとリセット",
+  "ctx": "r.textContent = \"もう一度押すとリセット\";"
+ },
+ "nu_1fb4501ddd": {
+  "ja": "リセット",
+  "ctx": "resetArm = setTimeout(function(){ resetArm = null; r.textContent = \"リセット\"; }, 3000);"
+ },
+ "nu_d3cde30281": {
+  "ja": "リセット",
+  "ctx": "clearTimeout(resetArm); resetArm = null; r.textContent = \"リセット\";"
+ },
+ "nu_433459b7e6": {
+  "ja": "はとぴ図鑑",
+  "ctx": "+     '<h1 class=\"ph-title\">はとぴ図鑑</h1>'"
+ },
+ "nu_35dc55b047": {
+  "ja": "生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をまとめて検索、絞り込みできます。",
+  "ctx": "+     '<p class=\"ph-sub\">生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をまとめて検索、絞り込みできます。</p>'+helpBtn()"
+ },
+ "nu_c32b481d2a": {
+  "ja": "絞り込み",
+  "ctx": "+       '<button class=\"fbtn\" id=\"openFilter\">'+filterIcon()+'<span>絞り込み</span>'+(zukanActiveFilterCount()?'<span class=\"fbadge\">'+zukanActiveFilterCount()+'</s"
+ },
+ "nu_fed3e1986a": {
+  "ja": "件",
+  "ctx": "+     '<div class=\"metarow\"><span><b class=\"num\" id=\"zukanCount\">0</b> 件</span>'"
+ },
+ "nu_a4d05dbf9f": {
+  "ja": "並び替え",
+  "ctx": "+       '<select aria-label=\"並び替え\" id=\"zukanSort\"><option value=\"book\">図鑑番号順</option><option value=\"level\">レベル順</option><option value=\"price\">売値順</option></sele"
+ },
+ "nu_c69c79ad18": {
+  "ja": "図鑑番号順",
+  "ctx": "+       '<select aria-label=\"並び替え\" id=\"zukanSort\"><option value=\"book\">図鑑番号順</option><option value=\"level\">レベル順</option><option value=\"price\">売値順</option></sele"
+ },
+ "nu_97d1f07185": {
+  "ja": "レベル順",
+  "ctx": "+       '<select aria-label=\"並び替え\" id=\"zukanSort\"><option value=\"book\">図鑑番号順</option><option value=\"level\">レベル順</option><option value=\"price\">売値順</option></sele"
+ },
+ "nu_46c9c59f48": {
+  "ja": "売値順",
+  "ctx": "+       '<select aria-label=\"並び替え\" id=\"zukanSort\"><option value=\"book\">図鑑番号順</option><option value=\"level\">レベル順</option><option value=\"price\">売値順</option></sele"
+ },
+ "nu_051c7206cf": {
+  "ja": "終了したシーズン・フェス限定",
+  "ctx": "? '<div class=\"zukan-sec\">終了したシーズン・フェス限定</div><p class=\"zukan-sec-note\">現在このシーズン・フェスは終了しています</p><div class=\"tile-grid\" id=\"zukanEndedGrid\">'+tilesHTML(zukanCat,"
+ },
+ "nu_072e60f210": {
+  "ja": "現在このシーズン・フェスは終了しています",
+  "ctx": "? '<div class=\"zukan-sec\">終了したシーズン・フェス限定</div><p class=\"zukan-sec-note\">現在このシーズン・フェスは終了しています</p><div class=\"tile-grid\" id=\"zukanEndedGrid\">'+tilesHTML(zukanCat,"
+ },
+ "nu_9a6508a498": {
+  "ja": "出現場所：",
+  "ctx": "if(filters.location) chips.push('<span class=\"chip\">出現場所：'+filters.location+'<button aria-label=\"解除\" data-clear=\"location\">✕</button></span>');"
+ },
+ "nu_d7cb8c3703": {
+  "ja": "解除",
+  "ctx": "if(filters.location) chips.push('<span class=\"chip\">出現場所：'+filters.location+'<button aria-label=\"解除\" data-clear=\"location\">✕</button></span>');"
+ },
+ "nu_390e311bf9": {
+  "ja": "未コンプのみ",
+  "ctx": "if(filters.uncomp) chips.push('<span class=\"chip\">未コンプのみ<button aria-label=\"解除\" data-clear=\"uncomp\">✕</button></span>');"
+ },
+ "nu_5614809c35": {
+  "ja": "解除",
+  "ctx": "if(filters.uncomp) chips.push('<span class=\"chip\">未コンプのみ<button aria-label=\"解除\" data-clear=\"uncomp\">✕</button></span>');"
+ },
+ "nu_9aaf45cafe": {
+  "ja": "未認証のみ",
+  "ctx": "if(filters.unauth) chips.push('<span class=\"chip\">未認証のみ<button aria-label=\"解除\" data-clear=\"unauth\">✕</button></span>');"
+ },
+ "nu_e5e42b80e6": {
+  "ja": "解除",
+  "ctx": "if(filters.unauth) chips.push('<span class=\"chip\">未認証のみ<button aria-label=\"解除\" data-clear=\"unauth\">✕</button></span>');"
+ },
+ "nu_7a7c57b2f3": {
+  "ja": "認証マスター",
+  "ctx": "else if(btn.classList.contains(\"rec-auth\")) btn.innerHTML = medalIcon(justSet, 18)+'<span>認証マスター</span>';"
+ },
+ "nu_949154bb05": {
+  "ja": "コンプ済み",
+  "ctx": "toast((kind===\"comp\"?\"コンプ済み\":\"認証マスター\")+\"にしました\");"
+ },
+ "nu_0336f3dc9c": {
+  "ja": "記録",
+  "ctx": "'<div class=\"fgroup\"><h3>記録</h3><div class=\"fchips\">'"
+ },
+ "nu_cffa14b431": {
+  "ja": "未コンプのみ",
+  "ctx": "+ '<button class=\"fchip\" data-flag=\"uncomp\" aria-pressed=\"'+filters.uncomp+'\">未コンプのみ</button>'"
+ },
+ "nu_de2801627f": {
+  "ja": "未認証のみ",
+  "ctx": "+ '<button class=\"fchip\" data-flag=\"unauth\" aria-pressed=\"'+filters.unauth+'\">未認証のみ</button>'"
+ },
+ "nu_288bddffcf": {
+  "ja": "出現場所",
+  "ctx": "+ (locs.length ? '<div class=\"fgroup\"><h3>出現場所</h3><div class=\"fchips\">'"
+ },
+ "nu_9fd0492b12": {
+  "ja": "コンプ",
+  "ctx": "'<button class=\"rec lg rec-comp\" data-id=\"'+id+'\" data-kind=\"comp\" aria-pressed=\"'+(!!rec.comp)+'\">'+starIcon(rec.comp)+'<span>コンプ</span></button>'"
+ },
+ "nu_65f2660cae": {
+  "ja": "今日出会える生き物を見つけよう",
+  "ctx": "+   '<span class=\"sec-ribbon\">今日出会える生き物を見つけよう</span>'"
+ },
+ "nu_d3ed7312f0": {
+  "ja": "今日の天気と場所",
+  "ctx": "+   '<div class=\"sectitle\"><h2>今日の天気と場所</h2></div>'"
+ },
+ "nu_2f6d0df025": {
+  "ja": "今の天気",
+  "ctx": "+       '<div class=\"wc-col\"><span class=\"wc-label\">今の天気</span><span class=\"wc-val\">'+weatherIconHTMLByName(curWeatherName,18,nh)+curWeatherName+'</span></div>'"
+ },
+ "nu_d0c1eeccb5": {
+  "ja": "次の天気",
+  "ctx": "+       '<div class=\"wc-col\"><span class=\"wc-label\">次の天気</span><span class=\"wc-val\">'+weatherIconHTMLByName(nextWeatherName,18,WINDOW_REP_HOUR[nextWin])+nextWea"
+ },
+ "nu_0bd262a660": {
+  "ja": "今日やること",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openTasksBtn\">今日やること<wbr>リスト</button>'"
+ },
+ "nu_675b43f53e": {
+  "ja": "リスト",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openTasksBtn\">今日やること<wbr>リスト</button>'"
+ },
+ "nu_62f43bcc0b": {
+  "ja": "もうすぐ",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openUpcomingBtn\">もうすぐ<wbr>始まるもの</button>'"
+ },
+ "nu_9162449ace": {
+  "ja": "始まるもの",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openUpcomingBtn\">もうすぐ<wbr>始まるもの</button>'"
+ },
+ "nu_e33c214f17": {
+  "ja": "終了が",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openExpiringBtn\">終了が<wbr>近いもの</button>'"
+ },
+ "nu_d8a46f41f7": {
+  "ja": "近いもの",
+  "ctx": "+       '<button class=\"spot-btn\" id=\"openExpiringBtn\">終了が<wbr>近いもの</button>'"
+ },
+ "nu_340ba3962c": {
+  "ja": "カレンダー",
+  "ctx": "+   '<div class=\"sectitle\"><h2>カレンダー</h2></div>'"
+ },
+ "nu_3be156a58a": {
+  "ja": "いま出現中（",
+  "ctx": "+   '<div class=\"sectitle\"><h2>いま出現中（'+curWeatherName+'・'+ZONE_BY_WINDOW[curWin]+'）</h2><a class=\"now-more\" href=\"#zukan\">もっと見る →</a></div>'"
+ },
+ "nu_6ddb737e5e": {
+  "ja": "・",
+  "ctx": "+   '<div class=\"sectitle\"><h2>いま出現中（'+curWeatherName+'・'+ZONE_BY_WINDOW[curWin]+'）</h2><a class=\"now-more\" href=\"#zukan\">もっと見る →</a></div>'"
+ },
+ "nu_76f984e78f": {
+  "ja": "）",
+  "ctx": "+   '<div class=\"sectitle\"><h2>いま出現中（'+curWeatherName+'・'+ZONE_BY_WINDOW[curWin]+'）</h2><a class=\"now-more\" href=\"#zukan\">もっと見る →</a></div>'"
+ },
+ "nu_55675569a2": {
+  "ja": "もっと見る →",
+  "ctx": "+   '<div class=\"sectitle\"><h2>いま出現中（'+curWeatherName+'・'+ZONE_BY_WINDOW[curWin]+'）</h2><a class=\"now-more\" href=\"#zukan\">もっと見る →</a></div>'"
+ },
+ "nu_22ae3de486": {
+  "ja": "記録の進み具合",
+  "ctx": "+   '<div class=\"sectitle\"><h2>記録の進み具合</h2></div>'"
+ },
+ "nu_7c390bbfed": {
+  "ja": "お知らせ",
+  "ctx": "+   '<div class=\"sectitle\"><h2>お知らせ</h2></div>'"
+ },
+ "nu_158c0fdd23": {
+  "ja": "図鑑と一覧",
+  "ctx": "+   '<div class=\"sectitle\"><h2>図鑑と一覧</h2></div>'"
+ },
+ "nu_4d972db7f0": {
+  "ja": "図鑑",
+  "ctx": "+     tile(GENRE_IMG.fish,\"図鑑\",\"var(--acc)\",\"zukan\") + tile(GENRE_IMG.food,\"料理\",\"var(--acc2)\",\"foods\") + tile(GENRE_IMG.crop,\"園芸\",\"var(--gold-fill)\",\"garden\") +"
+ },
+ "nu_ec1a0f3ce2": {
+  "ja": "料理",
+  "ctx": "+     tile(GENRE_IMG.fish,\"図鑑\",\"var(--acc)\",\"zukan\") + tile(GENRE_IMG.food,\"料理\",\"var(--acc2)\",\"foods\") + tile(GENRE_IMG.crop,\"園芸\",\"var(--gold-fill)\",\"garden\") +"
+ },
+ "nu_2f4222a97b": {
+  "ja": "園芸",
+  "ctx": "+     tile(GENRE_IMG.fish,\"図鑑\",\"var(--acc)\",\"zukan\") + tile(GENRE_IMG.food,\"料理\",\"var(--acc2)\",\"foods\") + tile(GENRE_IMG.crop,\"園芸\",\"var(--gold-fill)\",\"garden\") +"
+ },
+ "nu_36833e1cd9": {
+  "ja": "ペット",
+  "ctx": "+     tile(GENRE_IMG.fish,\"図鑑\",\"var(--acc)\",\"zukan\") + tile(GENRE_IMG.food,\"料理\",\"var(--acc2)\",\"foods\") + tile(GENRE_IMG.crop,\"園芸\",\"var(--gold-fill)\",\"garden\") +"
+ },
+ "nu_a6b66452a3": {
+  "ja": "実績",
+  "ctx": "+     tile(TILE_IMG.achievements,\"実績\",\"var(--gold-fill)\",\"achievements\") + tile(TILE_IMG.shop,\"商店\",\"var(--acc2)\",\"shop\") + tile(TILE_IMG.codes,\"コード\",\"var(--acc)"
+ },
+ "nu_e85e1ca1a5": {
+  "ja": "商店",
+  "ctx": "+     tile(TILE_IMG.achievements,\"実績\",\"var(--gold-fill)\",\"achievements\") + tile(TILE_IMG.shop,\"商店\",\"var(--acc2)\",\"shop\") + tile(TILE_IMG.codes,\"コード\",\"var(--acc)"
+ },
+ "nu_fde3d2cc2b": {
+  "ja": "コード",
+  "ctx": "+     tile(TILE_IMG.achievements,\"実績\",\"var(--gold-fill)\",\"achievements\") + tile(TILE_IMG.shop,\"商店\",\"var(--acc2)\",\"shop\") + tile(TILE_IMG.codes,\"コード\",\"var(--acc)"
+ },
+ "nu_23a5204972": {
+  "ja": "イベント",
+  "ctx": "+     tile(TILE_IMG.achievements,\"実績\",\"var(--gold-fill)\",\"achievements\") + tile(TILE_IMG.shop,\"商店\",\"var(--acc2)\",\"shop\") + tile(TILE_IMG.codes,\"コード\",\"var(--acc)"
+ },
+ "nu_4c49a5ba25": {
+  "ja": "今",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_f2494c5cfd": {
+  "ja": "1時間後",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_68808ec7db": {
+  "ja": "2時間後",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_916d7e3c8d": {
+  "ja": "3時間後",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_7023cf2be0": {
+  "ja": "4時間後",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_4b4299d3b2": {
+  "ja": "5時間後",
+  "ctx": "var TODAY_HOUR_LABELS = [\"今\",\"1時間後\",\"2時間後\",\"3時間後\",\"4時間後\",\"5時間後\"];"
+ },
+ "nu_ca2680b191": {
+  "ja": "記録の種類",
+  "ctx": "+ '<div class=\"seg even sub\" role=\"tablist\" aria-label=\"記録の種類\">'"
+ },
+ "nu_9fe8e93228": {
+  "ja": "★5（コンプ）",
+  "ctx": "+   '<button role=\"tab\" data-prog-kind=\"comp\" aria-selected=\"'+(kind===\"comp\")+'\">★5（コンプ）</button>'"
+ },
+ "nu_03274f75eb": {
+  "ja": "図鑑で★（★5・コンプ）を付けた数です。",
+  "ctx": "+ '<p class=\"badge-note\" style=\"padding-top:8px;\">'+(kind===\"comp\" ? \"図鑑で★（★5・コンプ）を付けた数です。\" : \"図鑑でメダル（認証マスター）を付けた数です。認証の無いものは数に入れていません。\")+'</p>'"
+ },
+ "nu_7fd7a2c880": {
+  "ja": "図鑑でメダル（認証マスター）を付けた数です。認証の無いものは数に入れていません。",
+  "ctx": "+ '<p class=\"badge-note\" style=\"padding-top:8px;\">'+(kind===\"comp\" ? \"図鑑で★（★5・コンプ）を付けた数です。\" : \"図鑑でメダル（認証マスター）を付けた数です。認証の無いものは数に入れていません。\")+'</p>'"
+ },
+ "nu_7e29fad566": {
+  "ja": "期限なし",
+  "ctx": "if(!d) return '<span class=\"pill\">期限なし</span>';"
+ },
+ "nu_62c7c92ef4": {
+  "ja": "あと",
+  "ctx": "return '<span class=\"pill'+(left <= 7 ? \" warn\" : \"\")+'\">あと'+left+'日</span>';"
+ },
+ "nu_107db4fcf4": {
+  "ja": "日",
+  "ctx": "return '<span class=\"pill'+(left <= 7 ? \" warn\" : \"\")+'\">あと'+left+'日</span>';"
+ },
+ "nu_f893b4e3a8": {
+  "ja": "ギフトコード",
+  "ctx": "rows.push('<a class=\"notice\" href=\"#codes\" style=\"text-decoration:none;color:inherit;\"><span class=\"dot code-ico\">'+giftIcon(20)+'</span><div><div class=\"t1\">ギフ"
+ },
+ "nu_bd5f0b0529": {
+  "ja": "開催中の",
+  "ctx": "rows.push('<a class=\"notice\" href=\"#events\" style=\"text-decoration:none;color:inherit;\"><span class=\"dot\">'+evKindIcon(gacha ? \"gacha\" : \"event\", 22)+'</span><d"
+ },
+ "nu_7832d92747": {
+  "ja": "ガチャ",
+  "ctx": "rows.push('<a class=\"notice\" href=\"#events\" style=\"text-decoration:none;color:inherit;\"><span class=\"dot\">'+evKindIcon(gacha ? \"gacha\" : \"event\", 22)+'</span><d"
+ },
+ "nu_068045853c": {
+  "ja": "イベント",
+  "ctx": "rows.push('<a class=\"notice\" href=\"#events\" style=\"text-decoration:none;color:inherit;\"><span class=\"dot\">'+evKindIcon(gacha ? \"gacha\" : \"event\", 22)+'</span><d"
+ },
+ "nu_06dcb9b687": {
+  "ja": "現在のお知らせはありません。",
+  "ctx": "if(!rows.length) return '<p class=\"badge-note rv\">現在のお知らせはありません。</p>';"
+ },
+ "nu_0e43f09971": {
+  "ja": "イベント・コードをすべて見る →",
+  "ctx": "return '<div class=\"notice-row rv\">'+rows.join(\"\")+'<a class=\"now-more\" href=\"#events\" style=\"align-self:flex-end;\">イベント・コードをすべて見る →</a></div>';"
+ },
+ "nu_90944ca037": {
+  "ja": "ガチャ",
+  "ctx": "var kind = ev.category === \"gacha\" ? \"ガチャ\" : \"イベント\";"
+ },
+ "nu_c1afe62772": {
+  "ja": "イベント",
+  "ctx": "var kind = ev.category === \"gacha\" ? \"ガチャ\" : \"イベント\";"
+ },
+ "nu_977ffeaa58": {
+  "ja": "終了",
+  "ctx": "push(ev.category, ev.name, kind+\"終了\", ev.end);"
+ },
+ "nu_aae809a89a": {
+  "ja": "交換期限",
+  "ctx": "push(ev.category, ev.name, \"交換期限\", ev.exchangeEnd);"
+ },
+ "nu_f893b4e3a8x": {
+  "ja": "ギフトコード ",
+  "ctx": "push(\"code\", \"ギフトコード \"+c.code, \"コード期限（\"+codeReward(c.reward)+\"）\", c.expiry);"
+ },
+ "nu_f1b91f7645": {
+  "ja": "コード期限（",
+  "ctx": "push(\"code\", \"ギフトコード \"+c.code, \"コード期限（\"+codeReward(c.reward)+\"）\", c.expiry);"
+ },
+ "nu_14c5b307f1": {
+  "ja": "）",
+  "ctx": "push(\"code\", \"ギフトコード \"+c.code, \"コード期限（\"+codeReward(c.reward)+\"）\", c.expiry);"
+ },
+ "nu_83a5a94e7d": {
+  "ja": " まで",
+  "ctx": "var when = Number(md[1])+\"/\"+Number(md[2])+(tm ? \" \"+tm : \"\")+\" まで\";"
+ },
+ "nu_9d8b58f7a8": {
+  "ja": " ・ ",
+  "ctx": "+ '<span class=\"main\"><div class=\"t1\">'+it.name+'</div><div class=\"t2\">'+it.sub+' ・ '+when+'</div></span>'"
+ },
+ "nu_e1872cc23b": {
+  "ja": "あと",
+  "ctx": "+ '<span class=\"pill\" style=\"flex-shrink:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:'+(warn?'color-mix(in srgb, var(--acc2"
+ },
+ "nu_77ed8406a2": {
+  "ja": "日",
+  "ctx": "+ '<span class=\"pill\" style=\"flex-shrink:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:'+(warn?'color-mix(in srgb, var(--acc2"
+ },
+ "nu_440aaea5e9": {
+  "ja": "終了が近いもの",
+  "ctx": "document.getElementById(\"infoHeadLabel\").textContent = \"終了が近いもの\";"
+ },
+ "nu_8f0fb04ed9": {
+  "ja": "もうすぐ終わるもの",
+  "ctx": "'<div class=\"tsec-title\"><span>もうすぐ終わるもの</span><span class=\"tsec-right\">終了1週間前から表示</span></div>'"
+ },
+ "nu_956cf99a9b": {
+  "ja": "終了1週間前から表示",
+  "ctx": "'<div class=\"tsec-title\"><span>もうすぐ終わるもの</span><span class=\"tsec-right\">終了1週間前から表示</span></div>'"
+ },
+ "nu_9ef2708752": {
+  "ja": "1週間以内に終わるものはありません。",
+  "ctx": "+ (soon.length ? '<div class=\"list-stack\">'+soon.map(endingRowHTML).join(\"\")+'</div>' : '<p class=\"badge-note\" style=\"padding-top:8px;\">1週間以内に終わるものはありません。</p>')"
+ },
+ "nu_47bb3ba048": {
+  "ja": "まもなく開始",
+  "ctx": "if(ms < 3600000) left = \"まもなく開始\";"
+ },
+ "nu_4b7acb9928": {
+  "ja": "あと",
+  "ctx": "else if(ms < 86400000) left = \"あと\"+Math.floor(ms / 3600000)+\"時間で開始\";"
+ },
+ "nu_de808b3e38": {
+  "ja": "時間で開始",
+  "ctx": "else if(ms < 86400000) left = \"あと\"+Math.floor(ms / 3600000)+\"時間で開始\";"
+ },
+ "nu_5884be4db9": {
+  "ja": "あと",
+  "ctx": "else left = \"あと\"+Math.ceil(ms / 86400000)+\"日で開始\";"
+ },
+ "nu_c335c763a0": {
+  "ja": "日で開始",
+  "ctx": "else left = \"あと\"+Math.ceil(ms / 86400000)+\"日で開始\";"
+ },
+ "nu_6cd720f326": {
+  "ja": " から",
+  "ctx": "var when = Number(md[1])+\"/\"+Number(md[2])+(tm ? \" \"+tm : \"\")+\" から\";"
+ },
+ "nu_df4c774536": {
+  "ja": "（",
+  "ctx": "if(ev.end){ var me = ev.end.split(\" \")[0].split(\"-\"); when += \"（\"+Number(me[1])+\"/\"+Number(me[2])+\"まで）\"; }"
+ },
+ "nu_8c7715fff4": {
+  "ja": "まで）",
+  "ctx": "if(ev.end){ var me = ev.end.split(\" \")[0].split(\"-\"); when += \"（\"+Number(me[1])+\"/\"+Number(me[2])+\"まで）\"; }"
+ },
+ "nu_fcfdcd47e7": {
+  "ja": "ガチャ",
+  "ctx": "+ '<span class=\"main\"><div class=\"t1\">'+escHTML(ev.name)+'</div><div class=\"t2\">'+(gacha ? \"ガチャ\" : \"イベント\")+' ・ '+when+'</div></span>'"
+ },
+ "nu_530501e969": {
+  "ja": "イベント",
+  "ctx": "+ '<span class=\"main\"><div class=\"t1\">'+escHTML(ev.name)+'</div><div class=\"t2\">'+(gacha ? \"ガチャ\" : \"イベント\")+' ・ '+when+'</div></span>'"
+ },
+ "nu_b379bb0e4d": {
+  "ja": " ・ ",
+  "ctx": "+ '<span class=\"main\"><div class=\"t1\">'+escHTML(ev.name)+'</div><div class=\"t2\">'+(gacha ? \"ガチャ\" : \"イベント\")+' ・ '+when+'</div></span>'"
+ },
+ "nu_6c22228763": {
+  "ja": "もうすぐ始まるもの",
+  "ctx": "document.getElementById(\"infoHeadLabel\").textContent = \"もうすぐ始まるもの\";"
+ },
+ "nu_3bdbe71d72": {
+  "ja": "これから始まるイベント・ガチャ",
+  "ctx": "'<div class=\"tsec-title\"><span>これから始まるイベント・ガチャ</span><span class=\"tsec-right\">始まる順</span></div>'"
+ },
+ "nu_2a0662a210": {
+  "ja": "始まる順",
+  "ctx": "'<div class=\"tsec-title\"><span>これから始まるイベント・ガチャ</span><span class=\"tsec-right\">始まる順</span></div>'"
+ },
+ "nu_b88c579fb0": {
+  "ja": "いま発表されている、これから始まるイベント・ガチャはありません。",
+  "ctx": "+ (list.length ? '<div class=\"list-stack\">'+list.map(upcomingRowHTML).join(\"\")+'</div>' : '<p class=\"badge-note\" style=\"padding-top:8px;\">いま発表されている、これから始まるイベント・"
+ },
+ "nu_93e96bd762": {
+  "ja": "近日開催のイベント・ガチャを見る →",
+  "ctx": "+ '<p style=\"text-align:right;margin:10px 0 0;\"><a class=\"now-more\" href=\"#events\" data-ev-upcoming>近日開催のイベント・ガチャを見る →</a></p>';"
+ },
+ "nu_56f15698f4": {
+  "ja": "分後",
+  "ctx": "if(m < 60) return m + \"分後\";"
+ },
+ "nu_746d0ce78c": {
+  "ja": "今日やることリスト",
+  "ctx": "document.getElementById(\"infoHeadLabel\").textContent = \"今日やることリスト\";"
+ },
+ "nu_2750b41779": {
+  "ja": "毎日更新系",
+  "ctx": "'<div class=\"tsec-title\"><span>毎日更新系 <b class=\"tsec-count\">'+doneCount+' / '+updates.length+'</b></span><span class=\"tsec-right\">次の更新まで '+(nextMins.length ? fmt"
+ },
+ "nu_997686e5a5": {
+  "ja": "次の更新まで",
+  "ctx": "'<div class=\"tsec-title\"><span>毎日更新系 <b class=\"tsec-count\">'+doneCount+' / '+updates.length+'</b></span><span class=\"tsec-right\">次の更新まで '+(nextMins.length ? fmt"
+ },
+ "nu_61abf905a4": {
+  "ja": "定時クエスト",
+  "ctx": "+ '<div class=\"tsec-title\"><span>定時クエスト</span><span class=\"tsec-right\">時刻はJST</span></div>'"
+ },
+ "nu_f8baa18256": {
+  "ja": "ガチャ ",
+  "ctx": "var label = (ev.category === \"gacha\" ? \"ガチャ \" : \"\") + ev.name;"
+ },
+ "nu_187c49ea74": {
+  "ja": "（交換期限）",
+  "ctx": "if(jstDatePart(ev.exchangeEnd) === key) flags.push({ type:\"end\", name: label + \"（交換期限）\" });"
+ },
+ "nu_e41d67d68d": {
+  "ja": " の期限",
+  "ctx": "if(jstDatePart(c.expiry) === key) flags.push({ type:\"end\", name: \"ギフトコード \"+c.code+\" の期限\" });"
+ },
+ "nu_3dc8ecc3c7": {
+  "ja": "イベントの開始・終了日",
+  "ctx": "+ '<div class=\"cal-day-num\">'+c.d+(c.other?\"\":dayBadgeHTML(c.y,c.m,c.d))+(dayEventFlags(c.y,c.m,c.d).length?'<span class=\"cal-ev-dot\" title=\"イベントの開始・終了日\"></span"
+ },
+ "nu_fad03053d0": {
+  "ja": "前の月",
+  "ctx": "+   '<button type=\"button\" id=\"calPrev\" aria-label=\"前の月\">‹</button>'"
+ },
+ "nu_a2f349d481": {
+  "ja": "年",
+  "ctx": "+   '<span class=\"label\">'+y+'年'+(m+1)+'月</span>'"
+ },
+ "nu_e445cbd336": {
+  "ja": "月",
+  "ctx": "+   '<span class=\"label\">'+y+'年'+(m+1)+'月</span>'"
+ },
+ "nu_f3f9ddd6d7": {
+  "ja": "次の月",
+  "ctx": "+   '<button type=\"button\" id=\"calNext\" aria-label=\"次の月\">›</button>'"
+ },
+ "nu_f5ac0c909e": {
+  "ja": "蛍石・オークの木の場所は常に実データです。●はイベント・ガチャ・コードの開始／終了日です。日付をタップすると詳細を確認できます。",
+  "ctx": "+ '<p class=\"badge-note\" style=\"padding-top:0;margin-top:6px;\">蛍石・オークの木の場所は常に実データです。●はイベント・ガチャ・コードの開始／終了日です。日付をタップすると詳細を確認できます。</p>';"
+ },
+ "nu_cc80b2f742": {
+  "ja": "月",
+  "ctx": "document.getElementById(\"infoHeadLabel\").textContent = (m+1)+\"月\"+d+\"日の詳細\";"
+ },
+ "nu_91f4d6ad91": {
+  "ja": "日の詳細",
+  "ctx": "document.getElementById(\"infoHeadLabel\").textContent = (m+1)+\"月\"+d+\"日の詳細\";"
+ },
+ "nu_899ad78a29": {
+  "ja": "🎉 開始：",
+  "ctx": "return '<div class=\"day-flag '+f.type+'\">'+(f.type===\"start\"?\"🎉 開始：\":\"⏰ 終了：\")+f.name+'</div>';"
+ },
+ "nu_f515a435ae": {
+  "ja": "⏰ 終了：",
+  "ctx": "return '<div class=\"day-flag '+f.type+'\">'+(f.type===\"start\"?\"🎉 開始：\":\"⏰ 終了：\")+f.name+'</div>';"
+ },
+ "nu_0ff88ce48d": {
+  "ja": "蛍石：",
+  "ctx": "+   '<div class=\"cal-spot\" style=\"gap:4px;\"><span class=\"wi wi-hotaruishi\" style=\"width:40px;height:40px;\"></span><span style=\"font-size:12.5px;color:var(--ink)"
+ },
+ "nu_70df7340b4": {
+  "ja": "オーク：",
+  "ctx": "+   '<div class=\"cal-spot\" style=\"gap:4px;\"><span class=\"wi wi-oku\" style=\"width:40px;height:40px;\"></span><span style=\"font-size:12.5px;color:var(--ink);\">オーク："
+ },
+ "nu_ef8110e03d": {
+  "ja": "1時間ごとの天気",
+  "ctx": "+ '<p class=\"badge-note\" style=\"margin:10px 0 0;\">1時間ごとの天気'+(isReal?\"（実データ）\":\"（収集範囲外のため仮データ）\")+'</p>'"
+ },
+ "nu_930a5591e6": {
+  "ja": "（実データ）",
+  "ctx": "+ '<p class=\"badge-note\" style=\"margin:10px 0 0;\">1時間ごとの天気'+(isReal?\"（実データ）\":\"（収集範囲外のため仮データ）\")+'</p>'"
+ },
+ "nu_d7762c57f2": {
+  "ja": "ペット1",
+  "ctx": "if(!Array.isArray(pets) || !pets.length){ pets = [{ id: Date.now(), name: \"ペット1\", type: \"dog\" }]; lsSet(PETS_KEY, pets); }"
+ },
+ "nu_5fee991de8": {
+  "ja": "ペットのエサ",
+  "ctx": "withAsset(\"pets\", [\"Pet Food\",\"ペットのエサ\"], \"ペットごとに、あげたエサ・好き・嫌いを記録できます。エサの画像をタップすると「あげた」になります。\", function(data){"
+ },
+ "nu_05518541ab": {
+  "ja": "ペットごとに、あげたエサ・好き・嫌いを記録できます。エサの画像をタップすると「あげた」になります。",
+  "ctx": "withAsset(\"pets\", [\"Pet Food\",\"ペットのエサ\"], \"ペットごとに、あげたエサ・好き・嫌いを記録できます。エサの画像をタップすると「あげた」になります。\", function(data){"
+ },
+ "nu_b43e0556e1": {
+  "ja": "ペット",
+  "ctx": "+   '<div class=\"seg\" role=\"tablist\" aria-label=\"ペット\">' + pets.map(function(p){"
+ },
+ "nu_f545c86712": {
+  "ja": "追加するペットの種類",
+  "ctx": "+   '<select id=\"petNewType\" aria-label=\"追加するペットの種類\"><option value=\"dog\">イヌ</option><option value=\"cat\">ネコ</option></select>'"
+ },
+ "nu_8f712e0ac4": {
+  "ja": "イヌ",
+  "ctx": "+   '<select id=\"petNewType\" aria-label=\"追加するペットの種類\"><option value=\"dog\">イヌ</option><option value=\"cat\">ネコ</option></select>'"
+ },
+ "nu_901a12c30a": {
+  "ja": "ネコ",
+  "ctx": "+   '<select id=\"petNewType\" aria-label=\"追加するペットの種類\"><option value=\"dog\">イヌ</option><option value=\"cat\">ネコ</option></select>'"
+ },
+ "nu_40f70334bd": {
+  "ja": "＋ 追加",
+  "ctx": "+   '<button class=\"pet-tool\" id=\"petAdd\">＋ 追加</button>'"
+ },
+ "nu_43332aa080": {
+  "ja": "名前変更",
+  "ctx": "+   '<button class=\"pet-tool\" id=\"petRename\">名前変更</button>'"
+ },
+ "nu_46921a5156": {
+  "ja": "削除",
+  "ctx": "+   '<button class=\"pet-tool\" id=\"petDelete\">削除</button>'"
+ },
+ "nu_a003015c1a": {
+  "ja": "エサの名前で検索",
+  "ctx": "+ '<div class=\"toolbar\"><div class=\"searchrow\"><label class=\"searchbox\">'+searchIcon()+'<input type=\"search\" id=\"petSearch\" placeholder=\"エサの名前で検索\" aria-label=\"検"
+ },
+ "nu_1f5bf3e1b7": {
+  "ja": "リセット",
+  "ctx": "+   '<button class=\"fbtn\" id=\"petReset\">リセット</button></div></div>'"
+ },
+ "nu_c8d2ab97ef": {
+  "ja": "エサリスト ",
+  "ctx": "document.getElementById(\"petProgLabel\").textContent = \"エサリスト \"+done+\" / \"+foods.length;"
+ },
+ "nu_262b1339b7": {
+  "ja": "をあげた",
+  "ctx": "+ '<button class=\"pet-img\" data-food=\"'+x.f.id+'\" aria-label=\"'+escHTML(x.f.name)+'をあげた\"><img src=\"'+imgSrc(x.f.img)+'\" alt=\"\"></button>'"
+ },
+ "nu_e045a79d78": {
+  "ja": "好き",
+  "ctx": "+ '<div class=\"pet-btns\"><button data-like=\"'+x.f.id+'\" aria-pressed=\"'+s.like+'\">好き</button><button data-dislike=\"'+x.f.id+'\" aria-pressed=\"'+s.dislike+'\">嫌い</"
+ },
+ "nu_e7210aa510": {
+  "ja": "嫌い",
+  "ctx": "+ '<div class=\"pet-btns\"><button data-like=\"'+x.f.id+'\" aria-pressed=\"'+s.like+'\">好き</button><button data-dislike=\"'+x.f.id+'\" aria-pressed=\"'+s.dislike+'\">嫌い</"
+ },
+ "nu_71e096ceaf": {
+  "ja": "ペットは最大13匹までです",
+  "ctx": "if(pets.length >= 13){ toast(\"ペットは最大13匹までです\"); return; }"
+ },
+ "nu_28f967c3bf": {
+  "ja": "ペット",
+  "ctx": "pets.push({ id:id, name:\"ペット\"+(pets.length+1), type:document.getElementById(\"petNewType\").value });"
+ },
+ "nu_b5bd89faa1": {
+  "ja": "名前変更",
+  "ctx": "var n = prompt(\"名前変更\", pet.name);"
+ },
+ "nu_80d97e567f": {
+  "ja": "このペットの記録をリセットしますか？",
+  "ctx": "if(!confirm(\"このペットの記録をリセットしますか？\")) return;"
+ },
+ "nu_2f332a502c": {
+  "ja": "実績",
+  "ctx": "withAsset(\"achievements\", [\"Achievements\",\"実績\"], \"実績バッジの一覧です。タップすると達成条件を確認でき、獲得済みとして記録できます。\", function(list){"
+ },
+ "nu_79d071ebc3": {
+  "ja": "実績バッジの一覧です。タップすると達成条件を確認でき、獲得済みとして記録できます。",
+  "ctx": "withAsset(\"achievements\", [\"Achievements\",\"実績\"], \"実績バッジの一覧です。タップすると達成条件を確認でき、獲得済みとして記録できます。\", function(list){"
+ },
+ "nu_0838c72110": {
+  "ja": "達成数：",
+  "ctx": "'<div class=\"pet-progress\"><span>達成数：<b>'+done+'</b> / '+list.length+'</span><div class=\"meter\"><i style=\"width:'+(done/list.length*100)+'%\"></i></div></div>'"
+ },
+ "nu_4e969e1162": {
+  "ja": "すべて",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"not\",\"未達成\"],[\"got\",\"達成済み\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(achFilter===t[0])+'\" data-ach-f=\"'+t[0]+'\">'+t[1]"
+ },
+ "nu_e859facdb3": {
+  "ja": "未達成",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"not\",\"未達成\"],[\"got\",\"達成済み\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(achFilter===t[0])+'\" data-ach-f=\"'+t[0]+'\">'+t[1]"
+ },
+ "nu_9cc0770cc0": {
+  "ja": "達成済み",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"not\",\"未達成\"],[\"got\",\"達成済み\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(achFilter===t[0])+'\" data-ach-f=\"'+t[0]+'\">'+t[1]"
+ },
+ "nu_e4f021e95e": {
+  "ja": "を達成済みにする",
+  "ctx": "+   '<button class=\"check-btn'+(isGot?\" checked\":\"\")+'\" data-ach-check=\"'+a.id+'\" aria-pressed=\"'+isGot+'\" aria-label=\"'+escHTML(label)+'を達成済みにする\">'+starIcon(is"
+ },
+ "nu_9c70ced42d": {
+  "ja": "達成済みにしました",
+  "ctx": "draw(); toast(g[id] ? \"達成済みにしました\" : \"未達成に戻しました\");"
+ },
+ "nu_3ec91ae89b": {
+  "ja": "未達成に戻しました",
+  "ctx": "draw(); toast(g[id] ? \"達成済みにしました\" : \"未達成に戻しました\");"
+ },
+ "nu_111301abf3": {
+  "ja": "ヒント",
+  "ctx": "+   (a.hidden && !isGot ? '<div class=\"cm-row\"><span class=\"cm-label\">ヒント</span><span class=\"cm-value\">'+escHTML(a.flavorText||\"\")+'</span></div>' : '')"
+ },
+ "nu_3e02c8aa26": {
+  "ja": "達成条件",
+  "ctx": "+   '<div class=\"cm-row\"><span class=\"cm-label\">達成条件</span><span class=\"cm-value\">'+escHTML(a.condition)+'</span></div>'"
+ },
+ "nu_abba6a1e3e": {
+  "ja": "獲得称号",
+  "ctx": "+   '<div class=\"cm-row\"><span class=\"cm-label\">獲得称号</span><span class=\"cm-value\">'+escHTML(a.rewardTitle||\"-\")+'</span></div>'"
+ },
+ "nu_cc136a0eb5": {
+  "ja": "達成済み（タップで取り消し）",
+  "ctx": "+ '<button type=\"button\" class=\"cm-toggle'+(isGot?\" on\":\"\")+'\" id=\"achToggle\">'+(isGot?\"達成済み（タップで取り消し）\":\"達成済みにする\")+'</button>'"
+ },
+ "nu_1b1c40a29a": {
+  "ja": "達成済みにする",
+  "ctx": "+ '<button type=\"button\" class=\"cm-toggle'+(isGot?\" on\":\"\")+'\" id=\"achToggle\">'+(isGot?\"達成済み（タップで取り消し）\":\"達成済みにする\")+'</button>'"
+ },
+ "nu_70e7a05886": {
+  "ja": "閉じる",
+  "ctx": "+ '<button type=\"button\" class=\"cm-close\" data-close-sheet>閉じる</button>';"
+ },
+ "nu_8f9ebb16ef": {
+  "ja": "未定",
+  "ctx": "if(!str) return \"未定\";"
+ },
+ "nu_e9510f4eee": {
+  "ja": "開催状況",
+  "ctx": "var seg = '<div class=\"seg even sub\" role=\"tablist\" aria-label=\"開催状況\" style=\"margin:0 0 6px;\">'"
+ },
+ "nu_bd94e69215": {
+  "ja": "開催中",
+  "ctx": "+ [[\"active\",\"開催中\"],[\"upcoming\",\"近日開催\"],[\"ended\",\"終了\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(eventStatusTab===t[0])+'\" data-ev-status=\""
+ },
+ "nu_147466d73d": {
+  "ja": "近日開催",
+  "ctx": "+ [[\"active\",\"開催中\"],[\"upcoming\",\"近日開催\"],[\"ended\",\"終了\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(eventStatusTab===t[0])+'\" data-ev-status=\""
+ },
+ "nu_10060da44d": {
+  "ja": "終了",
+  "ctx": "+ [[\"active\",\"開催中\"],[\"upcoming\",\"近日開催\"],[\"ended\",\"終了\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(eventStatusTab===t[0])+'\" data-ev-status=\""
+ },
+ "nu_27c8b769d4": {
+  "ja": "該当する",
+  "ctx": "if(!list.length) return seg + '<p class=\"badge-note\">該当する'+(cat===\"gacha\"?\"ガチャ\":\"イベント\")+'はありません。</p>';"
+ },
+ "nu_016e05e9ce": {
+  "ja": "ガチャ",
+  "ctx": "if(!list.length) return seg + '<p class=\"badge-note\">該当する'+(cat===\"gacha\"?\"ガチャ\":\"イベント\")+'はありません。</p>';"
+ },
+ "nu_54eab1c086": {
+  "ja": "イベント",
+  "ctx": "if(!list.length) return seg + '<p class=\"badge-note\">該当する'+(cat===\"gacha\"?\"ガチャ\":\"イベント\")+'はありません。</p>';"
+ },
+ "nu_f3a828f35d": {
+  "ja": "はありません。",
+  "ctx": "if(!list.length) return seg + '<p class=\"badge-note\">該当する'+(cat===\"gacha\"?\"ガチャ\":\"イベント\")+'はありません。</p>';"
+ },
+ "nu_6b536edf06": {
+  "ja": "あと",
+  "ctx": "if(eventStatusTab === \"active\" && e.end){ var dl = Math.ceil((parseJstStr(e.end).getTime() - now)/86400000); left = '<span class=\"ev-left'+(dl<=7?\" warn\":\"\")+'\""
+ },
+ "nu_0e9cc6c9bb": {
+  "ja": "日",
+  "ctx": "if(eventStatusTab === \"active\" && e.end){ var dl = Math.ceil((parseJstStr(e.end).getTime() - now)/86400000); left = '<span class=\"ev-left'+(dl<=7?\" warn\":\"\")+'\""
+ },
+ "nu_44486d3699": {
+  "ja": "日後に開始",
+  "ctx": "if(eventStatusTab === \"upcoming\" && e.start){ var ds = Math.ceil((parseJstStr(e.start).getTime() - now)/86400000); left = '<span class=\"ev-left\">'+ds+'日後に開始</sp"
+ },
+ "nu_80dcdc1ac1": {
+  "ja": "ガチャ",
+  "ctx": "+   '<div class=\"ev-top\"><span class=\"ev-cat '+e.category+'\">'+(e.category===\"gacha\"?\"ガチャ\":\"イベント\")+'</span>'+left+'</div>'"
+ },
+ "nu_1fb5790557": {
+  "ja": "イベント",
+  "ctx": "+   '<div class=\"ev-top\"><span class=\"ev-cat '+e.category+'\">'+(e.category===\"gacha\"?\"ガチャ\":\"イベント\")+'</span>'+left+'</div>'"
+ },
+ "nu_65853525bc": {
+  "ja": "交換期限：",
+  "ctx": "+   '<div class=\"ev-period\">'+fmtJstShort(e.start)+' 〜 '+fmtJstShort(e.end)+(e.exchangeEnd ? '<br>交換期限：'+fmtJstShort(e.exchangeEnd) : '')+'</div>'"
+ },
+ "nu_e93523c166": {
+  "ja": "有効",
+  "ctx": "+     (isActive ? '<span class=\"ev-left'+(dl!=null&&dl<=7?\" warn\":\"\")+'\">'+(dl!=null?'あと'+dl+'日':'有効')+'</span>' : '<span class=\"ev-left\">期限切れ</span>')"
+ },
+ "nu_40aba193fc": {
+  "ja": "期限切れ",
+  "ctx": "+     (isActive ? '<span class=\"ev-left'+(dl!=null&&dl<=7?\" warn\":\"\")+'\">'+(dl!=null?'あと'+dl+'日':'有効')+'</span>' : '<span class=\"ev-left\">期限切れ</span>')"
+ },
+ "nu_29d3191d43": {
+  "ja": "期限：",
+  "ctx": "+   '<div class=\"t2\">期限：'+(c.expiry ? fmtJstShort(c.expiry) : 'なし')+'</div>'"
+ },
+ "nu_5efc591e88": {
+  "ja": "なし",
+  "ctx": "+   '<div class=\"t2\">期限：'+(c.expiry ? fmtJstShort(c.expiry) : 'なし')+'</div>'"
+ },
+ "nu_ae06b52017": {
+  "ja": "✓ 受取済",
+  "ctx": "+     '<button type=\"button\" class=\"recv-btn'+(got?\" on\":\"\")+'\" data-recv=\"'+escHTML(c.code)+'\" aria-pressed=\"'+got+'\">'+(got?'✓ 受取済':'○ 未受取')+'</button>'"
+ },
+ "nu_88f12f0930": {
+  "ja": "○ 未受取",
+  "ctx": "+     '<button type=\"button\" class=\"recv-btn'+(got?\" on\":\"\")+'\" data-recv=\"'+escHTML(c.code)+'\" aria-pressed=\"'+got+'\">'+(got?'✓ 受取済':'○ 未受取')+'</button>'"
+ },
+ "nu_b7c9ccdea2": {
+  "ja": "有効なコード",
+  "ctx": "return '<div class=\"tsec-title\"><span>有効なコード <b class=\"tsec-count\">'+active.length+'</b></span><span class=\"tsec-right\">未受取が上</span></div>'"
+ },
+ "nu_558e1b0ecd": {
+  "ja": "未受取が上",
+  "ctx": "return '<div class=\"tsec-title\"><span>有効なコード <b class=\"tsec-count\">'+active.length+'</b></span><span class=\"tsec-right\">未受取が上</span></div>'"
+ },
+ "nu_700e44dae4": {
+  "ja": "現在有効なコードはありません。",
+  "ctx": "+ '<div class=\"list-stack\">'+(active.length ? active.map(function(c){ return row(c, true); }).join(\"\") : '<p class=\"badge-note\">現在有効なコードはありません。</p>')+'</div>'"
+ },
+ "nu_0dd49a5c2e": {
+  "ja": "配布終了したコード（",
+  "ctx": "+ '<details class=\"ended-box\"><summary>配布終了したコード（'+ended.length+'件）</summary><div class=\"list-stack\">'+ended.map(function(c){ return row(c, false); }).join(\"\")+"
+ },
+ "nu_c32e5a891a": {
+  "ja": "件）",
+  "ctx": "+ '<details class=\"ended-box\"><summary>配布終了したコード（'+ended.length+'件）</summary><div class=\"list-stack\">'+ended.map(function(c){ return row(c, false); }).join(\"\")+"
+ },
+ "nu_4773671744": {
+  "ja": "「{code}」をコピーしました",
+  "ctx": "btn.classList.add(\"done\"); toast('\"'+code+'\" をコピーしました');"
+ },
+ "nu_275ac1aec4": {
+  "ja": "受け取り済みにしました",
+  "ctx": "toast(on ? \"受け取り済みにしました\" : \"未受取に戻しました\");"
+ },
+ "nu_23ee9fe63b": {
+  "ja": "未受取に戻しました",
+  "ctx": "toast(on ? \"受け取り済みにしました\" : \"未受取に戻しました\");"
+ },
+ "nu_d22bda0a67": {
+  "ja": "質問",
+  "ctx": "var FAQ_CAT_LABEL = { question:\"質問\", request:\"要望\", bug:\"不具合\" };"
+ },
+ "nu_222697e53d": {
+  "ja": "要望",
+  "ctx": "var FAQ_CAT_LABEL = { question:\"質問\", request:\"要望\", bug:\"不具合\" };"
+ },
+ "nu_9863aa269b": {
+  "ja": "不具合",
+  "ctx": "var FAQ_CAT_LABEL = { question:\"質問\", request:\"要望\", bug:\"不具合\" };"
+ },
+ "nu_bf201ca41c": {
+  "ja": "修正済み",
+  "ctx": "var FAQ_STATUS_LABEL = { fixed:\"修正済み\", progress:\"対応中\", considering:\"検討中\", wontfix:\"対応見送り\" };"
+ },
+ "nu_907aff49fe": {
+  "ja": "対応中",
+  "ctx": "var FAQ_STATUS_LABEL = { fixed:\"修正済み\", progress:\"対応中\", considering:\"検討中\", wontfix:\"対応見送り\" };"
+ },
+ "nu_a1cc90cf6b": {
+  "ja": "検討中",
+  "ctx": "var FAQ_STATUS_LABEL = { fixed:\"修正済み\", progress:\"対応中\", considering:\"検討中\", wontfix:\"対応見送り\" };"
+ },
+ "nu_a3c5df081d": {
+  "ja": "対応見送り",
+  "ctx": "var FAQ_STATUS_LABEL = { fixed:\"修正済み\", progress:\"対応中\", considering:\"検討中\", wontfix:\"対応見送り\" };"
+ },
+ "nu_271d1ff5e9": {
+  "ja": "すべて",
+  "ctx": "+ [[\"all\",\"すべて\"],[\"question\",\"質問\"],[\"request\",\"要望\"],[\"bug\",\"不具合\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(faqCat===t[0])+'\" data-faq-cat="
+ },
+ "nu_dfeb7e1b47": {
+  "ja": "質問",
+  "ctx": "+ [[\"all\",\"すべて\"],[\"question\",\"質問\"],[\"request\",\"要望\"],[\"bug\",\"不具合\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(faqCat===t[0])+'\" data-faq-cat="
+ },
+ "nu_efd86ca4e9": {
+  "ja": "要望",
+  "ctx": "+ [[\"all\",\"すべて\"],[\"question\",\"質問\"],[\"request\",\"要望\"],[\"bug\",\"不具合\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(faqCat===t[0])+'\" data-faq-cat="
+ },
+ "nu_6f2a029e4f": {
+  "ja": "不具合",
+  "ctx": "+ [[\"all\",\"すべて\"],[\"question\",\"質問\"],[\"request\",\"要望\"],[\"bug\",\"不具合\"]].map(function(t){ return '<button role=\"tab\" aria-selected=\"'+(faqCat===t[0])+'\" data-faq-cat="
+ },
+ "nu_fde5cffeef": {
+  "ja": "ファッション",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_a6c2e55531": {
+  "ja": "帽子系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_bbec9317fd": {
+  "ja": "トップス系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_c057b0760a": {
+  "ja": "ボトムス系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_ffe8086194": {
+  "ja": "セットアップ系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_6e0cf5e05a": {
+  "ja": "靴系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_c989edea74": {
+  "ja": "装飾系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_2876db03a6": {
+  "ja": "ペット衣装系",
+  "ctx": "{ category:\"fashion\", label:\"ファッション\", subs:[[\"hat\",\"帽子系\"],[\"top\",\"トップス系\"],[\"bottom\",\"ボトムス系\"],[\"setup\",\"セットアップ系\"],[\"shoes\",\"靴系\"],[\"accessory\",\"装飾系\"],[\"petCostume"
+ },
+ "nu_402edb35d5": {
+  "ja": "家具",
+  "ctx": "{ category:\"furniture\", label:\"家具\" },"
+ },
+ "nu_38d0f6eaf2": {
+  "ja": "その他",
+  "ctx": "{ category:\"other\", label:\"その他\" }"
+ },
+ "nu_db46e5bcbe": {
+  "ja": "トレンド商店",
+  "ctx": "withAsset(\"shop\", [\"Trend Shop\",\"トレンド商店\"], \"シーズンごとのトレンド商店の商品と価格です。買ったものにチェックを付けて管理できます。\", function(data){"
+ },
+ "nu_1688f444f3": {
+  "ja": "シーズンごとのトレンド商店の商品と価格です。買ったものにチェックを付けて管理できます。",
+  "ctx": "withAsset(\"shop\", [\"Trend Shop\",\"トレンド商店\"], \"シーズンごとのトレンド商店の商品と価格です。買ったものにチェックを付けて管理できます。\", function(data){"
+ },
+ "nu_314c2d6a72": {
+  "ja": " は終了しています",
+  "ctx": "var head = '<div class=\"shop-season'+(ended?\" ended\":\"\")+'\"><div class=\"shop-season-name\">'+(ended?\"⚠️ \":\"📍 \")+escHTML(s.label)+(ended?\" は終了しています\":\" 開催中\")+'</di"
+ },
+ "nu_83498f39d0": {
+  "ja": " 開催中",
+  "ctx": "var head = '<div class=\"shop-season'+(ended?\" ended\":\"\")+'\"><div class=\"shop-season-name\">'+(ended?\"⚠️ \":\"📍 \")+escHTML(s.label)+(ended?\" は終了しています\":\" 開催中\")+'</di"
+ },
+ "nu_3b112cedf5": {
+  "ja": "アイテム一覧を表示",
+  "ctx": "if(ended && !shopRevealed[k]) return head + '<button class=\"more-btn\" data-reveal=\"'+k+'\" style=\"margin:10px auto 18px;display:block;\">アイテム一覧を表示</button>';"
+ },
+ "nu_2931d03f75": {
+  "ja": "を購入済みにする",
+  "ctx": "+ '<div class=\"img-wrap\"><button class=\"check-btn'+(on?\" checked\":\"\")+'\" data-shop-check=\"'+it.id+'\" aria-pressed=\"'+on+'\" aria-label=\"'+escHTML(it.name)+'を購入済み"
+ },
+ "nu_4d8aa6643b": {
+  "ja": "オーダートレンド",
+  "ctx": "withAsset(\"ordertrend\", [\"Order Trend\",\"オーダートレンド\"], \"商品注文（オーダーチケット）で過去に入荷したトレンドアイテムの一覧です。入手したものにチェックできます。\", function(data){"
+ },
+ "nu_6c128905e4": {
+  "ja": "商品注文（オーダーチケット）で過去に入荷したトレンドアイテムの一覧です。入手したものにチェックできます。",
+  "ctx": "withAsset(\"ordertrend\", [\"Order Trend\",\"オーダートレンド\"], \"商品注文（オーダーチケット）で過去に入荷したトレンドアイテムの一覧です。入手したものにチェックできます。\", function(data){"
+ },
+ "nu_bdc83104c6": {
+  "ja": "シーズン",
+  "ctx": "'<div class=\"subcats\" role=\"tablist\" aria-label=\"シーズン\"><button role=\"tab\" data-ot-season=\"all\">すべて</button>'"
+ },
+ "nu_38bc9cc97f": {
+  "ja": "すべて",
+  "ctx": "'<div class=\"subcats\" role=\"tablist\" aria-label=\"シーズン\"><button role=\"tab\" data-ot-season=\"all\">すべて</button>'"
+ },
+ "nu_0bdcdab946": {
+  "ja": "カテゴリ",
+  "ctx": "+ '<div class=\"ot-filters\"><div class=\"seg\" role=\"tablist\" aria-label=\"カテゴリ\">'"
+ },
+ "nu_772e68aba9": {
+  "ja": "すべて",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"clothing\",\"服\"],[\"furniture\",\"家具\"],[\"other\",\"その他\"]].map(function(t){ return '<button role=\"tab\" data-ot-cat=\"'+t[0]+'\">'+t[1]+'</button>'; }"
+ },
+ "nu_4c51d42f65": {
+  "ja": "服",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"clothing\",\"服\"],[\"furniture\",\"家具\"],[\"other\",\"その他\"]].map(function(t){ return '<button role=\"tab\" data-ot-cat=\"'+t[0]+'\">'+t[1]+'</button>'; }"
+ },
+ "nu_fdee7964ef": {
+  "ja": "家具",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"clothing\",\"服\"],[\"furniture\",\"家具\"],[\"other\",\"その他\"]].map(function(t){ return '<button role=\"tab\" data-ot-cat=\"'+t[0]+'\">'+t[1]+'</button>'; }"
+ },
+ "nu_606e2a5acf": {
+  "ja": "その他",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"clothing\",\"服\"],[\"furniture\",\"家具\"],[\"other\",\"その他\"]].map(function(t){ return '<button role=\"tab\" data-ot-cat=\"'+t[0]+'\">'+t[1]+'</button>'; }"
+ },
+ "nu_af986a9d67": {
+  "ja": "必要アイテム",
+  "ctx": "+ '</div><div class=\"seg\" role=\"tablist\" aria-label=\"必要アイテム\">'"
+ },
+ "nu_79f347c376": {
+  "ja": "すべて",
+  "ctx": "+   [[\"all\",\"すべて\"],[\"coin\",curIcon(\"coin\",16)],[\"heart_ishi\",curIcon(\"heart_ishi\",16)],[\"negaiboshi\",curIcon(\"negaiboshi\",16)]].map(function(t){ return '<button"
+ },
+ "nu_7781fc5175": {
+  "ja": "アイテム名で検索",
+  "ctx": "+ '<div class=\"toolbar\"><div class=\"searchrow\"><label class=\"searchbox\">'+searchIcon()+'<input type=\"search\" id=\"otSearch\" placeholder=\"アイテム名で検索\" aria-label=\"検索"
+ },
+ "nu_90c6614d11": {
+  "ja": "件",
+  "ctx": "+ '<div class=\"metarow\"><span><b class=\"num\" id=\"otCount\">0</b> 件</span><span id=\"otOwnedCount\"></span></div></div>'"
+ },
+ "nu_4a4e26f0ec": {
+  "ja": "入手済み ",
+  "ctx": "document.getElementById(\"otOwnedCount\").textContent = \"入手済み \"+items.filter(function(it){ return owned[it.id]; }).length;"
+ },
+ "nu_9d4cb36797": {
+  "ja": "該当するアイテムがありません",
+  "ctx": "if(!items.length){ content.innerHTML = '<p class=\"badge-note\">該当するアイテムがありません</p>'; return; }"
+ },
+ "nu_583d7fcd20": {
+  "ja": "必要チケット:",
+  "ctx": "if(it.stampsRequired != null) sub.push(curIcon(\"orderticket\",13)+\"必要チケット:\"+it.stampsRequired);"
+ },
+ "nu_50456653a7": {
+  "ja": "入荷まで:",
+  "ctx": "if(it.arrivalDays != null) sub.push(\"入荷まで:\"+it.arrivalDays+\"日\");"
+ },
+ "nu_f8caa46bf1": {
+  "ja": "日",
+  "ctx": "if(it.arrivalDays != null) sub.push(\"入荷まで:\"+it.arrivalDays+\"日\");"
+ },
+ "nu_aeb0927d67": {
+  "ja": "製作パック不要",
+  "ctx": "if(it.packCount != null) sub.push(it.packCount === 0 ? \"製作パック不要\" : \"1個分の材料パック:\"+it.packCount);"
+ },
+ "nu_098f6f724c": {
+  "ja": "1個分の材料パック:",
+  "ctx": "if(it.packCount != null) sub.push(it.packCount === 0 ? \"製作パック不要\" : \"1個分の材料パック:\"+it.packCount);"
+ },
+ "nu_a20334bdbb": {
+  "ja": "入手済みにする",
+  "ctx": "+ '<div class=\"img-wrap\"><button class=\"check-btn'+(on?\" checked\":\"\")+'\" data-ot-check=\"'+it.id+'\" aria-pressed=\"'+on+'\" aria-label=\"入手済みにする\">'+checkSquareIcon("
+ },
+ "nu_7c4a4818d0": {
+  "ja": "？",
+  "ctx": "+ '<div class=\"item-name'+(it.name?\"\":\" unconfirmed\")+'\">'+escHTML(it.name || it.note || \"？\")+'</div>'"
+ },
+ "nu_d61c93d289": {
+  "ja": "ピンクバブル",
+  "ctx": "var VIDEO_CATS = { pink_bubble:{ label:\"ピンクバブル\" }, rainbow_day:{ label:\"虹の日\" }, meteor_shower:{ label:\"流星雨\" } };"
+ },
+ "nu_c4d354ad5b": {
+  "ja": "虹の日",
+  "ctx": "var VIDEO_CATS = { pink_bubble:{ label:\"ピンクバブル\" }, rainbow_day:{ label:\"虹の日\" }, meteor_shower:{ label:\"流星雨\" } };"
+ },
+ "nu_7ac2eff02e": {
+  "ja": "流星雨",
+  "ctx": "var VIDEO_CATS = { pink_bubble:{ label:\"ピンクバブル\" }, rainbow_day:{ label:\"虹の日\" }, meteor_shower:{ label:\"流星雨\" } };"
+ },
+ "nu_45da2a0af4": {
+  "ja": "場所動画",
+  "ctx": "phBand(\"Spot Videos\", \"場所動画\", \"ピンクバブル・虹の日・流星雨の発生記録動画\")"
+ },
+ "nu_833809f167": {
+  "ja": "ピンクバブル・虹の日・流星雨の発生記録動画",
+  "ctx": "phBand(\"Spot Videos\", \"場所動画\", \"ピンクバブル・虹の日・流星雨の発生記録動画\")"
+ },
+ "nu_f06b4c848a": {
+  "ja": "再生できないときはYouTubeで開く",
+  "ctx": "+ '<a class=\"video-yt\" href=\"https://www.youtube.com/watch?v='+encodeURIComponent(v.videoId)+'\" target=\"_blank\" rel=\"noopener\">再生できないときはYouTubeで開く</a>'"
+ },
+ "nu_d35c3b4051": {
+  "ja": "まだ動画がありません",
+  "ctx": "}).join(\"\") : '<div class=\"video-empty\">まだ動画がありません</div>') + '</div>'"
+ },
+ "nu_6da91a079f": {
+  "ja": "ショップ",
+  "ctx": "var MAP_CAT_TABS = [[\"npc\",\"NPC\"],[\"shop\",\"ショップ\"],[\"busstop\",\"バス停\"],[\"animal\",\"動物\"],[\"event\",\"イベント\"]];"
+ },
+ "nu_2a44390543": {
+  "ja": "バス停",
+  "ctx": "var MAP_CAT_TABS = [[\"npc\",\"NPC\"],[\"shop\",\"ショップ\"],[\"busstop\",\"バス停\"],[\"animal\",\"動物\"],[\"event\",\"イベント\"]];"
+ },
+ "nu_a899a6edb8": {
+  "ja": "動物",
+  "ctx": "var MAP_CAT_TABS = [[\"npc\",\"NPC\"],[\"shop\",\"ショップ\"],[\"busstop\",\"バス停\"],[\"animal\",\"動物\"],[\"event\",\"イベント\"]];"
+ },
+ "nu_ea94e6b3d2": {
+  "ja": "イベント",
+  "ctx": "var MAP_CAT_TABS = [[\"npc\",\"NPC\"],[\"shop\",\"ショップ\"],[\"busstop\",\"バス停\"],[\"animal\",\"動物\"],[\"event\",\"イベント\"]];"
+ },
+ "nu_0c32938f7a": {
+  "ja": "魚",
+  "ctx": "var MAP_CREATURE_LABELS = { fish:\"魚\", bug:\"虫\", bird:\"野鳥\" };"
+ },
+ "nu_ab05c87fbb": {
+  "ja": "虫",
+  "ctx": "var MAP_CREATURE_LABELS = { fish:\"魚\", bug:\"虫\", bird:\"野鳥\" };"
+ },
+ "nu_382663dca3": {
+  "ja": "野鳥",
+  "ctx": "var MAP_CREATURE_LABELS = { fish:\"魚\", bug:\"虫\", bird:\"野鳥\" };"
+ },
+ "nu_13f39a8d26": {
+  "ja": "拡大",
+  "ctx": "+     '<button type=\"button\" class=\"map-zoom-btn\" data-zoom=\"in\" aria-label=\"拡大\">＋</button>'"
+ },
+ "nu_1cf4fe3cbc": {
+  "ja": "＋",
+  "ctx": "+     '<button type=\"button\" class=\"map-zoom-btn\" data-zoom=\"in\" aria-label=\"拡大\">＋</button>'"
+ },
+ "nu_84aece1b9b": {
+  "ja": "縮小",
+  "ctx": "+     '<button type=\"button\" class=\"map-zoom-btn\" data-zoom=\"out\" aria-label=\"縮小\">－</button>'"
+ },
+ "nu_f9e55ea11e": {
+  "ja": "－",
+  "ctx": "+     '<button type=\"button\" class=\"map-zoom-btn\" data-zoom=\"out\" aria-label=\"縮小\">－</button>'"
+ },
+ "nu_079729a1e6": {
+  "ja": "ここを拡大表示",
+  "ctx": "+   '<button type=\"button\" class=\"map-info-card-zoom\" style=\"display:none;\" aria-label=\"ここを拡大表示\"></button>'"
+ },
+ "nu_da8ceaeb3b": {
+  "ja": "閉じる",
+  "ctx": "+   '<button type=\"button\" class=\"map-info-card-close\" aria-label=\"閉じる\">'+mapIcon(\"close\",14)+'</button>'"
+ },
+ "nu_5830cd7245": {
+  "ja": "バス停",
+  "ctx": "M.mapBusStops.forEach(function(p){ list.push({ cat:\"busstop\", img:imgSrc(\"map:bus-stop\"), icon:\"🚌\", name:\"バス停\", x:p.x, y:p.y }); });"
+ },
+ "nu_bd4f4442d1": {
+  "ja": "現在の判定：",
+  "ctx": "modal.querySelector(\".area-detail-now-context\").textContent = \"現在の判定：\" + wz.weather + \"・\" + (MAP_ZONE_LABELS[wz.zone] || wz.zone);"
+ },
+ "nu_4dd7f73d50": {
+  "ja": "・",
+  "ctx": "modal.querySelector(\".area-detail-now-context\").textContent = \"現在の判定：\" + wz.weather + \"・\" + (MAP_ZONE_LABELS[wz.zone] || wz.zone);"
+ },
+ "nu_418d3b8f3b": {
+  "ja": "まだ情報がありません",
+  "ctx": "list.innerHTML = '<div class=\"area-detail-empty\">まだ情報がありません</div>';"
+ },
+ "nu_886338d4e0": {
+  "ja": "今出現中",
+  "ctx": "(nowHtml ? '<div class=\"area-detail-availability-title is-now\">'+mapIcon(\"check\",13)+'<span>今出現中</span></div>'+nowHtml"
+ },
+ "nu_1a1d89f90f": {
+  "ja": "今は出現しているものがありません",
+  "ctx": ": '<div class=\"area-detail-empty\">今は出現しているものがありません</div>')"
+ },
+ "nu_ef022df329": {
+  "ja": "今は出現していない",
+  "ctx": "+ (notNowHtml ? '<div class=\"area-detail-availability-title is-not-now\">'+mapIcon(\"close\",11)+'<span>今は出現していない</span></div><div class=\"area-detail-notnow\">'+not"
+ },
+ "nu_334b9f6257": {
+  "ja": "大エリア",
+  "ctx": "renderDetailModal(kind === \"big\" ? \"大エリア\" : \"エリア\", area.name ? area.name : area.key + \"？\", getCreaturesForLocations(locationsByAreaKey[area.key] || {}), functio"
+ },
+ "nu_2632c372f9": {
+  "ja": "エリア",
+  "ctx": "renderDetailModal(kind === \"big\" ? \"大エリア\" : \"エリア\", area.name ? area.name : area.key + \"？\", getCreaturesForLocations(locationsByAreaKey[area.key] || {}), functio"
+ },
+ "nu_b13e171ff7": {
+  "ja": "？",
+  "ctx": "renderDetailModal(kind === \"big\" ? \"大エリア\" : \"エリア\", area.name ? area.name : area.key + \"？\", getCreaturesForLocations(locationsByAreaKey[area.key] || {}), functio"
+ },
+ "nu_feb2608bc6": {
+  "ja": "地名",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_25ff4eac2f": {
+  "ja": "地名",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_8b2acffe10": {
+  "ja": "ショップ",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_90c5b474f8": {
+  "ja": "バス停",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_0964cb0d0b": {
+  "ja": "動物",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_0093dd11e2": {
+  "ja": "イベント",
+  "ctx": "var CAT_LABEL = { landmark:\"地名\", poi:\"地名\", npc:\"NPC\", shop:\"ショップ\", busstop:\"バス停\", animal:\"動物\", event:\"イベント\" };"
+ },
+ "nu_382be66510": {
+  "ja": "くわしく見る",
+  "ctx": "infoAction.innerHTML = '<span>くわしく見る</span>';"
+ },
+ "nu_1c83a8079d": {
+  "ja": "イベント",
+  "ctx": "infoAction.onclick = function(){ renderDetailModal(\"イベント\", p.name, eventGroups, function(){ zoomToEventPins(pins); }); };"
+ },
+ "nu_b8cf573ed8": {
+  "ja": "大エリア",
+  "ctx": "infoCat.textContent = kind === \"big\" ? \"大エリア\" : \"エリア\";"
+ },
+ "nu_7b34370731": {
+  "ja": "エリア",
+  "ctx": "infoCat.textContent = kind === \"big\" ? \"大エリア\" : \"エリア\";"
+ },
+ "nu_53a73c72b2": {
+  "ja": "？",
+  "ctx": "infoName.textContent = area.name ? area.name : area.key + \"？\";"
+ },
+ "nu_7f62c0edc2": {
+  "ja": "登場エリア",
+  "ctx": "infoCat.textContent = \"登場エリア\";"
+ },
+ "nu_aed837c203": {
+  "ja": "ここで見つかる生き物",
+  "ctx": "+ '<div class=\"area-detail-section-title\">ここで見つかる生き物</div>'"
+ },
+ "nu_f348ad5339": {
+  "ja": "閉じる",
+  "ctx": "+ '<div style=\"text-align:center;margin-top:20px;\"><button type=\"button\" class=\"area-detail-close\">閉じる</button></div>'"
+ },
+ "nu_e2a586d3ae": {
+  "ja": "マップ",
+  "ctx": "withAsset(\"map\", [\"World Map\",\"マップ\"], \"ドラッグで移動・ピンチ／ホイールで拡大縮小できます\", function(){"
+ },
+ "nu_a7a172ba0f": {
+  "ja": "ドラッグで移動・ピンチ／ホイールで拡大縮小できます",
+  "ctx": "withAsset(\"map\", [\"World Map\",\"マップ\"], \"ドラッグで移動・ピンチ／ホイールで拡大縮小できます\", function(){"
+ },
+ "nu_b473ce38df": {
+  "ja": "閉じる",
+  "ctx": "modal.innerHTML = '<div class=\"map-embed-box\"><button type=\"button\" class=\"map-embed-close\" aria-label=\"閉じる\">'+mapIcon(\"close\",14)+'</button><div class=\"map-emb"
+ },
+ "nu_61d8b1d90e": {
+  "ja": "アート作成ツール",
+  "ctx": "phBand(\"Art Tools\", \"アート作成ツール\", \"マイデザイン用のドット絵や楽譜を作成できるツール群です。\")"
+ },
+ "nu_05ae27cd45": {
+  "ja": "アップデート履歴",
+  "ctx": "phBand(\"Updates\", \"アップデート履歴\", \"サイトの更新履歴です。\")"
+ },
+ "nu_9c13e37cfc": {
+  "ja": "サイトの更新履歴です。",
+  "ctx": "phBand(\"Updates\", \"アップデート履歴\", \"サイトの更新履歴です。\")"
+ },
+ "nu_fec4c454dd": {
+  "ja": "このページで分かること",
+  "ctx": "home:[[\"このページで分かること\",\"今日の天気、蛍石・オークの木の場所、今日やること、お知らせ、カレンダーなど、毎日見たい情報をまとめています。\"],"
+ },
+ "nu_565bd87925": {
+  "ja": "今日の天気、蛍石・オークの木の場所、今日やること、お知らせ、カレンダーなど、毎日見たい情報をまとめています。",
+  "ctx": "home:[[\"このページで分かること\",\"今日の天気、蛍石・オークの木の場所、今日やること、お知らせ、カレンダーなど、毎日見たい情報をまとめています。\"],"
+ },
+ "nu_de234f7934": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"「今日やることリスト」で、定時クエストや毎日更新系の作業にチェックを付けられます。カレンダーの日付をおすと、その日の6時間ごとの天気が見られます。「図鑑と一覧」から、それぞれのページへ進めます。\"],"
+ },
+ "nu_4d2784451b": {
+  "ja": "「今日やることリスト」で、定時クエストや毎日更新系の作業にチェックを付けられます。カレンダーの日付をおすと、その日の6時間ごとの天気が見られます。「図鑑と一覧」から、それぞれのページへ進めます。",
+  "ctx": "[\"使い方\",\"「今日やることリスト」で、定時クエストや毎日更新系の作業にチェックを付けられます。カレンダーの日付をおすと、その日の6時間ごとの天気が見られます。「図鑑と一覧」から、それぞれのページへ進めます。\"],"
+ },
+ "nu_bfc0b0d7d8": {
+  "ja": "知っておくとよいこと",
+  "ctx": "[\"知っておくとよいこと\",\"毎日更新系は、朝6:00から次の日の5:59までを1日として切りかわります。カレンダーの●は、イベント・ガチャ・ギフトコードがはじまる日やおわる日です。\"]],"
+ },
+ "nu_be92564591": {
+  "ja": "毎日更新系は、朝6:00から次の日の5:59までを1日として切りかわります。カレンダーの●は、イベント・ガチャ・ギフトコードがはじまる日やおわる日です。",
+  "ctx": "[\"知っておくとよいこと\",\"毎日更新系は、朝6:00から次の日の5:59までを1日として切りかわります。カレンダーの●は、イベント・ガチャ・ギフトコードがはじまる日やおわる日です。\"]],"
+ },
+ "nu_499a4dced4": {
+  "ja": "今の天気と時間帯に合わせて、今つかまえられる生き物や、作れる彫刻をまとめてのせています。",
+  "ctx": "now:[[\"このページで分かること\",\"今の天気と時間帯に合わせて、今つかまえられる生き物や、作れる彫刻をまとめてのせています。\"],"
+ },
+ "nu_5f5e16ca0b": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"上のボタンで、魚・虫・鳥などに分けて見られます。名前で検索もできます。右下の「虫リポップ」をおすと、虫のリポップタイマーが大きく開きます。虫を捕まえた瞬間に「1分タイマー開始」をおすと、また出てくるまでの1分をはかります。ダブルバブルで2匹とれたときは「ダブルバブル」をおすと、タイマーは1つのまま捕獲数"
+ },
+ "nu_59f7f45d23": {
+  "ja": "上のボタンで、魚・虫・鳥などに分けて見られます。名前で検索もできます。右下の「虫リポップ」をおすと、虫のリポップタイマーが大きく開きます。虫を捕まえた瞬間に「1分タイマー開始」をおすと、また出てくるまでの1分をはかります。ダブルバブルで2匹とれたときは「ダブルバブル」をおすと、タイマーは1つのまま捕獲数が2つふえます。「▾」で小さくもどせます。検索のらんの横の「絞り込み」で、出現モード（今出現するもの全て・今の天気限定・今は出現しない・すべて）や、シーズン・フェス限定のみ、レベルのはんいをえらべます。右の並べかえで、レベル順・未コンプ順・未認証順・売値順にできます。カードをおすと、くわしい情報が出ます。",
+  "ctx": "[\"使い方\",\"上のボタンで、魚・虫・鳥などに分けて見られます。名前で検索もできます。右下の「虫リポップ」をおすと、虫のリポップタイマーが大きく開きます。虫を捕まえた瞬間に「1分タイマー開始」をおすと、また出てくるまでの1分をはかります。ダブルバブルで2匹とれたときは「ダブルバブル」をおすと、タイマーは1つのまま捕獲数"
+ },
+ "nu_3a4f333ec9": {
+  "ja": "天気と時間帯がかわると、出てくるものもかわります。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、出現モードに関係なくいつも出ます。",
+  "ctx": "[\"知っておくとよいこと\",\"天気と時間帯がかわると、出てくるものもかわります。「今の天気限定」は、ふだんは出ない、今の天気のときだけ出る生き物です。かぼちゃは、出現モードに関係なくいつも出ます。\"]],"
+ },
+ "nu_a211982ae6": {
+  "ja": "生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をのせています。いる場所や時間帯・天気、売ったときの値段などが分かります。",
+  "ctx": "zukan:[[\"このページで分かること\",\"生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をのせています。いる場所や時間帯・天気、売ったときの値段などが分かります。\"],"
+ },
+ "nu_acb8443f58": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"カードをおすと、くわしい情報が出ます。カードの★でコンプ、メダルで認証（認証マスター）を記録できます。検索のらんの横の「絞り込み」で、まだコンプしていないものや、出現場所などにしぼりこめます。図鑑番号順・レベル順・売値順に並べかえもできます。\"],"
+ },
+ "nu_7fc71f9794": {
+  "ja": "カードをおすと、くわしい情報が出ます。カードの★でコンプ、メダルで認証（認証マスター）を記録できます。検索のらんの横の「絞り込み」で、まだコンプしていないものや、出現場所などにしぼりこめます。図鑑番号順・レベル順・売値順に並べかえもできます。",
+  "ctx": "[\"使い方\",\"カードをおすと、くわしい情報が出ます。カードの★でコンプ、メダルで認証（認証マスター）を記録できます。検索のらんの横の「絞り込み」で、まだコンプしていないものや、出現場所などにしぼりこめます。図鑑番号順・レベル順・売値順に並べかえもできます。\"],"
+ },
+ "nu_cd9867c35a": {
+  "ja": "くわしい情報の「地図で見る」をおすと、ページを移らずにマップでその場所を見られます。「作物」のくわしい情報では、収穫通知（通常モード・草抜きモード）をセットでき、カードとホームに残りの時間が出ます。おわったシーズン・フェスの限定のものは、下にまとめています。",
+  "ctx": "[\"知っておくとよいこと\",\"くわしい情報の「地図で見る」をおすと、ページを移らずにマップでその場所を見られます。「作物」のくわしい情報では、収穫通知（通常モード・草抜きモード）をセットでき、カードとホームに残りの時間が出ます。おわったシーズン・フェスの限定のものは、下にまとめています。\"]],"
+ },
+ "nu_a5659c377f": {
+  "ja": "ペットごとに、あげたエサと、好きなもの・きらいなものを記録できます。",
+  "ctx": "pet:[[\"このページで分かること\",\"ペットごとに、あげたエサと、好きなもの・きらいなものを記録できます。\"],"
+ },
+ "nu_4973cb7bc0": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"イヌかネコをえらんで、ペットを追加します（13匹まで）。エサの画像をおすと「あげた」になります。好き・きらいのボタンでも記録できます。名前の変更・記録のリセット・削除もできます。\"]],"
+ },
+ "nu_ac9f44e99d": {
+  "ja": "イヌかネコをえらんで、ペットを追加します（13匹まで）。エサの画像をおすと「あげた」になります。好き・きらいのボタンでも記録できます。名前の変更・記録のリセット・削除もできます。",
+  "ctx": "[\"使い方\",\"イヌかネコをえらんで、ペットを追加します（13匹まで）。エサの画像をおすと「あげた」になります。好き・きらいのボタンでも記録できます。名前の変更・記録のリセット・削除もできます。\"]],"
+ },
+ "nu_618e49ccc6": {
+  "ja": "今やっているイベントと、これからはじまるイベント、おわったイベントが分かります。",
+  "ctx": "\"info/event\":[[\"このページで分かること\",\"今やっているイベントと、これからはじまるイベント、おわったイベントが分かります。\"],"
+ },
+ "nu_6f7acce541": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"上のボタンで「開催中」「近日開催」「終了」に分けて見られます。それぞれの期間が見られます。\"],"
+ },
+ "nu_89f63c646d": {
+  "ja": "上のボタンで「開催中」「近日開催」「終了」に分けて見られます。それぞれの期間が見られます。",
+  "ctx": "[\"使い方\",\"上のボタンで「開催中」「近日開催」「終了」に分けて見られます。それぞれの期間が見られます。\"],"
+ },
+ "nu_1dd34a2d88": {
+  "ja": "時間は、とくに書いていなければ日本時間です。",
+  "ctx": "[\"知っておくとよいこと\",\"時間は、とくに書いていなければ日本時間です。\"]],"
+ },
+ "nu_357d01c855": {
+  "ja": "今出ているガチャと、これから出るガチャが分かります。",
+  "ctx": "\"info/gacha\":[[\"このページで分かること\",\"今出ているガチャと、これから出るガチャが分かります。\"],"
+ },
+ "nu_47912b121f": {
+  "ja": "今使えるギフトコードと、もらえるものが分かります。",
+  "ctx": "\"info/codes\":[[\"このページで分かること\",\"今使えるギフトコードと、もらえるものが分かります。\"],"
+ },
+ "nu_6021c80892": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"「コピー」をおして、ゲームの中で入力します。受け取ったら「受取済」をおすと、そのコードは下へ移ります。まちがえておしたときは、もう一度おすともどります。\"]],"
+ },
+ "nu_ad757bfecb": {
+  "ja": "「コピー」をおして、ゲームの中で入力します。受け取ったら「受取済」をおすと、そのコードは下へ移ります。まちがえておしたときは、もう一度おすともどります。",
+  "ctx": "[\"使い方\",\"「コピー」をおして、ゲームの中で入力します。受け取ったら「受取済」をおすと、そのコードは下へ移ります。まちがえておしたときは、もう一度おすともどります。\"]],"
+ },
+ "nu_52cc44d5f0": {
+  "ja": "これまでにいただいた質問・要望・不具合の報告と、その答えをのせています。",
+  "ctx": "\"info/faq\":[[\"このページで分かること\",\"これまでにいただいた質問・要望・不具合の報告と、その答えをのせています。\"],"
+ },
+ "nu_cdd1ad1dc6": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"上のボタンで「質問」「要望」「不具合」に分けて見られます。質問をおすと、答えが出ます。\"],"
+ },
+ "nu_59a2486c80": {
+  "ja": "上のボタンで「質問」「要望」「不具合」に分けて見られます。質問をおすと、答えが出ます。",
+  "ctx": "[\"使い方\",\"上のボタンで「質問」「要望」「不具合」に分けて見られます。質問をおすと、答えが出ます。\"],"
+ },
+ "nu_a5054f00cf": {
+  "ja": "ここにない質問は、「お問い合わせ」のページから送れます。",
+  "ctx": "[\"知っておくとよいこと\",\"ここにない質問は、「お問い合わせ」のページから送れます。\"]],"
+ },
+ "nu_48a2a2effe": {
+  "ja": "実績バッジの一覧です。達成するための条件が分かります。",
+  "ctx": "achievements:[[\"このページで分かること\",\"実績バッジの一覧です。達成するための条件が分かります。\"],"
+ },
+ "nu_c5141850e5": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"カードの★をおすと、達成済みとして記録できます。カードをおすと、くわしい条件が出ます。上のボタンで「未達成」「達成済み」に分けて見られます。\"],"
+ },
+ "nu_0d04c0d33b": {
+  "ja": "カードの★をおすと、達成済みとして記録できます。カードをおすと、くわしい条件が出ます。上のボタンで「未達成」「達成済み」に分けて見られます。",
+  "ctx": "[\"使い方\",\"カードの★をおすと、達成済みとして記録できます。カードをおすと、くわしい条件が出ます。上のボタンで「未達成」「達成済み」に分けて見られます。\"],"
+ },
+ "nu_adb772d8ca": {
+  "ja": "隠し実績は、達成するまで名前を「？？？」にして、ヒントだけを出しています。",
+  "ctx": "[\"知っておくとよいこと\",\"隠し実績は、達成するまで名前を「？？？」にして、ヒントだけを出しています。\"]],"
+ },
+ "nu_f0b6daa050": {
+  "ja": "シーズンごとのトレンド商店の商品と、値段が分かります。",
+  "ctx": "shop:[[\"このページで分かること\",\"シーズンごとのトレンド商店の商品と、値段が分かります。\"],"
+ },
+ "nu_1645920a4b": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"買ったものにチェックを付けると、そのシーズンのいちばん下へ移ります。おわったシーズンは閉じています。「アイテム一覧を表示」で開けます。\"]],"
+ },
+ "nu_145d28edd5": {
+  "ja": "買ったものにチェックを付けると、そのシーズンのいちばん下へ移ります。おわったシーズンは閉じています。「アイテム一覧を表示」で開けます。",
+  "ctx": "[\"使い方\",\"買ったものにチェックを付けると、そのシーズンのいちばん下へ移ります。おわったシーズンは閉じています。「アイテム一覧を表示」で開けます。\"]],"
+ },
+ "nu_24989c77ff": {
+  "ja": "商品注文（オーダーチケット）で、これまでに入荷したトレンドアイテムの一覧です。必要なアイテムや、入荷までの日数も分かります。",
+  "ctx": "\"order-trend\":[[\"このページで分かること\",\"商品注文（オーダーチケット）で、これまでに入荷したトレンドアイテムの一覧です。必要なアイテムや、入荷までの日数も分かります。\"],"
+ },
+ "nu_8aaee3484e": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"シーズン・カテゴリ（服・家具・その他）と、アイテム名の検索でさがせます。手に入れたものにチェックを付けると、うすく表示されます。\"]],"
+ },
+ "nu_3e8b4edac3": {
+  "ja": "シーズン・カテゴリ（服・家具・その他）と、アイテム名の検索でさがせます。手に入れたものにチェックを付けると、うすく表示されます。",
+  "ctx": "[\"使い方\",\"シーズン・カテゴリ（服・家具・その他）と、アイテム名の検索でさがせます。手に入れたものにチェックを付けると、うすく表示されます。\"]],"
+ },
+ "nu_dde4a1fca3": {
+  "ja": "ワールドマップで、NPC・ショップ・バス停・動物などの場所が分かります。",
+  "ctx": "map:[[\"このページで分かること\",\"ワールドマップで、NPC・ショップ・バス停・動物などの場所が分かります。\"],"
+ },
+ "nu_f4b0897bc2": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"ドラッグで動かし、ピンチやマウスのホイールで大きく・小さくできます。上のボタンで、出すピンの種類をえらべます。場所をおすと、くわしい情報が出ます。\"]],"
+ },
+ "nu_2d37044f82": {
+  "ja": "ドラッグで動かし、ピンチやマウスのホイールで大きく・小さくできます。上のボタンで、出すピンの種類をえらべます。場所をおすと、くわしい情報が出ます。",
+  "ctx": "[\"使い方\",\"ドラッグで動かし、ピンチやマウスのホイールで大きく・小さくできます。上のボタンで、出すピンの種類をえらべます。場所をおすと、くわしい情報が出ます。\"]],"
+ },
+ "nu_f598f33a95": {
+  "ja": "ピンクバブル・虹の日・流星雨の発生記録動画です。",
+  "ctx": "videos:[[\"このページで分かること\",\"ピンクバブル・虹の日・流星雨の発生記録動画です。\"],"
+ },
+ "nu_b31551158f": {
+  "ja": "現象を切り替え",
+  "ctx": "[\"現象を切り替え\",\"ピンクバブル・虹の日・流星雨のタブを切り替えられます。\"],"
+ },
+ "nu_88a37b015a": {
+  "ja": "ピンクバブル・虹の日・流星雨のタブを切り替えられます。",
+  "ctx": "[\"現象を切り替え\",\"ピンクバブル・虹の日・流星雨のタブを切り替えられます。\"],"
+ },
+ "nu_e3f90bdc4a": {
+  "ja": "タップで動画再生",
+  "ctx": "[\"タップで動画再生\",\"日付をタップすると、その日の発生記録動画が展開表示されます。\"]],"
+ },
+ "nu_a9e3ef4ebb": {
+  "ja": "日付をタップすると、その日の発生記録動画が展開表示されます。",
+  "ctx": "[\"タップで動画再生\",\"日付をタップすると、その日の発生記録動画が展開表示されます。\"]],"
+ },
+ "nu_ed2ee72b2e": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"カードから、それぞれのツールを開きます（試作では、しょうかいだけです）。\"]],"
+ },
+ "nu_49ea3297a6": {
+  "ja": "はとぴ図鑑のアップデートの記録です。新しいものから順にのせています。",
+  "ctx": "updates:[[\"このページで分かること\",\"はとぴ図鑑のアップデートの記録です。新しいものから順にのせています。\"]],"
+ },
+ "nu_f4eec096e7": {
+  "ja": "図鑑や実績などを、それぞれどれだけ記録したかが見られます。",
+  "ctx": "record:[[\"このページで分かること\",\"図鑑や実績などを、それぞれどれだけ記録したかが見られます。\"],"
+ },
+ "nu_581954119f": {
+  "ja": "使い方",
+  "ctx": "[\"使い方\",\"記録をファイルにして残したり、そのファイルから記録をもどしたりできます。\"],"
+ },
+ "nu_d2472b1df7": {
+  "ja": "記録をファイルにして残したり、そのファイルから記録をもどしたりできます。",
+  "ctx": "[\"使い方\",\"記録をファイルにして残したり、そのファイルから記録をもどしたりできます。\"],"
+ },
+ "nu_feb842cb5c": {
+  "ja": "記録は、このブラウザの中だけに残ります。ブラウザのデータを消すと記録も消えるので、ときどきバックアップをとっておくと安心です。",
+  "ctx": "[\"知っておくとよいこと\",\"記録は、このブラウザの中だけに残ります。ブラウザのデータを消すと記録も消えるので、ときどきバックアップをとっておくと安心です。\"]]"
+ },
+ "nu_56f1ebc922": {
+  "ja": "ホーム",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_9a12dd1c42": {
+  "ja": "ペット",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_93acc5aaac": {
+  "ja": "情報（イベント）",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_4fd0c40550": {
+  "ja": "情報（ガチャ）",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_3f72df4674": {
+  "ja": "情報（ギフトコード）",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_6e63c4f92c": {
+  "ja": "情報（Q&A）",
+  "ctx": "var HELP_NAME = { home:\"ホーム\", now:\"いま出現中\", zukan:\"はとぴ図鑑\", foods:\"はとぴ図鑑\", garden:\"はとぴ図鑑\", pet:\"ペット\", \"info/event\":\"情報（イベント）\", \"info/gacha\":\"情報（ガチャ）\", \"info/codes"
+ },
+ "nu_019334a9f8": {
+  "ja": "実績",
+  "ctx": "achievements:\"実績\", shop:\"トレンド商店\", \"order-trend\":\"オーダートレンド\", map:\"マップ\", videos:\"場所動画\", art:\"アート作成ツール\", updates:\"アップデート履歴\", record:\"記録とバックアップ\" };"
+ },
+ "nu_e611acc151": {
+  "ja": "マップ",
+  "ctx": "achievements:\"実績\", shop:\"トレンド商店\", \"order-trend\":\"オーダートレンド\", map:\"マップ\", videos:\"場所動画\", art:\"アート作成ツール\", updates:\"アップデート履歴\", record:\"記録とバックアップ\" };"
+ },
+ "nu_95e222ad32": {
+  "ja": "場所動画",
+  "ctx": "achievements:\"実績\", shop:\"トレンド商店\", \"order-trend\":\"オーダートレンド\", map:\"マップ\", videos:\"場所動画\", art:\"アート作成ツール\", updates:\"アップデート履歴\", record:\"記録とバックアップ\" };"
+ },
+ "nu_01bee81044": {
+  "ja": "記録とバックアップ",
+  "ctx": "achievements:\"実績\", shop:\"トレンド商店\", \"order-trend\":\"オーダートレンド\", map:\"マップ\", videos:\"場所動画\", art:\"アート作成ツール\", updates:\"アップデート履歴\", record:\"記録とバックアップ\" };"
+ },
+ "nu_6ad766a4f9": {
+  "ja": "このページの見かた",
+  "ctx": "return '<button type=\"button\" class=\"ph-help'+(helpSeen().indexOf(k) === -1 ? \" new\" : \"\")+'\" data-help aria-haspopup=\"dialog\"><span class=\"hq\" aria-hidden=\"tru"
+ },
+ "nu_05ed884658": {
+  "ja": "よくある質問",
+  "ctx": "[\"faq\",\"よくある質問\",'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5\"/>'],"
+ },
+ "nu_6bc76e56df": {
+  "ja": "プライバシーポリシー",
+  "ctx": "[\"privacy\",\"プライバシーポリシー\",'<path d=\"M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z\"/><path d=\"m9 12 2 2 4-4\"/>'],"
+ },
+ "nu_00b232d635": {
+  "ja": "利用規約・免責事項",
+  "ctx": "[\"terms\",\"利用規約・免責事項\",'<path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M10 12h5M10 16h5\"/>'],"
+ },
+ "nu_44ff6d3faa": {
+  "ja": "お問い合わせ",
+  "ctx": "[\"contact\",\"お問い合わせ\",'<path d=\"M4 6h16v12H4z\"/><path d=\"m4 7 8 6 8-6\"/>']"
+ },
+ "nu_c6d8752de6": {
+  "ja": "2026年12月9日",
+  "ctx": "var L_DATE = \"2026年12月9日\", L_OWNER = \"らみ\", L_FORM_URL = \"https://forms.gle/Ns7ZrJyv4b45v5QNA\";"
+ },
+ "nu_61d637aa9b": {
+  "ja": "らみ",
+  "ctx": "var L_DATE = \"2026年12月9日\", L_OWNER = \"らみ\", L_FORM_URL = \"https://forms.gle/Ns7ZrJyv4b45v5QNA\";"
+ },
+ "nu_a7ba5c3393": {
+  "ja": "はじめに作った日：",
+  "ctx": "function docHead(){ return '<p class=\"doc-date\">はじめに作った日：'+L_DATE+'</p>'; }"
+ },
+ "nu_9f29a9e019": {
+  "ja": "送り先",
+  "ctx": "+ '<div><dt>送り先</dt><dd>'+co+'</dd></div><div><dt>送られる情報</dt><dd>'+info+'</dd></div>'"
+ },
+ "nu_00fdf0ca21": {
+  "ja": "送られる情報",
+  "ctx": "+ '<div><dt>送り先</dt><dd>'+co+'</dd></div><div><dt>送られる情報</dt><dd>'+info+'</dd></div>'"
+ },
+ "nu_9891900d01": {
+  "ja": "使う目的",
+  "ctx": "+ '<div><dt>使う目的</dt><dd>'+why+'</dd></div><div><dt>送り先の決まり</dt><dd>'+links+'</dd></div></dl></div>';"
+ },
+ "nu_e4dc24a827": {
+  "ja": "送り先の決まり",
+  "ctx": "+ '<div><dt>使う目的</dt><dd>'+why+'</dd></div><div><dt>送り先の決まり</dt><dd>'+links+'</dd></div></dl></div>';"
+ },
+ "nu_520135cb8a": {
+  "ja": "Google プライバシーポリシー",
+  "ctx": "var G_PRIV = extLink(\"https://policies.google.com/privacy?hl=ja\", \"Google プライバシーポリシー\");"
+ },
+ "nu_6dd8bd2bee": {
+  "ja": "まちがいや不具合を見つけたら、ここから教えてください。",
+  "ctx": "document.getElementById(\"page\").innerHTML = phBand(\"Contact\", \"お問い合わせ\", \"まちがいや不具合を見つけたら、ここから教えてください。\")"
+ },
+ "nu_fae8e57228": {
+  "ja": "受け付けていること",
+  "ctx": "+ '<article class=\"doc\"><h2 class=\"sec\">受け付けていること</h2><ul class=\"doc-list\">'"
+ },
+ "nu_b519ab46a7": {
+  "ja": "のっている内容のまちがい・足りないところ",
+  "ctx": "+   '<li>のっている内容のまちがい・足りないところ</li><li>表示や記録の不具合</li><li>権利を持っている人や会社からの連絡（先に対応します）</li><li>そのほか、このサイトについての意見・要望</li></ul>'"
+ },
+ "nu_bff4745dd6": {
+  "ja": "表示や記録の不具合",
+  "ctx": "+   '<li>のっている内容のまちがい・足りないところ</li><li>表示や記録の不具合</li><li>権利を持っている人や会社からの連絡（先に対応します）</li><li>そのほか、このサイトについての意見・要望</li></ul>'"
+ },
+ "nu_3e1c0ccf7e": {
+  "ja": "権利を持っている人や会社からの連絡（先に対応します）",
+  "ctx": "+   '<li>のっている内容のまちがい・足りないところ</li><li>表示や記録の不具合</li><li>権利を持っている人や会社からの連絡（先に対応します）</li><li>そのほか、このサイトについての意見・要望</li></ul>'"
+ },
+ "nu_67de5b122d": {
+  "ja": "そのほか、このサイトについての意見・要望",
+  "ctx": "+   '<li>のっている内容のまちがい・足りないところ</li><li>表示や記録の不具合</li><li>権利を持っている人や会社からの連絡（先に対応します）</li><li>そのほか、このサイトについての意見・要望</li></ul>'"
+ },
+ "nu_ddda69584a": {
+  "ja": "ゲームそのもののしくみや不具合、ゲームへのお願いには答えられません。ゲームの公式の窓口に問い合わせてください。",
+  "ctx": "+   '<p class=\"note\">ゲームそのもののしくみや不具合、ゲームへのお願いには答えられません。ゲームの公式の窓口に問い合わせてください。</p></article>'"
+ },
+ "nu_f19b0aa7d4": {
+  "ja": "連絡方法",
+  "ctx": "+ '<article class=\"doc\"><h2 class=\"sec\">連絡方法</h2>'"
+ },
+ "nu_b4abcb2e11": {
+  "ja": "お問い合わせフォーム（おすすめ）",
+  "ctx": "+   '<dl class=\"doc-dl\"><div><dt>お問い合わせフォーム（おすすめ）</dt><dd>'+extLink(L_FORM_URL, \"お問い合わせフォームを開く\")+'<small>Google フォームを使った、匿名のフォームです。返事がほしいときは、返信先を書いてください。</small"
+ },
+ "nu_6e10d0111d": {
+  "ja": "お問い合わせフォームを開く",
+  "ctx": "+   '<dl class=\"doc-dl\"><div><dt>お問い合わせフォーム（おすすめ）</dt><dd>'+extLink(L_FORM_URL, \"お問い合わせフォームを開く\")+'<small>Google フォームを使った、匿名のフォームです。返事がほしいときは、返信先を書いてください。</small"
+ },
+ "nu_be4c5c3b87": {
+  "ja": "Google フォームを使った、匿名のフォームです。返事がほしいときは、返信先を書いてください。",
+  "ctx": "+   '<dl class=\"doc-dl\"><div><dt>お問い合わせフォーム（おすすめ）</dt><dd>'+extLink(L_FORM_URL, \"お問い合わせフォームを開く\")+'<small>Google フォームを使った、匿名のフォームです。返事がほしいときは、返信先を書いてください。</small"
+ },
+ "nu_548fd2bece": {
+  "ja": "X（旧Twitter）のダイレクトメッセージ",
+  "ctx": "+   '<div><dt>X（旧Twitter）のダイレクトメッセージ</dt><dd>'+L_X+'<small>DM を受け取れるようにしています。</small></dd></div></dl>'"
+ },
+ "nu_4374359aea": {
+  "ja": "DM を受け取れるようにしています。",
+  "ctx": "+   '<div><dt>X（旧Twitter）のダイレクトメッセージ</dt><dd>'+L_X+'<small>DM を受け取れるようにしています。</small></dd></div></dl>'"
+ },
+ "nu_4660092d92": {
+  "ja": "お問い合わせは「質問・要望・不具合報告・その他」に分けて受け付けています。いただいたお問い合わせは、名前や連絡先をのせずに、",
+  "ctx": "+   '<p class=\"note\">お問い合わせは「質問・要望・不具合報告・その他」に分けて受け付けています。いただいたお問い合わせは、名前や連絡先をのせずに、<a href=\"#faq\">Q&amp;A</a>で答えることがあります。</p>'"
+ },
+ "nu_382cdc94f6": {
+  "ja": "で答えることがあります。",
+  "ctx": "+   '<p class=\"note\">お問い合わせは「質問・要望・不具合報告・その他」に分けて受け付けています。いただいたお問い合わせは、名前や連絡先をのせずに、<a href=\"#faq\">Q&amp;A</a>で答えることがあります。</p>'"
+ },
+ "nu_ce91e033c5": {
+  "ja": "すべてのお問い合わせに返事ができるとはかぎりません。返信先など、連絡のための情報は、対応が終わったら消して、内容と日時だけを記録として残します。受け取った情報のあつかいは",
+  "ctx": "+   '<p class=\"note\">すべてのお問い合わせに返事ができるとはかぎりません。返信先など、連絡のための情報は、対応が終わったら消して、内容と日時だけを記録として残します。受け取った情報のあつかいは<a href=\"#privacy\">プライバシーポリシー</a>をご覧ください。</p></article"
+ },
+ "nu_dda6ddef90": {
+  "ja": "をご覧ください。",
+  "ctx": "+   '<p class=\"note\">すべてのお問い合わせに返事ができるとはかぎりません。返信先など、連絡のための情報は、対応が終わったら消して、内容と日時だけを記録として残します。受け取った情報のあつかいは<a href=\"#privacy\">プライバシーポリシー</a>をご覧ください。</p></article"
+ },
+ "nu_da0f4e0fcb": {
+  "ja": "運営者",
+  "ctx": "+ '<article class=\"doc\"><h2 class=\"sec\">運営者</h2>'"
+ },
+ "nu_aa4684530c": {
+  "ja": "運営者",
+  "ctx": "+   '<dl class=\"doc-dl\"><div><dt>運営者</dt><dd>'+L_OWNER+'</dd></div><div><dt>X</dt><dd>'+L_X+'</dd></div></dl></article>'"
+ },
+ "nu_8b9918c855": {
+  "ja": "認証",
+  "ctx": "+ bar(\"★5\", c, \"\") + (a.total ? bar(\"認証\", a, \" is-auth\") : \"\") + '</div>';"
+ },
+ "nu_989457b5f8": {
+  "ja": "図鑑ぜんぶ",
+  "ctx": "var rows = [meterHTML(\"図鑑ぜんぶ\", CATALOG_ORDER, \"\")].concat(CATALOG_ORDER.map(function(k){ return meterHTML(CATALOG_META[k].noun, [k], gicon(CATALOG_META[k].genre"
+ },
+ "nu_a77c1281a2": {
+  "ja": "種類ごとに、どれだけ記録したかを見られます。記録のバックアップもできます。",
+  "ctx": "document.getElementById(\"page\").innerHTML = phBand(\"Records &amp; Backup\", \"記録とバックアップ\", \"種類ごとに、どれだけ記録したかを見られます。記録のバックアップもできます。\")"
+ },
+ "nu_2c7aeaf1cf": {
+  "ja": "記録の数",
+  "ctx": "+ '<div class=\"wrap\"><article class=\"doc\"><h2 class=\"sec\">記録の数</h2><div class=\"rec-meters\">' + rows.join(\"\") + '</div>'"
+ },
+ "nu_ffd364a992": {
+  "ja": "図鑑で★（★5・コンプ）・メダル（認証マスター）を付けた数です。認証の無いものは、認証の数に入れていません。実績は、達成済みにした数が",
+  "ctx": "+   '<p class=\"note\">図鑑で★（★5・コンプ）・メダル（認証マスター）を付けた数です。認証の無いものは、認証の数に入れていません。実績は、達成済みにした数が '+achN+' 個です。</p></article>'"
+ },
+ "nu_ec39ad8cea": {
+  "ja": "個です。",
+  "ctx": "+   '<p class=\"note\">図鑑で★（★5・コンプ）・メダル（認証マスター）を付けた数です。認証の無いものは、認証の数に入れていません。実績は、達成済みにした数が '+achN+' 個です。</p></article>'"
+ },
+ "nu_8f38c88202": {
+  "ja": "バックアップ",
+  "ctx": "+ '<article class=\"doc\"><h2 class=\"sec\">バックアップ</h2><p>図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。</p>'"
+ },
+ "nu_cb5e087e3a": {
+  "ja": "図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。",
+  "ctx": "+ '<article class=\"doc\"><h2 class=\"sec\">バックアップ</h2><p>図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。</p>'"
+ },
+ "nu_626b5ac4a2": {
+  "ja": "書き出す",
+  "ctx": "+   '<div class=\"bk-btns\"><button type=\"button\" class=\"btn solid\" id=\"bkExp\">書き出す</button><label class=\"btn\">読み込む<input type=\"file\" id=\"bkImp\" accept=\"applicati"
+ },
+ "nu_0f631d75cb": {
+  "ja": "読み込む",
+  "ctx": "+   '<div class=\"bk-btns\"><button type=\"button\" class=\"btn solid\" id=\"bkExp\">書き出す</button><label class=\"btn\">読み込む<input type=\"file\" id=\"bkImp\" accept=\"applicati"
+ },
+ "nu_c019c70790": {
+  "ja": "書き出しました",
+  "ctx": "downloadsCap.save({ filename:name, data:json }).then(function(){ toast(\"書き出しました\"); }).catch(function(err){"
+ },
+ "nu_62ab387e03": {
+  "ja": "書き出せませんでした",
+  "ctx": "toast(\"書き出せませんでした\");"
+ },
+ "nu_30849778cd": {
+  "ja": "はとぴ図鑑のバックアップファイルではないようです",
+  "ctx": "if(!looksOk){ toast(\"はとぴ図鑑のバックアップファイルではないようです\"); return; }"
+ },
+ "nu_6634b5e686": {
+  "ja": "ファイルに入っている記録で上書きします。ファイルに無い記録はそのまま残ります。いいですか？",
+  "ctx": "if(!confirm(\"ファイルに入っている記録で上書きします。ファイルに無い記録はそのまま残ります。いいですか？\")) return;"
+ },
+ "nu_992aac174f": {
+  "ja": "読み込めませんでした",
+  "ctx": "if(!r.ok){ toast(\"読み込めませんでした\"); return; }"
+ },
+ "nu_0d4f7fc305": {
+  "ja": "読み込みました",
+  "ctx": "toast(\"読み込みました\");"
+ },
+ "nu_477519a12b": {
+  "ja": "このサイトは、『Heartopia（ハートピアスローライフ）』のファンが作った非公式のサイトです。ゲームの運営会社とは関係ありません。のっている内容は、変わることがあります。",
+  "ctx": "static:p class=\"legal\""
+ },
+ "nu_260e1da1dc": {
+  "ja": "権利表記",
+  "ctx": "static:h2 id=\"rights-h\""
+ },
+ "nu_774a8af706": {
+  "ja": "ゲームの中の画像・名前など",
+  "ctx": "static:dt"
+ },
+ "nu_cd965399ef": {
+  "ja": "著作権・商標権はXD（XD Entertainment）にあります。",
+  "ctx": "static:dd"
+ },
+ "nu_e5dec4de02": {
+  "ja": "記録は、使っているスマホやパソコンのブラウザにだけ保存され、ほかの場所には送られません。",
+  "ctx": "static:p class=\"legal\""
+ },
+ "nu_3a9a6e7fba": {
+  "ja": "絞り込み",
+  "ctx": "static:h2"
+ },
+ "nu_97b0a1c0a9": {
+  "ja": "リセット",
+  "ctx": "static:button class=\"btn\" id=\"filterReset\""
+ },
+ "nu_03752ddfc4": {
+  "ja": "8件を表示",
+  "ctx": "static:button class=\"btn solid\" id=\"filterApply\""
+ },
+ "nu_e3c50e2fd9": {
+  "ja": "0件を表示",
+  "ctx": "static:button class=\"btn solid\" id=\"nowFilterApply\""
+ },
+ "nu_f15ea9553a": {
+  "ja": "生物の詳細",
+  "ctx": "static:h2 id=\"detailHeadLabel\""
+ },
+ "nu_2aaee3bd06": {
+  "ja": "もっと",
+  "ctx": "static:h2"
+ },
+ "nu_fbf4a91758": {
+  "ja": "今日の情報",
+  "ctx": "static:h2 id=\"infoHeadLabel\""
+ },
+ "nu_1692147c25": {
+  "ja": "メインナビ",
+  "ctx": "static:aria-label"
+ },
+ "nu_6663c59bb9": {
+  "ja": "ライト・ダークモード切り替え",
+  "ctx": "static:aria-label"
+ },
+ "nu_de158c2eea": {
+  "ja": "サイトについて",
+  "ctx": "static:aria-label"
+ },
+ "nu_026c3d5bd3": {
+  "ja": "下部タブ",
+  "ctx": "static:aria-label"
+ },
+ "nu_12d470debc": {
+  "ja": "詳細",
+  "ctx": "static:aria-label"
+ },
+ "nu_3da5c18551": {
+  "ja": "閉じる",
+  "ctx": "static:aria-label"
+ },
+ "nu_shadow_s": {
+  "ja": "小",
+  "ctx": "manual"
+ },
+ "nu_shadow_m": {
+  "ja": "中",
+  "ctx": "manual"
+ },
+ "nu_shadow_l": {
+  "ja": "大",
+  "ctx": "manual"
+ },
+ "nu_shadow_gold": {
+  "ja": "金",
+  "ctx": "manual"
+ },
+ "nu_shadow_blue": {
+  "ja": "青",
+  "ctx": "manual"
+ },
+ "nu_sep_dot": {
+  "ja": "・",
+  "ctx": "manual"
+ },
+ "nu_fmt_m": {
+  "ja": "{m}分",
+  "ctx": "manual"
+ },
+ "nu_fmt_h": {
+  "ja": "{h}時間",
+  "ctx": "manual"
+ },
+ "nu_fmt_hm": {
+  "ja": "{h}時間 {m}分",
+  "ctx": "manual"
+ },
+ "nu_search": {
+  "ja": "検索",
+  "ctx": "manual"
+ },
+ "nu_bt_sec": {
+  "ja": "{s}秒",
+  "ctx": "manual"
+ },
+ "nu_bt_next": {
+  "ja": "次のリポップ",
+  "ctx": "manual"
+ },
+ "nu_bt_fab1": {
+  "ja": "虫リポップ",
+  "ctx": "manual"
+ },
+ "nu_bt_fab2": {
+  "ja": "タイマー",
+  "ctx": "manual"
+ },
+ "nu_ev_link": {
+  "ja": "公式のお知らせを見る",
+  "ctx": "manual"
+ },
+ "nu_days_left": {
+  "ja": "あと{n}日",
+  "ctx": "manual"
+ },
+ "nu_copy": {
+  "ja": "コピー",
+  "ctx": "manual"
+ },
+ "nu_ot_pack": {
+  "ja": "一部建材に{pack}材料パックを使用",
+  "ctx": "manual"
+ },
+ "nu_skip": {
+  "ja": "本文へ移動",
+  "ctx": "static"
+ },
+ "nu_toast_marked": {
+  "ja": "{what}にしました",
+  "ctx": "manual"
+ },
+ "nu_show_n": {
+  "ja": "{n}件を表示",
+  "ctx": "manual"
+ },
+ "nu_spot_n": {
+  "ja": "{n}番地",
+  "ctx": "manual"
+ },
+ "nu_wd0": {
+  "ja": "日",
+  "ctx": "manual"
+ },
+ "nu_wd1": {
+  "ja": "月",
+  "ctx": "manual"
+ },
+ "nu_wd2": {
+  "ja": "火",
+  "ctx": "manual"
+ },
+ "nu_wd3": {
+  "ja": "水",
+  "ctx": "manual"
+ },
+ "nu_wd4": {
+  "ja": "木",
+  "ctx": "manual"
+ },
+ "nu_wd5": {
+  "ja": "金",
+  "ctx": "manual"
+ },
+ "nu_wd6": {
+  "ja": "土",
+  "ctx": "manual"
+ },
+ "nu_task_done": {
+  "ja": "{name}を完了にする",
+  "ctx": "manual"
+ },
+ "nu_wd_only": {
+  "ja": "{d}曜限定",
+  "ctx": "manual"
+ },
+ "ja:虫コイコイ（浪花主催）": {
+  "ja": "虫コイコイ（浪花主催）",
+  "ctx": "manual"
+ },
+ "ja:海釣り1号,2号（ビル主催）": {
+  "ja": "海釣り1号,2号（ビル主催）",
+  "ctx": "manual"
+ },
+ "ja:アヒルのジャンプステージ（ハリー主催）": {
+  "ja": "アヒルのジャンプステージ（ハリー主催）",
+  "ctx": "manual"
+ },
+ "ja:シャボン玉マシンチャレンジ（ビーチ客主催）": {
+  "ja": "シャボン玉マシンチャレンジ（ビーチ客主催）",
+  "ctx": "manual"
+ },
+ "ja:熱気球・花畑クルーズ（遠くを眺める少年主催）": {
+  "ja": "熱気球・花畑クルーズ（遠くを眺める少年主催）",
+  "ctx": "manual"
+ },
+ "ja:熱気球・町一周クルーズ（遠くを眺める少年主催）": {
+  "ja": "熱気球・町一周クルーズ（遠くを眺める少年主催）",
+  "ctx": "manual"
+ },
+ "ja:クエスト「巣ごもり」（ベイリー主催）": {
+  "ja": "クエスト「巣ごもり」（ベイリー主催）",
+  "ctx": "manual"
+ },
+ "ja:海洋清掃クエスト（オリバー主催）": {
+  "ja": "海洋清掃クエスト（オリバー主催）",
+  "ctx": "manual"
+ },
+ "ja:デイリー任務5個": {
+  "ja": "デイリー任務5個",
+  "ctx": "manual"
+ },
+ "ja:花の交配": {
+  "ja": "花の交配",
+  "ctx": "manual"
+ },
+ "ja:ドロシーの服屋の服更新": {
+  "ja": "ドロシーの服屋の服更新",
+  "ctx": "manual"
+ },
+ "ja:ボブおじさんの家具屋の１階家具更新": {
+  "ja": "ボブおじさんの家具屋の１階家具更新",
+  "ctx": "manual"
+ },
+ "ja:ジョーンさんのペットショップのペット衣装更新": {
+  "ja": "ジョーンさんのペットショップのペット衣装更新",
+  "ctx": "manual"
+ },
+ "ja:ベイリーへの情報カード提出": {
+  "ja": "ベイリーへの情報カード提出",
+  "ctx": "manual"
+ },
+ "ja:カー・チンのパズル更新": {
+  "ja": "カー・チンのパズル更新",
+  "ctx": "manual"
+ },
+ "ja:マッシモから食材購入": {
+  "ja": "マッシモから食材購入",
+  "ctx": "manual"
+ },
+ "ja:ホーム評価提出": {
+  "ja": "ホーム評価提出",
+  "ctx": "manual"
+ },
+ "ja:週間購入制限系アイテムの買い忘れチェック": {
+  "ja": "週間購入制限系アイテムの買い忘れチェック",
+  "ctx": "manual"
+ },
+ "ja:週間リセット系アイテムの買い忘れチェック": {
+  "ja": "週間リセット系アイテムの買い忘れチェック",
+  "ctx": "manual"
+ },
+ "ja:ピンクバブルの取り忘れチェック": {
+  "ja": "ピンクバブルの取り忘れチェック",
+  "ctx": "manual"
+ },
+ "ja:週間購入制限系アイテムのリセット": {
+  "ja": "週間購入制限系アイテムのリセット",
+  "ctx": "manual"
+ },
+ "ja:週間系アイテムのリセット": {
+  "ja": "週間系アイテムのリセット",
+  "ctx": "manual"
+ },
+ "ja:ピンクバブル更新": {
+  "ja": "ピンクバブル更新",
+  "ctx": "manual"
+ },
+ "ja:温泉山-遺跡": {
+  "ja": "温泉山-遺跡",
+  "ctx": "manual"
+ },
+ "ja:不思議な松林": {
+  "ja": "不思議な松林",
+  "ctx": "manual"
+ },
+ "ja:遺跡": {
+  "ja": "遺跡",
+  "ctx": "manual"
+ },
+ "ja:松林": {
+  "ja": "松林",
+  "ctx": "manual"
+ },
+ "nu_pet_del": {
+  "ja": "「{name}」を削除しますか？",
+  "ctx": "manual"
+ },
+ "nu_loc": {
+  "ja": "場所",
+  "ctx": "manual"
+ },
+ "nu_view_map": {
+  "ja": "地図で見る",
+  "ctx": "manual"
+ },
+ "nu_mat_hint": {
+  "ja": "（）内の数値は素材の購入価格の目安です（種から育てる場合は種の価格）",
+  "ctx": "manual"
+ },
+ "nu_sec_unit": {
+  "ja": "秒",
+  "ctx": "manual"
+ },
+ "nu_bt_idle": {
+  "ja": "待機中",
+  "ctx": "manual"
+ },
+ "nu_limit_n": {
+  "ja": "上限{n}個",
+  "ctx": "manual"
+ },
+ "nu_in_h": {
+  "ja": "{h}時間後",
+  "ctx": "manual"
+ },
+ "nu_in_hm": {
+  "ja": "{h}時間{m}分後",
+  "ctx": "manual"
+ },
+ "nu_in_d": {
+  "ja": "{d}日後",
+  "ctx": "manual"
+ },
+ "nu_in_dh": {
+  "ja": "{d}日{h}時間後",
+  "ctx": "manual"
+ },
+ "nu_srv_label": {
+  "ja": "サーバー",
+  "ctx": "manual"
+ },
+ "nu_srv_time_of": {
+  "ja": "{s}の時刻",
+  "ctx": "manual"
+ },
+ "nu_srv_help": {
+  "ja": "時計の横のサーバー選択で表示時刻を切り替えられます。出現判定自体は常に日本時間（JST）基準で、表示のみ選んだサーバーの時間帯に変換されます。",
+  "ctx": "manual"
+ },
+ "nu_gn_normal_on": {
+  "ja": "通常：通知中",
+  "ctx": "manual"
+ },
+ "nu_gn_weed_on": {
+  "ja": "草抜き：通知中",
+  "ctx": "manual"
+ },
+ "nu_notif_arrived": {
+  "ja": "通知が届きました",
+  "ctx": "manual"
+ },
+ "nu_notif_unsupported": {
+  "ja": "この端末・ブラウザでは通知を受け取れません。iPhone・iPad では、ホーム画面に追加したアプリから開いてください。",
+  "ctx": "manual"
+ },
+ "nu_552d9347e5": {
+  "ja": "エディタを開く",
+  "ctx": "manual"
+ },
+ "nu_b0d1e083c8": {
+  "ja": "「エディタを開く」をおすと、ツールの画面が開きます。",
+  "ctx": "manual"
+ },
+ "nu_f2e6f6bc54": {
+  "ja": "読みこむと、ファイルに入っている記録で上書きします（ファイルに無い記録は残ります）。今までのホームの「バックアップ・端末移行」や、ペットページで作ったバックアップも読みこめます。",
+  "ctx": "manual"
+ },
+ "nu_6fa31efbfe": {
+  "ja": "この日の天気は、まだ準備中です。",
+  "ctx": "manual"
+ },
+ "nu_166a6bbad2": {
+  "ja": "マイデザイン用のドット絵を作成できるツールです。",
+  "ctx": "manual"
+ },
+ "nu_eb11d46688": {
+  "ja": "ドット絵エディタ",
+  "ctx": "manual"
+ },
+ "nu_8e18cf39e8": {
+  "ja": "画像の読み込み・ドット変換・3Dプレビューなど、実際のツールは別画面の専用エディタです。",
+  "ctx": "manual"
+ },
+ "nu_7ec4a4a794": {
+  "ja": "マイデザイン用のドット絵を作れるツールのしょうかいです。",
+  "ctx": "manual"
+ },
+ "nu_2b0e66c982": {
+  "ja": "コピーできませんでした。コードを長おしして選んでください",
+  "ctx": "manual"
+ },
+ "nu_a2hs_and1": {
+  "ja": "右上の <span class=\"a2-key\">⋮</span> をおします",
+  "ctx": "manual"
+ },
+ "nu_a2hs_and2": {
+  "ja": "「ホーム画面に追加」か「アプリをインストール」をえらびます",
+  "ctx": "manual"
+ },
+ "nu_a2hs_and3": {
+  "ja": "「追加」か「インストール」をおします",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ios1": {
+  "ja": "画面の下（または上）にある <span class=\"a2-key\">{icon}共有</span> をおします",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ios1h": {
+  "ja": "見つからないときは、右下の「…」をおしてから「共有」をえらびます",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ios2": {
+  "ja": "「ホーム画面に追加」をえらびます",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ios2h": {
+  "ja": "見つからないときは、下へずらすか「もっと見る」をおします",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ios3": {
+  "ja": "右上の「追加」をおします",
+  "ctx": "manual"
+ },
+ "nu_a2hs_title": {
+  "ja": "ホーム画面に追加して使うのがおすすめです",
+  "ctx": "manual"
+ },
+ "nu_a2hs_lead": {
+  "ja": "アプリのように、ホーム画面からすぐに開けます。画面も広く使えます。iPhone では、収穫の通知もホーム画面から開いたときだけ届きます。",
+  "ctx": "manual"
+ },
+ "nu_a2hs_install": {
+  "ja": "ホーム画面に追加する",
+  "ctx": "manual"
+ },
+ "nu_a2hs_note": {
+  "ja": "ホーム画面から開いたときと、ブラウザで開いたときでは、記録が別々になることがあります。今の記録は「記録とバックアップ」で書き出して、ホーム画面のアプリで読みこむと引き継げます。",
+  "ctx": "manual"
+ },
+ "nu_a2hs_later": {
+  "ja": "あとで",
+  "ctx": "manual"
+ },
+ "nu_a2hs_ok": {
+  "ja": "わかった",
+  "ctx": "manual"
+ },
+ "nu_a2hs_sec": {
+  "ja": "ホーム画面に追加",
+  "ctx": "manual"
+ },
+ "nu_a2hs_secp": {
+  "ja": "ホーム画面に追加すると、アプリのようにすぐに開けます。iPhone では、収穫の通知もホーム画面から開いたときだけ届きます。",
+  "ctx": "manual"
+ },
+ "nu_a2hs_how": {
+  "ja": "追加のしかたを見る",
+  "ctx": "manual"
+ },
+ "nu_wx_soon": {
+  "ja": "まもなく天気がかわります（{a} → {b}）",
+  "ctx": "manual"
+ },
+ "nu_wx_clock_h": {
+  "ja": "時計の色",
+  "ctx": "manual"
+ },
+ "nu_wx_clock_b": {
+  "ja": "時計の色がかわっているときは、次の1時間で天気がかわります（毎時59分のあいだだけ。1時間ごとの天気で見ています）。",
+  "ctx": "manual"
+ },
+ "nu_qaform_title": {
+  "ja": "質問・要望・不具合の連絡はこちら",
+  "ctx": "manual"
+ },
+ "nu_qaform_note": {
+  "ja": "ここにない質問や、要望、まちがい・不具合の連絡は、お問い合わせフォーム（<span class=\\\"nw\\\">Google フォーム</span>）から送れます。いただいたお問い合わせは、名前や連絡先をのせずに、ここで答えることがあります。",
+  "ctx": "manual"
+ },
+ "nu_food_search": {
+  "ja": "料理名・材料で検索",
+  "ctx": "manual"
+ }
+}

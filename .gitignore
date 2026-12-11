@@ -1,1 +1,5 @@
 .claude/
+
+# 新しい画面のファイルを小さくする道具（new-ui/build で npm install）
+new-ui/build/node_modules/
+new-ui/build/out/
