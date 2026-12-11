@@ -65,7 +65,8 @@ function LOC(l){ return l ? TD("ja.location", l, l) : ""; }
 function nameHit(o, q){ if(!q) return true; q = String(q).toLowerCase(); return String(o.name || "").toLowerCase().indexOf(q) !== -1 || String(NM(o)).toLowerCase().indexOf(q) !== -1; }
 // 天気名（本サイト js/weather-master.js の i18nKey と同じキー＝locales の weather_*）
 var WEATHER_KEY = {"晴れ":"weather_sunny","雨":"weather_rain","くもり":"weather_cloudy","小雨":"weather_light_rain","大雨":"weather_heavy_rain","豪雨":"weather_storm","天気雨":"weather_sun_shower","月雨":"weather_moon_rain","虹":"weather_rainbow","月虹":"weather_moon_rainbow","流星雨":"weather_meteor","流星雨1":"weather_meteor","流星雨2":"weather_meteor","流星雨3":"weather_meteor","オーロラ":"weather_aurora","オーロラ1":"weather_aurora","オーロラ2":"weather_aurora","オーロラ3":"weather_aurora","弱い雪":"weather_light_snow","大雪":"weather_heavy_snow","豪雪":"weather_blizzard","猛暑":"weather_heatwave","花吹雪":"weather_sakura_blizzard","雪":"weather_snow"};
-function W(n){ return WEATHER_KEY[n] ? T(WEATHER_KEY[n], n) : n; }
+// 天気の名前。データの無い日（天気が分からないとき）は「不明」（今のサイトと同じ）
+function W(n){ if(!n) return T("weather_unknown", "不明"); return WEATHER_KEY[n] ? T(WEATHER_KEY[n], n) : n; }
 // 魚影の大きさ（図鑑のカードの左下）
 function SHADOW(v){ return v === "小" ? T("nu_shadow_s", "小") : v === "中" ? T("nu_shadow_m", "中") : v === "大" ? T("nu_shadow_l", "大") : v === "金" ? T("nu_shadow_gold", "金") : v === "青" ? T("nu_shadow_blue", "青") : v; }
 // 日本語そのものをキーにして訳す（今日やること・定時クエストなど、日本語の名前を処理にも使っているデータの表示用）
@@ -587,8 +588,11 @@ function catalogIsNow(catKey, item, cat, zone){
   return weatherMatch && timeMatch;
 }
 var NOW_CATEGORIES = ["fish","bug","bird","sand","snow","shell","kabotya"];
+// 出現の判定に使う天気の分類。天気が分からないとき（データの無い日）は「不明」のままにして、
+// 天気が決まっている生き物を「今出る」にしない（今のサイト js/main.js と同じ）
+function weatherCatForCheck(weatherName){ return weatherName ? (WEATHER_DEX_CATEGORY[weatherName] || "晴れ") : "不明"; }
 function nowAppearingAll(weatherName, zone, catFilter){
-  var cat = WEATHER_DEX_CATEGORY[weatherName] || "晴れ";
+  var cat = weatherCatForCheck(weatherName);
   var keys = catFilter ? [catFilter] : NOW_CATEGORIES;
   var results = [];
   keys.forEach(function(k){
@@ -843,7 +847,7 @@ function nowModeMatch(k, item, cat, zone){
   return false;
 }
 function nowFilteredList(weatherName, zone){
-  var cat = WEATHER_DEX_CATEGORY[weatherName] || "晴れ";
+  var cat = weatherCatForCheck(weatherName);
   var keys = nowFilters.cat ? [nowFilters.cat] : NOW_CATEGORIES;
   var order = {}; NOW_CATEGORIES.forEach(function(k, i){ order[k] = i; });
   var b = nowLevelBounds(), lvMin = nowFilters.lvMin || b[0], lvMax = nowFilters.lvMax || b[1];
@@ -1955,14 +1959,13 @@ function renderTasksBody(){
 }
 
 /* ---------- 実データ（js/data-weather.js・js/data-daily-spots.js から転記） ----------
-   天気は2026-09-01〜2026-12-31の収集済み分のみ実データ。範囲外の日付は従来の疑似データにフォールバックする。
+   天気は js/data-weather.js の収集済みの日だけ（データの無い日は天気を出さない）。
    蛍石・オークの木は50日周期の実データで、過去・未来どの日付でも正しく算出できる */
 var REAL_WEATHER_DATA = (HD && HD.weather) || {};
 var REAL_DAILY_SPOTS = (HD && HD.dailySpots) || {};
 
 /* ---------- 月間カレンダー ---------- */
-// 試作のため、裏付けとなる実データは持たず日付から決定的に生成した疑似データを使う
-// （同じ日付なら常に同じ内容になるが、実際の出現地・天気とは一致しない）
+// 天気・蛍石・オークの木は実データ（天気のデータが無い日は「準備中」）
 var calViewYear, calViewMonth; // calViewMonth: 0-11
 (function initCalendarState(){
   var jp = jstNowParts();
@@ -1970,10 +1973,8 @@ var calViewYear, calViewMonth; // calViewMonth: 0-11
   calViewMonth = jp.m;
 })();
 var WEEKDAY_LABELS_JA = ["日","月","火","水","木","金","土"];
-var WINDOW_WEATHER_POOL_JA = ["晴れ","雨","くもり","小雨","虹"]; // 実データが無い日だけのフォールバック用
-var SPECIAL_POOL_JA = ["弱い雪","流星雨","月虹","月雨"];
 var WINDOW_KEYS = ["00-06","06-12","12-18","18-24"];
-var WINDOW_REP_HOUR = [3, 9, 15, 21]; // 実データが無い日の4コマ表示は、1時間ごとフォールバックの代表時刻を使う
+var WINDOW_REP_HOUR = [3, 9, 15, 21]; // 6時間ごとの天気のアイコンを、昼・夜どちらの絵にするかを決める代表の時刻
 var COMMON_WEATHER_JA = { "晴れ":1, "雨":1, "くもり":1, "小雨":1 };
 // 天気名→アイコン（実際にサイトで使っているアイコン画像のクラス名）。専用アイコンが無いものは絵文字にフォールバックする
 // ゲーム内では小雨・大雨・天気雨・月雨なども区別せず、すべて「雨」の1種類のアイコンで表示される。
@@ -1986,7 +1987,6 @@ var WEATHER_EMOJI_FALLBACK = {
   "弱い雪":"❄️", "大雪":"❄️", "豪雪":"❄️", "猛暑":"🔥", "花吹雪":"🌸"
 };
 
-function seededRand(seed){ var x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); }
 function dateKeyOf(y, m, d){ return y + "-" + String(m + 1).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
 function daysBetweenDates(a, b){ return Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000); }
 
@@ -2004,40 +2004,27 @@ function realSpotLabelShort(key, dateKey){
   var label = realSpotLabel(key, dateKey);
   return SPOT_LABEL_ABBR[label] || label;
 }
-// 実データは2026-09-01〜2027-12-31（js/data-weather.js）。2028年以降はとりあえず
-// 2027年の同じ月日のデータを繰り返し使う（年だけ2027に読み替えて実データを引く）
-function realWeatherKey(y, m, d){ return dateKeyOf(y > 2027 ? 2027 : y, m, d); }
+// 天気は js/data-weather.js の実データだけを使う（2026-09-01〜2027-12-31）。
+// データの無い日は天気を作らず null（画面では「不明」・カレンダーでは「準備中」）。今のサイトと同じ
+function realWeatherKey(y, m, d){ return dateKeyOf(y, m, d); }
 function isRealWeatherDay(y, m, d){ return !!REAL_WEATHER_DATA[realWeatherKey(y, m, d)]; }
 
-function daySpecialFallback(y, m, d){
-  var r = seededRand((y * 53 + m * 17 + d) * 0.37);
-  if(r < 0.14) return SPECIAL_POOL_JA[Math.floor(seededRand((y * 53 + m * 17 + d) * 2.6) * SPECIAL_POOL_JA.length)];
-  return null;
-}
-// 1時間ごとの天気名（日本語の生データ名）。js/data-weather.jsの実データ（2026-09-01〜2027-12-31、
-// 2028年以降は同じ月日の2027年分を繰り返し使用）があればそれを使い、収集範囲外の日付だけ
-// 日付から決定的に生成した疑似データにフォールバックする
+// 1時間ごとの天気名（日本語の生データ名）。データが無いときは null
 function dayHourWeatherName(y, m, d, hour){
   var real = REAL_WEATHER_DATA[realWeatherKey(y, m, d)];
-  if(real && real.hourly){
-    var hh = String(hour).padStart(2,"0");
-    if(real.hourly[hh]) return real.hourly[hh];
-  }
-  var special = daySpecialFallback(y, m, d);
-  if(special && hour >= 18) return special;
-  var r = seededRand((y * 911 + m * 37 + d * 7 + hour) * 0.754);
-  return WINDOW_WEATHER_POOL_JA[Math.floor(r * WINDOW_WEATHER_POOL_JA.length)];
+  return (real && real.hourly && real.hourly[String(hour).padStart(2,"0")]) || null;
 }
+// 6時間ごとの天気名。データが無いときは null
 function dayWindowWeatherName(y, m, d, w){
   var real = REAL_WEATHER_DATA[realWeatherKey(y, m, d)];
-  if(real && real.windows && real.windows[WINDOW_KEYS[w]]) return real.windows[WINDOW_KEYS[w]];
-  return dayHourWeatherName(y, m, d, WINDOW_REP_HOUR[w]);
+  return (real && real.windows && real.windows[WINDOW_KEYS[w]]) || null;
 }
 // 天気名→アイコンHTML（本サイト js/weather-master.js の weatherIconHTML と同じ仕様）。
 // size は「絵文字として見えるサイズ」。アイコンは箱を WEATHER_ICON_IMG_SCALE 倍にして描き、
 // 絵柄の見え方の大きさは各アイコンのCSS（背景サイズ）で雨アイコン基準にそろえている。
 // 「晴れ」は夜間(18時〜6時)だけ夜用アイコンに差し替える
 function weatherIconHTMLByName(name, size, hour){
+  if(!name) return "";   // 天気が分からないとき（データの無い日）はアイコンを出さない
   var key = WEATHER_ICON_CLASS[name];
   if(name === "晴れ" && hour != null && (hour < 6 || hour >= 18)) key = "weatherSunNight";
   if(key){
@@ -2980,7 +2967,7 @@ function createMapView(host, opts){
     var jp = jstNowParts(), h = jp.h;
     var win = h < 6 ? 0 : h < 12 ? 1 : h < 18 ? 2 : 3;
     var name = dayWindowWeatherName(jp.y, jp.m, jp.d, win);
-    return { zone: ZONE_BY_WINDOW[win], weather: WEATHER_DEX_CATEGORY[name] || name, cat: WEATHER_DEX_CATEGORY[name] || "晴れ" };
+    return { zone: ZONE_BY_WINDOW[win], weather: name ? (WEATHER_DEX_CATEGORY[name] || name) : W(null), cat: weatherCatForCheck(name) };
   }
 
   function renderDetailModal(catLabel, name, groups, onZoom){
