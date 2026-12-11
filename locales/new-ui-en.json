@@ -682,5 +682,8 @@
  "nu_a2hs_ok": "Got it",
  "nu_a2hs_sec": "Add to Home Screen",
  "nu_a2hs_secp": "Add the site to your Home Screen to open it right away like an app. On iPhone, harvest notifications only arrive when you open it from the Home Screen.",
- "nu_a2hs_how": "See how to add it"
+ "nu_a2hs_how": "See how to add it",
+ "nu_wx_soon": "The weather changes soon ({a} → {b})",
+ "nu_wx_clock_h": "Clock color",
+ "nu_wx_clock_b": "When the clock changes color, the weather will change in the next hour (only during minute 59 of each hour, based on the hourly weather)."
 }
