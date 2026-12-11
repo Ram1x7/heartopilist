@@ -93,7 +93,9 @@
     homeProgKind: UI_PREFIX + "homeProgKind",    // ホームの記録の進み具合のタブ "comp" | "auth"
     navSlots: UI_PREFIX + "navSlots",            // 下のナビの並び
     bugTimerOpen: UI_PREFIX + "bugTimerOpen",    // 虫タイマーを大きく開いているか "1" | "0"
-    gaOff: UI_PREFIX + "gaOff"                   // アクセス解析を止めているか "1"
+    gaOff: UI_PREFIX + "gaOff",                  // アクセス解析を止めているか "1"
+    a2hs: UI_PREFIX + "a2hs",                    // 「ホーム画面に追加」の案内で「わかった」をおしたか true
+    a2hsLater: UI_PREFIX + "a2hsLater"           // 「ホーム画面に追加」の案内で「あとで」をおした時刻（7日たったらまた出す）
   };
 
   // ── 図鑑の記録（★5＝comp、認証マスター＝auth） ──

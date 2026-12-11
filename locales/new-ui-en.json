@@ -665,5 +665,22 @@
  "nu_eb11d46688": "Pixel art editor",
  "nu_8e18cf39e8": "Image import, pixel conversion and 3D preview live in a separate editor.",
  "nu_7ec4a4a794": "An introduction to the tool for making pixel art for My Designs.",
- "nu_2b0e66c982": "Couldn't copy. Press and hold the code to select it."
+ "nu_2b0e66c982": "Couldn't copy. Press and hold the code to select it.",
+ "nu_a2hs_and1": "Tap <span class=\"a2-key\">⋮</span> at the top right",
+ "nu_a2hs_and2": "Choose “Add to Home screen” or “Install app”",
+ "nu_a2hs_and3": "Tap “Add” or “Install”",
+ "nu_a2hs_ios1": "Tap <span class=\"a2-key\">{icon}Share</span> at the bottom (or top) of the screen",
+ "nu_a2hs_ios1h": "If you can't find it, tap “…” at the bottom right, then choose “Share”",
+ "nu_a2hs_ios2": "Choose “Add to Home Screen”",
+ "nu_a2hs_ios2h": "If you can't find it, scroll down or tap “More”",
+ "nu_a2hs_ios3": "Tap “Add” at the top right",
+ "nu_a2hs_title": "We recommend adding this site to your Home Screen",
+ "nu_a2hs_lead": "Open it right from your Home Screen like an app, with more room on screen. On iPhone, harvest notifications only arrive when you open the site from the Home Screen.",
+ "nu_a2hs_install": "Add to Home Screen",
+ "nu_a2hs_note": "Your records may be kept separately when you open the site from the Home Screen and from the browser. Export your current records in “Records & backup” and import them in the Home Screen app to carry them over.",
+ "nu_a2hs_later": "Later",
+ "nu_a2hs_ok": "Got it",
+ "nu_a2hs_sec": "Add to Home Screen",
+ "nu_a2hs_secp": "Add the site to your Home Screen to open it right away like an app. On iPhone, harvest notifications only arrive when you open it from the Home Screen.",
+ "nu_a2hs_how": "See how to add it"
 }
