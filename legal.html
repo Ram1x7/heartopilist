@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="はとぴ図鑑">
 <link rel="icon" type="image/png" href="./images/favicon.png?v=2">
@@ -13,143 +13,126 @@
 <meta name="description" content="はとぴ図鑑のプライバシーポリシーと、使用しているオープンソースソフトウェアのライセンス表記。">
 <meta name="robots" content="noindex">
 
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/style.css?v=42">
-<link rel="stylesheet" href="./css/design-system.css?v=5">
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-92DMJB0KET"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-92DMJB0KET');
-</script>
-
-<style>
-*{ box-sizing:border-box; margin:0; padding:0; }
-body{ min-height:100vh; }
-
-.legal-back-link{
-  display:inline-block;
-  margin:10px 0 0;
-  font-size:12px;
-  color:var(--indigo);
-  text-decoration:none;
-}
-body.dark .legal-back-link{ color:var(--dark-accent); }
-
-.legal-section{
-  font-size:13px;
-  line-height:1.7;
-  padding:10px;
-}
-.legal-section h2{
-  font-family:'Shippori Mincho', serif;
-  font-size:17px;
-  color:var(--indigo);
-  letter-spacing:0.08em;
-  margin-top:26px;
-  margin-bottom:8px;
-}
-body.dark .legal-section h2{ color:var(--dark-accent); }
-.legal-section h2:first-of-type{ margin-top:10px; }
-.legal-section ul{ margin:0 0 10px 18px; padding:0; }
-.legal-section li{ margin-bottom:4px; }
-</style>
+<!-- 新しい画面（new-ui/build/make_site.py が作る。直すときは new-ui/prototype.html を直して作りなおす） -->
+<meta name="hatopi-urls" content="real">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./new-ui/css/app.css?v=27c7511e">
 </head>
 <body>
+<a class="skip" href="#page" data-t="nu_skip">本文へ移動</a>
 
-<div class="title-bar">
-  <h1 data-i18n="site_title">はとぴ図鑑</h1>
-  <div class="title-buttons">
-    <button id="darkToggle" aria-label="toggle dark mode"></button>
+<header class="top">
+  <a class="brand" href="#home">
+    <span class="brand-badge" aria-hidden="true">
+      <img id="brandBadgeImg" alt="" src="">
+    </span>
+    <span class="brand-text">
+      <span class="brand-ja">はとぴ図鑑</span>
+      <span class="brand-en">HATOPI DEX</span>
+    </span>
+  </a>
+  <nav class="gnav" id="gnav" role="navigation" aria-label="メインナビ" data-t-aria="nu_1692147c25"></nav>
+  <select class="lang-sel" id="langSel" aria-label="Language / 言語"></select>
+  <button class="tbtn" id="themeBtn" aria-label="ライト・ダークモード切り替え" data-t-aria="nu_6663c59bb9">🌙</button>
+</header>
+
+<div id="page"></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-brand"><b>はとぴ図鑑</b><span>Hatopi Dex</span></p>
+    <nav class="foot-links" aria-label="サイトについて" data-t-aria="nu_de158c2eea"><a href="#faq" data-t="nu_05ed884658">よくある質問</a><a href="#record" data-t="nu_01bee81044">記録とバックアップ</a><a href="#privacy" data-t="nu_6bc76e56df">プライバシーポリシー</a><a href="#terms" data-t="nu_00b232d635">利用規約・免責事項</a><a href="#contact" data-t="nu_44ff6d3faa">お問い合わせ</a></nav>
+    <p class="legal" data-t="nu_477519a12b">このサイトは、『Heartopia（ハートピアスローライフ）』のファンが作った非公式のサイトです。ゲームの運営会社とは関係ありません。のっている内容は、変わることがあります。</p>
+    <section class="rights" aria-labelledby="rights-h"><h2 id="rights-h" data-t="nu_260e1da1dc">権利表記</h2>
+      <dl><div><dt data-t="nu_774a8af706">ゲームの中の画像・名前など</dt><dd data-t="nu_cd965399ef">著作権・商標権はXD（XD Entertainment）にあります。</dd></div></dl>
+    </section>
+    <p class="legal" data-t="nu_e5dec4de02">記録は、使っているスマホやパソコンのブラウザにだけ保存され、ほかの場所には送られません。</p>
   </div>
-</div>
+</footer>
 
-<a class="legal-back-link" href="./index.html" data-i18n="legal_back_link">← 図鑑に戻る</a>
+<nav class="tabbar" id="tabbar" aria-label="下部タブ" data-t-aria="nu_026c3d5bd3"></nav>
+<div id="scrim"></div>
+<div class="cmodal" id="catModal" hidden role="dialog" aria-modal="true" aria-label="詳細" data-t-aria="nu_12d470debc"><div class="cmodal-box" id="catModalBox"></div></div>
 
-<div class="legal-section">
+<aside class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-label="絞り込み" data-t-aria="nu_3a9a6e7fba">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 data-t="nu_3a9a6e7fba">絞り込み</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="filterBody"></div>
+  <div class="sheet-foot">
+    <button class="btn" id="filterReset" data-t="nu_97b0a1c0a9">リセット</button>
+    <button class="btn solid" id="filterApply" data-t="nu_03752ddfc4">8件を表示</button>
+  </div>
+</aside>
 
-<h2 data-i18n="privacy_title">プライバシーポリシー</h2>
-<p data-i18n="privacy_body">
-本サイトのほとんどのデータはブラウザ内（LocalStorage）のみで管理され、外部に送信されることはありません。ただし、以下の場合に限り外部へのデータ送信が発生します。
-</p>
-<ul>
-<li data-i18n="privacy_item_ga">アクセス解析のため、Google Analyticsを使用しています。</li>
-<li data-i18n="privacy_item_notif">庭ページの収穫・草抜き通知機能を有効にした場合、通知を送るためFCM（Firebase Cloud Messaging）トークン・作物名・通知時刻を本サイトのサーバー（Firebase／Google Cloud）に送信します。</li>
-<li data-i18n="privacy_item_external">フォント表示のためGoogle Fontsから、動画再生のためYouTubeから、それぞれ外部リソースを読み込みます。</li>
-</ul>
+<aside class="sheet" id="nowFilterSheet" role="dialog" aria-modal="true" aria-label="絞り込み" data-t-aria="nu_3a9a6e7fba">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 data-t="nu_3a9a6e7fba">絞り込み</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="nowFilterBody"></div>
+  <div class="sheet-foot">
+    <button class="btn" id="nowFilterReset" data-t="nu_97b0a1c0a9">リセット</button>
+    <button class="btn solid" id="nowFilterApply" data-t="nu_e3c50e2fd9">0件を表示</button>
+  </div>
+</aside>
 
-<h2 data-i18n="licenses_title">使用ライブラリ・ライセンス</h2>
-<p data-i18n="licenses_body">
-本サイトでは、以下のオープンソースソフトウェアを使用しています。
-</p>
-<ul>
-<li>three.js — MIT License — Copyright © 2010-2023 Three.js Authors</li>
-<li>qrcode-generator — MIT License — Copyright (c) 2009 Kazuhiko Arase</li>
-<li>lz-string — MIT License — Copyright (c) 2013 pieroxy</li>
-<li>Noto Serif JP — SIL Open Font License 1.1 — Copyright 2014-2021 Adobe, Copyright 2014-2021 Google Inc.</li>
-</ul>
+<aside class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="詳細" data-t-aria="nu_12d470debc">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 id="detailHeadLabel" data-t="nu_f15ea9553a">生物の詳細</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="detailBody"></div>
+</aside>
 
-</div>
+<aside class="sheet" id="helpSheet" role="dialog" aria-modal="true" aria-label="このページの見かた" data-t-aria="nu_6ad766a4f9">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 id="helpHead" data-t="nu_6ad766a4f9">このページの見かた</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="helpBody"></div>
+</aside>
 
-<p id="disclaimer" style="font-size:10px; opacity:0.5; text-align:center; margin-top:20px; padding:0 10px;">
-</p>
+<aside class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="もっと" data-t-aria="nu_2aaee3bd06">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 data-t="nu_2aaee3bd06">もっと</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="moreBody"></div>
+</aside>
 
-<script src="js/i18n.js"></script>
-<script src="js/icons.js"></script>
-<script>
+<aside class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-label="今日の情報" data-t-aria="nu_fbf4a91758">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head"><h2 id="infoHeadLabel" data-t="nu_fbf4a91758">今日の情報</h2><button class="sheet-close" data-close-sheet aria-label="閉じる" data-t-aria="nu_3da5c18551">✕</button></div>
+  <div class="sheet-body" id="infoBody"></div>
+</aside>
 
-// ダークモード
-const darkToggle = document.getElementById("darkToggle");
-const savedDark = localStorage.getItem("darkMode");
-if(savedDark === "true"){
-  document.body.classList.add("dark");
-}else if(savedDark === null){
-  if(window.matchMedia("(prefers-color-scheme: dark)").matches){
-    document.body.classList.add("dark");
-  }
-}
-document.documentElement.classList.toggle("dark", document.body.classList.contains("dark"));
+<div id="toast" role="status"></div>
 
-if(document.body.classList.contains("dark")) forceRepaint();
-
-function updateDarkBtn(){
-  darkToggle.innerHTML =
-    document.body.classList.contains("dark") ? icon("sun") : icon("moon");
-}
-updateDarkBtn();
-darkToggle.onclick = ()=>{
-  document.body.classList.toggle("dark");
-  document.documentElement.classList.toggle("dark", document.body.classList.contains("dark"));
-  localStorage.setItem("darkMode", document.body.classList.contains("dark"));
-  updateDarkBtn();
-  forceRepaint();
-};
-
-function forceRepaint(){
-  document.body.style.display = "none";
-  document.body.offsetHeight;
-  document.body.style.display = "";
-}
-
-function T(key, fallback, vars){
-  if(window.i18n && typeof window.i18n.isReady === "function" && window.i18n.isReady()){
-    return window.i18n.t(key, vars, fallback);
-  }
-  return fallback;
-}
-
-document.getElementById("disclaimer").textContent =
-  T("disclaimer","※本ツールは個人が制作した非公式のものです。ゲーム公式とは一切関係ありません。");
-
-document.addEventListener("langchange", ()=>{
-  document.getElementById("disclaimer").textContent =
-    T("disclaimer","※本ツールは個人が制作した非公式のものです。ゲーム公式とは一切関係ありません。");
-});
-
-</script>
-<script src="js/sw-register.js"></script>
+<script src="./js/data-achievements.js"></script>
+<script src="./js/data-birds.js"></script>
+<script src="./js/data-bugs.js"></script>
+<script src="./js/data-cats.js"></script>
+<script src="./js/data-codes.js"></script>
+<script src="./js/data-crops.js"></script>
+<script src="./js/data-daily-spots.js"></script>
+<script src="./js/data-daily-tasks.js"></script>
+<script src="./js/data-dogs.js"></script>
+<script src="./js/data-events.js"></script>
+<script src="./js/data-faq.js"></script>
+<script src="./js/data-fish.js"></script>
+<script src="./js/data-flowers.js"></script>
+<script src="./js/data-foods.js"></script>
+<script src="./js/data-kabotya.js"></script>
+<script src="./js/data-map-areas.js"></script>
+<script src="./js/data-map-locations.js"></script>
+<script src="./js/data-map.js"></script>
+<script src="./js/data-materials.js"></script>
+<script src="./js/data-order-trend.js"></script>
+<script src="./js/data-sand.js"></script>
+<script src="./js/data-shell.js"></script>
+<script src="./js/data-shop.js"></script>
+<script src="./js/data-snow.js"></script>
+<script src="./js/data-updates.js"></script>
+<script src="./js/data-videos.js"></script>
+<script src="./js/data-weather.js"></script>
+<script src="./js/data-weekly-tasks.js"></script>
+<script src="./js/data-order-trend-apk.js?v=11"></script>
+<script src="./js/data-order-trend-reviewed.js?v=9"></script>
+<script src="./js/hatopi-store.js?v=1902882f"></script>
+<script src="./new-ui/js/hatopi-data.js?v=fdfdb00b"></script>
+<script src="./new-ui/js/hatopi-cutouts.js?v=8f89c1f5"></script>
+<script src="./new-ui/js/app.js?v=a514feab"></script>
 </body>
 </html>

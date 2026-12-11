@@ -25,7 +25,7 @@ try {
 }
 
 // キャッシュ名（更新時はバージョンを上げる）
-const CACHE_NAME = "hatopi-v2.636.0";
+const CACHE_NAME = "hatopi-v2.637.0";
 
 // キャッシュするファイル一覧
 const CACHE_FILES = [
@@ -145,6 +145,18 @@ const CACHE_FILES = [
   "./locales/zh-CN.json?v=91",
   "./locales/zh-TW.json?v=91",
   "./manifest.json",
+  // >>> 新UI（new-ui/build/make_site.py が書く）
+  "./new-ui/css/app.css?v=27c7511e",
+  "./js/hatopi-store.js?v=1902882f",
+  "./new-ui/js/hatopi-data.js?v=fdfdb00b",
+  "./new-ui/js/hatopi-cutouts.js?v=8f89c1f5",
+  "./new-ui/js/app.js?v=a514feab",
+  "./locales/new-ui-en.json?v=b4cce3d4",
+  "./locales/new-ui-zh-CN.json?v=b4cce3d4",
+  "./locales/new-ui-zh-TW.json?v=b4cce3d4",
+  "./locales/new-ui-ko.json?v=b4cce3d4",
+  "./locales/new-ui-th.json?v=b4cce3d4",
+  // <<< 新UI
 ];
 
 // インストール時：キャッシュを作成

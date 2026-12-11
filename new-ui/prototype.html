@@ -904,7 +904,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
 
 [hidden]{ display:none !important; }
 .badge-note{ text-align:center; font-size:12px; color:var(--ink2); padding:14px 0 0; }
-.proto-flag{ position:fixed; top:calc(8px + env(safe-area-inset-top,0px)); left:50%; translate:-50% 0; z-index:70; background:var(--acc2); color:var(--acc2-ink); font-size:9.5px; font-weight:700; padding:4px 10px; border-radius:999px; pointer-events:none; max-width:calc(100vw - 16px); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/*PROTO>*/.proto-flag{ position:fixed; top:calc(8px + env(safe-area-inset-top,0px)); left:50%; translate:-50% 0; z-index:70; background:var(--acc2); color:var(--acc2-ink); font-size:9.5px; font-weight:700; padding:4px 10px; border-radius:999px; pointer-events:none; max-width:calc(100vw - 16px); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }/*<PROTO*/
 
 /* ===== 記録1種のみ：縦型レックボタン（ペット等） ===== */
 .card.row{ flex-direction:row; align-items:center; }
@@ -1051,6 +1051,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
 .cal-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
 .cal-nav .label{ font-weight:700; font-size:14px; font-family:'Quicksand','Zen Maru Gothic',sans-serif; }
 .cal-nav button{ width:28px; height:28px; border-radius:50%; border:1.5px solid var(--card-b); background:var(--paper2); color:var(--ink); font-size:15px; cursor:pointer; flex-shrink:0; }
+.cal-nav button:disabled{ opacity:.35; cursor:default; }
 .cal-weekrow{ display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:2px; }
 .cal-wd{ text-align:center; font-size:10px; font-weight:700; padding:2px 0; border-radius:6px; color:#fff; }
 .cal-wd.sun{ background:var(--acc2); }
@@ -1088,7 +1089,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
 </style>
 
 <a class="skip" href="#page" data-t="nu_skip">本文へ移動</a>
-<div class="proto-flag">試作 UI プレビュー（実データ・実サイトには一切影響しません）</div>
+<!--PROTO>--><div class="proto-flag">試作 UI プレビュー（実データ・実サイトには一切影響しません）</div><!--<PROTO-->
 
 <header class="top">
   <a class="brand" href="#home">
@@ -1169,7 +1170,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
 
 <div id="toast" role="status"></div>
 
-<script src="assets/catalog.js"></script>
+<!--PROTO>--><script src="assets/catalog.js"></script><!--<PROTO-->
 <script>
 /* 本サイトの js/hatopi-store.js と同じもの（試作ではページの中に入れている）。記録の保存名・形は本サイトと同じ */
 // js/hatopi-store.js
@@ -1487,12 +1488,34 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     storageKeys().forEach(function (k) { if (isBackupKey(k)) { var v = readRaw(k); if (v != null) data[k] = v; } });
     return { app: "hatopilist", version: 2, savedAt: new Date(now == null ? Date.now() : now).toISOString(), data: data };
   }
+  // バックアップファイルの形を調べる
+  //  "hatopilist"：新しい画面で書き出したもの { app: "hatopilist", version: 2, data: { [キー]: 文字列 } }
+  //  "pet"：ペットページの古い形 { version, pets: [...], data: { [pet_〜]: 値 } }
+  //  "site"：今までのホームの「バックアップ・端末移行」（js/data-sync.js）の形 { version: 1, exportedAt, data: { [キー]: JSON.parse した値 } }
+  function backupFormat(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    var hasData = obj.data && typeof obj.data === "object" && !Array.isArray(obj.data);
+    if (obj.app === "hatopilist" && hasData) return "hatopilist";
+    if (obj.version && Array.isArray(obj.pets) && hasData) return "pet";
+    if (obj.version === 1 && hasData) return "site";
+    return null;
+  }
   // 読み込み：はとぴ図鑑のキーだけを書きこむ。ファイルに無いキーは消さない（上書きだけ）
-  // ペットページの古いバックアップ形式 { version, pets, data: { [キー]: 値（オブジェクト） } } にも対応する
+  // ペットページの古い形と、今までのホームの「バックアップ・端末移行」の形にも対応する
   function importBackup(obj) {
-    if (!obj || typeof obj !== "object") return { ok: false, reason: "format", written: 0 };
+    var format = backupFormat(obj);
+    if (!format) return { ok: false, reason: "format", written: 0 };
     var written = 0, skipped = 0;
-    if (obj.app === "hatopilist" && obj.data && typeof obj.data === "object") {
+    if (format === "site") {
+      // js/data-sync.js の applyPendingImport と同じ書き方（文字列はそのまま、それ以外は JSON にもどす）
+      Object.keys(obj.data).forEach(function (k) {
+        var v = obj.data[k];
+        if (!isBackupKey(k) || v === undefined) { skipped++; return; }
+        if (writeRaw(k, typeof v === "string" ? v : JSON.stringify(v))) written++;
+      });
+      return { ok: true, written: written, skipped: skipped, legacySite: true };
+    }
+    if (format === "hatopilist") {
       Object.keys(obj.data).forEach(function (k) {
         var v = obj.data[k];
         if (!isBackupKey(k) || typeof v !== "string") { skipped++; return; }
@@ -1500,7 +1523,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
       });
       return { ok: true, written: written, skipped: skipped };
     }
-    if (obj.version && Array.isArray(obj.pets) && obj.data && typeof obj.data === "object") {
+    if (format === "pet") {
       if (writeJSON(KEYS.pets, obj.pets)) written++;
       Object.keys(obj.data).forEach(function (k) {
         if (k.indexOf("pet_") !== 0) { skipped++; return; }
@@ -1534,6 +1557,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     prefs: prefs,
     isBackupKey: isBackupKey,
     exportBackup: exportBackup,
+    backupFormat: backupFormat,
     importBackup: importBackup
   };
   root.HatopiStore = api;
@@ -2153,9 +2177,7 @@ function pinIcon2(){ return '<svg viewBox="0 0 24 24" fill="currentColor" style=
 function chevIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'; }
 function arrowIcon(dir){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="'+(dir==="up"?"M6 15l6-6 6 6":"M6 9l6 6 6-6")+'"/></svg>'; }
 
-/* 記録は実サイトと同名のキー構造（コンプ=checked／認証マスター=auth）にならい、
-   このプレビュー専用の名前空間に保存する（実サイトの checkedData/authData には触れない） */
-/* 試作で以前使っていた protoUiDemo_* の記録を、本サイトと同じ保存名へ一度だけ写す（試作ページの中だけの処理。古い記録は消さない） */
+/*PROTO>*//* 試作で以前使っていた protoUiDemo_* の記録を、本サイトと同じ保存名へ一度だけ写す（試作ページの中だけの処理。古い記録は消さない） */
 (function migrateProtoDemoKeys(){
   var FLAG = "hatopiUi_protoMigrated";
   try{ if(localStorage.getItem(FLAG)) return; }catch(e){ return; }
@@ -2185,8 +2207,9 @@ function arrowIcon(dir){ return '<svg viewBox="0 0 24 24" fill="none" stroke="cu
   var ga = old("gaOff"); if(ga) S.prefs.setUi("gaOff", true);
   try{ localStorage.setItem(FLAG, "1"); }catch(e){}
 })();
+/*<PROTO*/
 var records = {};
-/* 図鑑の記録（★5＝comp・認証＝auth）は、本サイトと同じ保存場所から読む（生き物＝id、料理・園芸＝名前がキー）。
+/* 図鑑の記録（★5＝comp・認証＝auth）は、本サイトと同じ保存場所から読む（どれも図鑑の id がキー。古い名前のキーは読むときに id へ移す）。
    画面の中では records[図鑑のid] = { comp, auth } の形で持つ */
 var RECORD_ITEM = {};
 Object.keys(CATALOG).forEach(function(cat){ (CATALOG[cat] || []).forEach(function(it){ RECORD_ITEM[it.id] = { cat: cat, item: it }; }); });
@@ -2607,10 +2630,19 @@ function loadBugTimerState(){
     var bt = S.bugTimer.load();
     bugTimerCount = bt.count;
     var saved = bt.active;
-    bugTimerActive = Array.isArray(saved) ? saved.filter(function(t){ return t && t.endAt > Date.now(); }) : [];
+    bugTimerActive = Array.isArray(saved) ? saved.filter(function(t){ return t && typeof t.endAt === "number" && t.endAt > Date.now(); }) : [];
     bugTimerOpen = S.prefs.ui("bugTimerOpen", false) === true;
   }catch(e){ bugTimerActive = []; }
 }
+/* ページを閉じている間に時間がすぎたタイマーは、保存している記録からも取り除く（今のサイトの js/bug-timer.js と同じ） */
+(function pruneBugTimer(){
+  try{
+    var saved = S.readJSON(S.KEYS.bugTimerActive, null);
+    if(!Array.isArray(saved)) return;   // 記録が無いとき・形がちがうときは何もしない（勝手に消さない）
+    var left = saved.filter(function(t){ return t && typeof t.endAt === "number" && t.endAt > Date.now(); });
+    if(left.length !== saved.length) S.writeJSON(S.KEYS.bugTimerActive, left);   // 捕まえた数（hatopiBugTimerCount）はそのまま
+  }catch(e){}
+})();
 function saveBugTimerState(){
   try{
     S.bugTimer.save(bugTimerCount, bugTimerActive);
@@ -3660,8 +3692,22 @@ function dayBadgeHTML(y, m, d){
   return '<span class="cal-badge">'+weatherIconHTMLByName(evening, 10, 20)+'</span>';
 }
 
+// カレンダーでめくれる月のはば：天気のデータがある最初の月〜最後の月（今月はいつでも見られる）。
+// 今のサイト（js/main.js）と同じく、データの無い月を延々とめくれないようにし、データの無い日の天気は作らない
+function calMonthRange(){
+  var ks = Object.keys(REAL_WEATHER_DATA).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+  var jp = jstNowParts(), now = jp.y * 12 + jp.m;
+  var lo = now, hi = now;
+  if(ks.length){
+    var f = ks[0].split("-").map(Number), l = ks[ks.length - 1].split("-").map(Number);
+    lo = Math.min(now, f[0] * 12 + f[1] - 1); hi = Math.max(now, l[0] * 12 + l[1] - 1);
+  }
+  return { lo: lo, hi: hi };
+}
 function renderCalendar(){
   var card = document.getElementById("calCard");
+  var range = calMonthRange(), cur = calViewYear * 12 + calViewMonth;
+  if(cur < range.lo || cur > range.hi){ cur = Math.min(range.hi, Math.max(range.lo, cur)); calViewYear = Math.floor(cur / 12); calViewMonth = cur % 12; }
   var y = calViewYear, m = calViewMonth;
   var first = new Date(y, m, 1);
   var startWeekday = first.getDay();
@@ -3687,9 +3733,10 @@ function renderCalendar(){
   var dayCells = cells.map(function(c){
     var isToday = !c.other && c.y === jpToday.y && c.m === jpToday.m && c.d === jpToday.d;
     var dk = dateKeyOf(c.y, c.m, c.d);
-    var hours = [0,1,2,3].map(function(w){ return dayWindowSummaryIconsHTML(c.y, c.m, c.d, w, 8); }).join("");
+    var hasWx = isRealWeatherDay(c.y, c.m, c.d);   // 天気のデータが無い日（前の月・次の月のはしなど）は天気を出さない
+    var hours = hasWx ? [0,1,2,3].map(function(w){ return dayWindowSummaryIconsHTML(c.y, c.m, c.d, w, 8); }).join("") : "";
     return '<button type="button" class="cal-day'+(isToday?" today":"")+(c.other?" other-month":"")+'" data-y="'+c.y+'" data-m="'+c.m+'" data-d="'+c.d+'">'
-      + '<div class="cal-day-num">'+c.d+(c.other?"":dayBadgeHTML(c.y,c.m,c.d))+(dayEventFlags(c.y,c.m,c.d).length?('<span class="cal-ev-dot" title="'+T("nu_3dc8ecc3c7",'イベントの開始・終了日')+'"></span>'):'')+'</div>'
+      + '<div class="cal-day-num">'+c.d+(c.other || !hasWx?"":dayBadgeHTML(c.y,c.m,c.d))+(dayEventFlags(c.y,c.m,c.d).length?('<span class="cal-ev-dot" title="'+T("nu_3dc8ecc3c7",'イベントの開始・終了日')+'"></span>'):'')+'</div>'
       + '<div class="cal-spots">'
       +   '<div class="cal-spot"><span class="wi wi-hotaruishi"></span><span>'+escHTML(SPOT(realSpotLabelShort("hotaru",dk)))+'</span></div>'
       +   '<div class="cal-spot"><span class="wi wi-oku"></span><span>'+escHTML(SPOT(realSpotLabelShort("oak",dk)))+'</span></div>'
@@ -3700,9 +3747,9 @@ function renderCalendar(){
 
   card.innerHTML =
     '<div class="cal-nav">'
-    +   ('<button type="button" id="calPrev" aria-label="'+T("nu_fad03053d0",'前の月')+'">‹</button>')
+    +   ('<button type="button" id="calPrev" aria-label="'+T("nu_fad03053d0",'前の月')+'"'+(cur <= range.lo ? ' disabled' : '')+'>‹</button>')
     +   '<span class="label">'+y+T("nu_a2f349d481",'年')+(m+1)+(T("nu_e445cbd336",'月')+'</span>')
-    +   ('<button type="button" id="calNext" aria-label="'+T("nu_f3f9ddd6d7",'次の月')+'">›</button>')
+    +   ('<button type="button" id="calNext" aria-label="'+T("nu_f3f9ddd6d7",'次の月')+'"'+(cur >= range.hi ? ' disabled' : '')+'>›</button>')
     + '</div>'
     + '<div class="cal-weekrow">'+weekHeader+'</div>'
     + '<div class="cal-grid">'+dayCells+'</div>'
@@ -3730,7 +3777,7 @@ function openDayDetail(y, m, d){
   var flags = dayEventFlags(y, m, d);
   var isReal = isRealWeatherDay(y, m, d);
   var hourRows = [];
-  for(var h = 0; h < 24; h++){
+  for(var h = 0; isReal && h < 24; h++){
     var name = dayHourWeatherName(y, m, d, h);
     hourRows.push('<div class="cal-detail-row">'+weatherIconHTMLByName(name, 20, h)+'<span>'+String(srvHour(h)).padStart(2,"0")+':00</span><span>'+W(name)+'</span></div>');
   }
@@ -3743,8 +3790,8 @@ function openDayDetail(y, m, d){
     +   ('<div class="cal-spot" style="gap:4px;"><span class="wi wi-hotaruishi" style="width:40px;height:40px;"></span><span style="font-size:12.5px;color:var(--ink);">'+T("nu_0ff88ce48d",'蛍石：'))+escHTML(SPOT(hotaru))+'</span></div>'
     +   ('<div class="cal-spot" style="gap:4px;"><span class="wi wi-oku" style="width:40px;height:40px;"></span><span style="font-size:12.5px;color:var(--ink);">'+T("nu_70df7340b4",'オーク：'))+escHTML(SPOT(oak))+'</span></div>'
     + '</div>'
-    + ('<p class="badge-note" style="margin:10px 0 0;">'+T("nu_ef8110e03d",'1時間ごとの天気'))+(isReal?T("nu_930a5591e6","（実データ）"):T("nu_880bceb9ce","（収集範囲外のため仮データ）"))+(serverOffset() === 9 ? '' : '<br>'+T("forecast_server_time_note", "時刻は選択中のサーバー時間で表示しています"))+'</p>'
-    + '<div class="hourly-scroll">'+hourRows.join("")+'</div>';
+    + ('<p class="badge-note" style="margin:10px 0 0;">'+T("nu_ef8110e03d",'1時間ごとの天気'))+(isReal?T("nu_930a5591e6","（実データ）"):"")+(serverOffset() === 9 ? '' : '<br>'+T("forecast_server_time_note", "時刻は選択中のサーバー時間で表示しています"))+'</p>'
+    + (isReal ? '<div class="hourly-scroll">'+hourRows.join("")+'</div>' : '<p class="badge-note" style="margin:6px 0 0;">'+T("nu_6fa31efbfe",'この日の天気は、まだ準備中です。')+'</p>');
   openSheet(document.getElementById("infoSheet"));
 }
 
@@ -4954,14 +5001,16 @@ function closeMapEmbed(){
   window.scrollTo(0, mapEmbedScrollY);
 }
 
-/* ---------- アート（紹介のみ） ---------- */
+/* ---------- アート（しょうかい。ツールは本サイトの art-create.html などの専用ページ） ---------- */
 function renderArt(){
+  // 本サイトでは同じサイトの art-create.html へ。試作（アーティファクト）では公開中の本サイトのページを別のタブで開く
+  var artHref = REAL_URLS ? "art-create.html" : "https://ram1x7.github.io/heartopilist/art-create.html";
   document.getElementById("page").innerHTML =
     phBand("Art Tools", T("nu_61d8b1d90e","アート作成ツール"), T("nu_64aa8070a5","マイデザイン用のドット絵や楽譜を作成できるツール群です。"))
     + '<div class="wrap"><div class="feature-card rv"><div class="ico">🎨</div>'
     +   ('<h2 style="margin-bottom:8px;">'+T("nu_fe0582ef62",'ドット絵エディタ・楽譜作成')+'</h2>')
-    +   ('<p style="color:var(--ink2);font-size:13.5px;max-width:48ch;margin:0 auto 16px;">'+T("nu_e1400e411e",'画像の読み込み・ドット変換・3Dプレビュー・楽譜入力など、実際のツールは別画面の専用エディタです。試作では紹介カードのみ表示しています。')+'</p>')
-    +   ('<button class="btn solid" style="display:inline-flex;width:auto;padding:0 24px;">'+T("nu_97fe64011c",'エディタを開く（試作では無効）')+'</button>')
+    +   ('<p style="color:var(--ink2);font-size:13.5px;max-width:48ch;margin:0 auto 16px;">'+T("nu_24a17cf0e9",'画像の読み込み・ドット変換・3Dプレビュー・楽譜入力など、実際のツールは別画面の専用エディタです。')+'</p>')
+    +   ('<a class="btn solid" href="'+artHref+'"'+(REAL_URLS ? '' : ' target="_blank" rel="noopener"')+' style="display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 24px;text-decoration:none;">'+T("nu_552d9347e5",'エディタを開く')+'</a>')
     + '</div></div>';
 }
 
@@ -5063,7 +5112,7 @@ var HELP = {
     [T("nu_b31551158f","現象を切り替え"),T("nu_88a37b015a","ピンクバブル・虹の日・流星雨のタブを切り替えられます。")],
     [T("nu_e3f90bdc4a","タップで動画再生"),T("nu_a9e3ef4ebb","日付をタップすると、その日の発生記録動画が展開表示されます。")]],
   art:[[T("nu_fec4c454dd","このページで分かること"),T("nu_cc228bb1b3","マイデザイン用のドット絵や、楽譜を作れるツールのしょうかいです。")],
-    [T("nu_ed2ee72b2e","使い方"),T("nu_01273cb831","カードから、それぞれのツールを開きます（試作では、しょうかいだけです）。")]],
+    [T("nu_ed2ee72b2e","使い方"),T("nu_b0d1e083c8","「エディタを開く」をおすと、ツールの画面が開きます。")]],
   updates:[[T("nu_fec4c454dd","このページで分かること"),T("nu_49ea3297a6","はとぴ図鑑のアップデートの記録です。新しいものから順にのせています。")]],
   record:[[T("nu_fec4c454dd","このページで分かること"),T("nu_f4eec096e7","図鑑や実績などを、それぞれどれだけ記録したかが見られます。")],
     [T("nu_581954119f","使い方"),T("nu_d2472b1df7","記録をファイルにして残したり、そのファイルから記録をもどしたりできます。")],
@@ -5260,7 +5309,7 @@ function renderContact(){
 }
 
 var downloadsCap = null;
-try{ if(window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(function(d){ downloadsCap = d; }).catch(function(){}); }catch(e){}
+/*PROTO>*/try{ if(window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(function(d){ downloadsCap = d; }).catch(function(){}); }catch(e){}/*<PROTO*/
 /* ---------- 記録とバックアップ（種類ごとの記録数と、はとぴ図鑑の記録の書き出し・読み込み。中身は HatopiStore.exportBackup / importBackup） ---------- */
 function renderRecord(){
   var achN = 0; try{ var ag = lsGet(S.KEYS.achievements, {}); achN = Object.keys(ag).filter(function(k){ return ag[k]; }).length; }catch(e){}
@@ -5278,11 +5327,11 @@ function renderRecord(){
   +   ('<p class="note">'+T("nu_ffd364a992",'図鑑で★（★5・コンプ）・メダル（認証マスター）を付けた数です。認証の無いものは、認証の数に入れていません。実績は、達成済みにした数が')+' ')+achN+(' '+T("nu_ec39ad8cea",'個です。')+'</p></article>')
   + ('<article class="doc"><h2 class="sec">'+T("nu_8f38c88202",'バックアップ')+'</h2><p>'+T("nu_cb5e087e3a",'図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。')+'</p>')
   +   ('<div class="bk-btns"><button type="button" class="btn solid" id="bkExp">'+T("nu_626b5ac4a2",'書き出す')+'</button><label class="btn">'+T("nu_0f631d75cb",'読み込む')+'<input type="file" id="bkImp" accept="application/json" hidden></label></div>')
-  +   ('<p class="note">'+T("nu_89692bd194",'読みこむと、ファイルに入っている記録で上書きします（ファイルに無い記録は残ります）。ペットページで作った古いバックアップも読みこめます。')+'</p></article></div>');
+  +   ('<p class="note">'+T("nu_f2e6f6bc54",'読みこむと、ファイルに入っている記録で上書きします（ファイルに無い記録は残ります）。今までのホームの「バックアップ・端末移行」や、ペットページで作ったバックアップも読みこめます。')+'</p></article></div>');
   document.getElementById("bkExp").addEventListener("click", function(){
     var data = S.exportBackup();
     var json = JSON.stringify(data, null, 1), name = "hatopilist-backup-" + data.savedAt.slice(0, 10) + ".json";
-    /* 試作ページ（claude.ai のアーティファクト）では downloads の仕組みで保存する。本サイトでは通常のダウンロード */
+    /* 試作ページ（claude.ai のアーティファクト）では downloads の仕組みで保存する。本サイトでは通常のダウンロード（downloadsCap は使わない） */
     if(downloadsCap){
       downloadsCap.save({ filename:name, data:json }).then(function(){ toast(T("nu_c019c70790","書き出しました")); }).catch(function(err){
         if(err && err.code === "declined") return;
@@ -5299,7 +5348,7 @@ function renderRecord(){
     var f = e.target.files[0]; e.target.value = ""; if(!f) return;
     f.text().then(function(t){
       var d = null; try{ d = JSON.parse(t); }catch(err){}
-      var looksOk = d && ((d.app === "hatopilist" && d.data) || (d.version && Array.isArray(d.pets) && d.data));
+      var looksOk = !!S.backupFormat(d);   // 新しい画面・ペットページ・今までのホームの「バックアップ・端末移行」の形
       if(!looksOk){ toast(T("nu_30849778cd","はとぴ図鑑のバックアップファイルではないようです")); return; }
       if(!confirm(T("nu_6634b5e686","ファイルに入っている記録で上書きします。ファイルに無い記録はそのまま残ります。いいですか？"))) return;
       var r = S.importBackup(d);

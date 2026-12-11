@@ -313,12 +313,34 @@
     storageKeys().forEach(function (k) { if (isBackupKey(k)) { var v = readRaw(k); if (v != null) data[k] = v; } });
     return { app: "hatopilist", version: 2, savedAt: new Date(now == null ? Date.now() : now).toISOString(), data: data };
   }
+  // バックアップファイルの形を調べる
+  //  "hatopilist"：新しい画面で書き出したもの { app: "hatopilist", version: 2, data: { [キー]: 文字列 } }
+  //  "pet"：ペットページの古い形 { version, pets: [...], data: { [pet_〜]: 値 } }
+  //  "site"：今までのホームの「バックアップ・端末移行」（js/data-sync.js）の形 { version: 1, exportedAt, data: { [キー]: JSON.parse した値 } }
+  function backupFormat(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    var hasData = obj.data && typeof obj.data === "object" && !Array.isArray(obj.data);
+    if (obj.app === "hatopilist" && hasData) return "hatopilist";
+    if (obj.version && Array.isArray(obj.pets) && hasData) return "pet";
+    if (obj.version === 1 && hasData) return "site";
+    return null;
+  }
   // 読み込み：はとぴ図鑑のキーだけを書きこむ。ファイルに無いキーは消さない（上書きだけ）
-  // ペットページの古いバックアップ形式 { version, pets, data: { [キー]: 値（オブジェクト） } } にも対応する
+  // ペットページの古い形と、今までのホームの「バックアップ・端末移行」の形にも対応する
   function importBackup(obj) {
-    if (!obj || typeof obj !== "object") return { ok: false, reason: "format", written: 0 };
+    var format = backupFormat(obj);
+    if (!format) return { ok: false, reason: "format", written: 0 };
     var written = 0, skipped = 0;
-    if (obj.app === "hatopilist" && obj.data && typeof obj.data === "object") {
+    if (format === "site") {
+      // js/data-sync.js の applyPendingImport と同じ書き方（文字列はそのまま、それ以外は JSON にもどす）
+      Object.keys(obj.data).forEach(function (k) {
+        var v = obj.data[k];
+        if (!isBackupKey(k) || v === undefined) { skipped++; return; }
+        if (writeRaw(k, typeof v === "string" ? v : JSON.stringify(v))) written++;
+      });
+      return { ok: true, written: written, skipped: skipped, legacySite: true };
+    }
+    if (format === "hatopilist") {
       Object.keys(obj.data).forEach(function (k) {
         var v = obj.data[k];
         if (!isBackupKey(k) || typeof v !== "string") { skipped++; return; }
@@ -326,7 +348,7 @@
       });
       return { ok: true, written: written, skipped: skipped };
     }
-    if (obj.version && Array.isArray(obj.pets) && obj.data && typeof obj.data === "object") {
+    if (format === "pet") {
       if (writeJSON(KEYS.pets, obj.pets)) written++;
       Object.keys(obj.data).forEach(function (k) {
         if (k.indexOf("pet_") !== 0) { skipped++; return; }
@@ -360,6 +382,7 @@
     prefs: prefs,
     isBackupKey: isBackupKey,
     exportBackup: exportBackup,
+    backupFormat: backupFormat,
     importBackup: importBackup
   };
   root.HatopiStore = api;

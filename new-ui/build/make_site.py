@@ -1,0 +1,236 @@
+"""新しい画面（新UI）の試作から、本サイトのページを組み立てる（移行8）。
+
+使いかた: python3 new-ui/build/make_site.py
+  もとにするもの: new-ui/prototype.html（試作。アーティファクトと同じもの）
+  作るもの:
+    new-ui/css/app.css   … 画面の見た目（試作の <style>）
+    new-ui/js/app.js     … 画面の動き（試作の本体と、起動のしかけ）
+    index.html・foods.html など 14 ページ
+      … それぞれのページの今の <head> の情報（タイトル・説明・OGP・アイコン・構造化データ）はそのまま残し、
+        中身を新しい画面にする
+    service-worker.js の「新UI」のところ（アプリ化したときに先に入れておくファイル）
+
+試作だけの部分はここで外す:
+  ・<!--PROTO>--> 〜 <!--<PROTO--> と /*PROTO>*/ 〜 /*<PROTO*/ でかこんだところ
+    （試作の帯・試作で写したデータ assets/catalog.js・試作の古い保存名の移しかえ・アーティファクトの保存のしくみ）
+  ・ページに埋めこんだ画像（data:image/…）→ images/new-ui/ のファイル（new-ui/build/inline-images.json の表）
+  ・本サイトでは js/data-*.js から作るデータ（HD）の、試作用の写し（var X = (HD && HD.x) || <写し>）
+  ・ページの中に写していた記録の窓口 → js/hatopi-store.js を読む（中身が同じことを確かめてから）
+同じことを何回やっても同じものができる（今のページの <head> から、残すものだけを拾うため）。"""
+import hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PROTO = os.path.join(ROOT, "new-ui", "prototype.html")
+PAGES = ["index", "foods", "garden", "pet", "achievements", "codes", "events", "faq", "map", "shop",
+         "order-trend", "videos", "updates", "legal"]
+LANGS = ["en", "zh-CN", "zh-TW", "ko", "th"]
+
+
+def read(p):
+    return open(os.path.join(ROOT, p), encoding="utf-8").read()
+
+
+def write(p, s):
+    full = os.path.join(ROOT, p)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(s)
+
+
+def ver(p):
+    """ファイルの中身から作る短い印（中身が変わったときだけ ?v= が変わり、古いものが使われ続けない）"""
+    return hashlib.sha1(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:8]
+
+
+def fail(msg):
+    raise SystemExit("止めました: " + msg)
+
+
+src = open(PROTO, encoding="utf-8").read()
+
+# ── 1. 試作だけの部分を外す ──
+src = re.sub(r"<!--PROTO>-->[\s\S]*?<!--<PROTO-->\n?", "", src)
+src = re.sub(r"/\*PROTO>\*/[\s\S]*?/\*<PROTO\*/\n?", "", src)
+for bad in ["PROTO>", "<PROTO", "proto-flag", "protoUiDemo_", "src=\"assets/catalog.js", "window.claude"]:
+    if bad in src:
+        fail("試作だけの部分が残っています: " + bad)
+
+# ── 2. 埋めこんだ画像を images/new-ui/ のファイルにする ──
+manifest = json.load(open(os.path.join(ROOT, "new-ui", "build", "inline-images.json")))
+
+
+def image_path(uri):
+    path = manifest.get(hashlib.sha1(uri.encode()).hexdigest())
+    if not path:
+        fail("埋めこみの画像が表にありません。new-ui/build/export_images.py をやりなおしてください")
+    if not os.path.exists(os.path.join(ROOT, path)):
+        fail("画像のファイルがありません: " + path)
+    return path
+
+
+DATA_URI = r"data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+"
+
+# ── 3. 部分に分ける（見た目・画面のつくり・記録の窓口・本体・起動） ──
+m = re.match(r"([\s\S]*?)<style>([\s\S]*?)</style>\n([\s\S]*?)<script>\n([\s\S]*?)</script>\n<script>\n([\s\S]*?)</script>\n<script>\n([\s\S]*?)</script>\s*$", src)
+if not m:
+    fail("試作の形が思っていたものと違います（<style> 1つと <script> 3つ）")
+proto_head, css, markup, store_js, main_js, boot_js = m.groups()
+
+# 記録の窓口：ページの中の写しが js/hatopi-store.js と同じことを確かめてから、ファイルを読むようにする
+store_file = read("js/hatopi-store.js").rstrip("\n")
+inline_store = store_js[store_js.find("// js/hatopi-store.js"):].rstrip("\n")
+if inline_store != store_file:
+    fail("試作の中の記録の窓口が js/hatopi-store.js と違います。同じにしてからやりなおしてください")
+
+# 見た目：画像は CSS ファイルの場所（new-ui/css/）から見た場所にする
+css = re.sub(DATA_URI, lambda mm: "../../" + image_path(mm.group(0)), css)
+markup = re.sub(DATA_URI, lambda mm: image_path(mm.group(0)), markup)
+main_js = re.sub(DATA_URI, lambda mm: image_path(mm.group(0)), main_js)
+if "data:image" in css + markup + main_js + boot_js:
+    fail("埋めこみの画像が残っています")
+
+
+# 本サイトでは js/data-*.js から作るデータを使うので、試作用の写しを外す（データが無いときは空にする）
+def end_of_literal(s, i):
+    """s[i] の [ か { に対応する閉じかっこの次の位置（文字列の中のかっこは数えない）"""
+    depth, q, k = 0, None, i
+    while k < len(s):
+        ch = s[k]
+        if q:
+            if ch == "\\":
+                k += 2
+                continue
+            if ch == q:
+                q = None
+        elif ch in "\"'`":
+            q = ch
+        elif ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+            if depth == 0:
+                return k + 1
+        k += 1
+    fail("データの写しの終わりが見つかりません")
+
+
+stripped = []
+out, pos = [], 0
+for mm in re.finditer(r"\nvar ([A-Z_]+) = \(HD && HD\.(\w+)\) \|\| (?=[\[{])", main_js):
+    start = mm.end()
+    end = end_of_literal(main_js, start)
+    out.append(main_js[pos:start])
+    out.append("[]" if main_js[start] == "[" else "{}")
+    pos = end
+    stripped.append((mm.group(1), end - start))
+out.append(main_js[pos:])
+main_js = "".join(out)
+if len(stripped) < 10:
+    fail("データの写しが思ったより少ないです: %d" % len(stripped))
+
+# ── 4. 読みこむファイル（?v= は service-worker.js の一覧と同じにして、アプリ化したときにそのまま使えるようにする） ──
+sw = read("service-worker.js")
+sw_ver = dict(re.findall(r'"\./([^"?]+)\?v=([^"]+)"', sw))
+
+
+def site_url(p):
+    return "./" + p + ("?v=" + sw_ver[p] if p in sw_ver else "")
+
+
+data_files = sorted(f for f in os.listdir(os.path.join(ROOT, "js")) if re.match(r"data-.*\.js$", f) and f != "data-sync.js")
+data_files.sort(key=lambda f: 1 if re.search(r"apk|reviewed", f) else 0)  # 追加のデータは本体のあと
+
+# 翻訳：今のページと同じ locales/<言語>.json と、新しい画面の文言 locales/new-ui-<言語>.json
+loc_ver = sw_ver.get("locales/en.json")
+nu_ver = hashlib.sha1("".join(read("locales/new-ui-%s.json" % l) for l in LANGS).encode()).hexdigest()[:8]
+boot_old = ('Promise.all([get("locales/" + lang + ".json"), get("locales/new-ui-" + lang + ".json")])')
+if boot_js.count(boot_old) != 1:
+    fail("起動のしかけの翻訳の読みこみが見つかりません")
+boot_js = boot_js.replace(boot_old, 'Promise.all([get("locales/" + lang + ".json%s"), get("locales/new-ui-" + lang + ".json?v=%s")])'
+                          % ("?v=" + loc_ver if loc_ver else "", nu_ver))
+
+write("new-ui/css/app.css", "/* はとぴ図鑑 新しい画面の見た目（new-ui/build/make_site.py が new-ui/prototype.html から作る。直接は直さない） */\n" + css.strip("\n") + "\n")
+write("new-ui/js/app.js", "/* はとぴ図鑑 新しい画面の動き（new-ui/build/make_site.py が new-ui/prototype.html から作る。直接は直さない） */\n"
+      + main_js.strip("\n") + "\n\n" + boot_js.strip("\n") + "\n")
+
+scripts = [site_url("js/" + f) for f in data_files] + [
+    "./js/hatopi-store.js?v=" + ver("js/hatopi-store.js"),
+    "./new-ui/js/hatopi-data.js?v=" + ver("new-ui/js/hatopi-data.js"),
+    "./new-ui/js/hatopi-cutouts.js?v=" + ver("new-ui/js/hatopi-cutouts.js"),
+    "./new-ui/js/app.js?v=" + ver("new-ui/js/app.js"),
+]
+css_url = "./new-ui/css/app.css?v=" + ver("new-ui/css/app.css")
+fonts = re.search(r'<link href="https://fonts\.googleapis\.com[^>]*>', proto_head)
+if not fonts:
+    fail("フォントの読みこみが見つかりません")
+
+
+# ── 5. それぞれのページの今の <head> から、残すものを拾う ──
+def kept_head(page):
+    s = read(page + ".html")
+    head = s[s.find("<head>") + 6:s.find("</head>")]
+    head = re.sub(r"<style[\s\S]*?</style>", "", head)
+    keep = []
+    for t in re.finditer(r'<script type="application/ld\+json">[\s\S]*?</script>|<!--[\s\S]*?-->|<(meta|link|title)\b[^>]*>(?:[^<]*</title>)?', head):
+        tag = t.group(0)
+        if tag.startswith("<!--"):
+            if re.search(r"OGP|X\(Twitter\)|構造化", tag):
+                keep.append(tag)
+            continue
+        if tag.startswith("<script"):
+            keep.append(tag)
+            continue
+        if tag.startswith("<title"):
+            keep.append(tag)
+            continue
+        if tag.startswith("<meta"):
+            if re.search(r'charset=|name="viewport"|name="hatopi-urls"', tag):
+                continue
+            keep.append(tag)
+            continue
+        rel = re.search(r'rel="([^"]+)"', tag)
+        if rel and rel.group(1) in ("icon", "apple-touch-icon", "manifest", "canonical"):
+            keep.append(tag)
+    if not any(k.startswith("<title") for k in keep):
+        fail(page + ".html にタイトルがありません")
+    return keep
+
+
+def build_page(page):
+    keep = kept_head(page)
+    lines = ['<!DOCTYPE html>', '<html lang="ja">', '<head>', '<meta charset="UTF-8">',
+             # 画面の端（iPhone のノッチなど）まで使う。拡大しない設定は今のページと同じ
+             '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">']
+    lines += keep
+    lines += ['', '<!-- 新しい画面（new-ui/build/make_site.py が作る。直すときは new-ui/prototype.html を直して作りなおす） -->',
+              '<meta name="hatopi-urls" content="real">',
+              fonts.group(0),
+              '<link rel="stylesheet" href="%s">' % css_url,
+              '</head>', '<body>', markup.strip("\n"), '']
+    lines += ['<script src="%s"></script>' % u for u in scripts]
+    lines += ['</body>', '</html>', '']
+    return "\n".join(lines)
+
+
+for p in PAGES:
+    write(p + ".html", build_page(p))
+
+# ── 6. service-worker.js：新しい画面のファイルを、アプリ化したときに先に入れておく一覧に足す ──
+BEGIN, END = "  // >>> 新UI（new-ui/build/make_site.py が書く）", "  // <<< 新UI"
+entries = ['"%s",' % u for u in [css_url] + scripts[len(data_files):] + ["./locales/new-ui-%s.json?v=%s" % (l, nu_ver) for l in LANGS]]
+# 新しい画面が読むデータで、まだ一覧に無いもの
+listed = set(re.findall(r'"\./([^"?]+)', sw))
+entries += ['"./js/%s",' % f for f in data_files if "js/" + f not in listed]
+block = BEGIN + "\n" + "\n".join("  " + e for e in entries) + "\n" + END
+if BEGIN in sw:
+    sw = re.sub(re.escape(BEGIN) + r"[\s\S]*?" + re.escape(END), lambda _: block, sw)
+else:
+    anchor = '  "./manifest.json",\n'
+    if sw.count(anchor) != 1:
+        fail("service-worker.js の一覧の終わりが見つかりません")
+    sw = sw.replace(anchor, anchor + block + "\n")
+write("service-worker.js", sw)
+
+print("pages", len(PAGES), "| data files", len(data_files), "| removed data copies", len(stripped),
+      "(%d KB)" % (sum(n for _, n in stripped) // 1024))
+print("app.css %d KB, app.js %d KB" % (os.path.getsize(os.path.join(ROOT, "new-ui/css/app.css")) // 1024,
+                                       os.path.getsize(os.path.join(ROOT, "new-ui/js/app.js")) // 1024))

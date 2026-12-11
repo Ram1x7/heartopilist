@@ -5,6 +5,8 @@ import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const src = p => fs.readFileSync(new URL(p, root), 'utf8');
+// 新しい画面に置きかえる前のページ（tests/old-site/ に写しがある）
+const oldPage = p => src(p.endsWith('.html') ? 'tests/old-site/' + p : p);
 // サンドボックスの中で作られたオブジェクトを、比べられる普通のオブジェクトにする
 const plain = x => JSON.parse(JSON.stringify(x));
 
@@ -125,7 +127,7 @@ test('移行の結果が、今の index.html・foods.html・garden.html・pet.ht
   // 今のページ
   const old = browserStorage(init);
   const oc = vm.createContext({ localStorage: old, JSON, Object, String, RegExp, parseInt, Set, creatures: [].concat(d.fishData, d.bugData, d.birdData, d.sandData, d.snowData, d.shellData, d.kabotyaData), foodsData: d.foodsData, cropData: d.cropData, flowerData: d.flowerData, dogFoods: d.dogFoods, catFoods: d.catFoods });
-  const main = src('js/main.js'), foods = src('foods.html'), garden = src('garden.html'), pet = src('pet.html');
+  const main = src('js/main.js'), foods = oldPage('foods.html'), garden = oldPage('garden.html'), pet = oldPage('pet.html');
   vm.runInContext(`var checkedData = JSON.parse(localStorage.getItem("checkedData") || "{}"); var authData = JSON.parse(localStorage.getItem("authData") || "{}");\n${cut(main, 'function migrateCheckedAuthDataToIds')}\nmigrateCheckedAuthDataToIds();`, oc);
   vm.runInContext(`(function(){ let checkedData = JSON.parse(localStorage.getItem("food_checked") || "{}"); let authData = JSON.parse(localStorage.getItem("food_auth") || "{}");\n${cut(foods, '(function migrateFoodDataToIds')}\n})();`, oc);
   vm.runInContext(`(function(){ let checkedData = JSON.parse(localStorage.getItem("garden_checked") || "{}");\n${cut(garden, '(function migrateGardenAuthData')}\nlet authData = JSON.parse(localStorage.getItem("garden_auth") || "{}");\n${cut(garden, '(function migrateGardenDataToIds')}\n})();`, oc);
@@ -256,10 +258,57 @@ test('ペットページの古いバックアップ形式も読める', () => {
 
 test('今のページが使っている保存名と、窓口の保存名が一致している', () => {
   const { S } = load({});
-  const pages = ['js/main.js', 'pet.html', 'codes.html', 'achievements.html', 'garden.html', 'js/shop.js', 'js/order-trend.js', 'js/bug-timer.js', 'js/update-popup.js'].map(src).join('\n');
+  const pages = ['js/main.js', 'pet.html', 'codes.html', 'achievements.html', 'garden.html', 'js/shop.js', 'js/order-trend.js', 'js/bug-timer.js', 'js/update-popup.js'].map(oldPage).join('\n');
   for (const name of ['checkedData', 'authData', 'food_checked', 'food_auth', 'garden_checked', 'garden_auth', 'achievement_obtained', 'shopChecked', 'orderTrendOwned', 'receivedCodes', 'dailyUpdateChecks', 'weeklyShopChecks', 'pets', 'gardenNotifTimers', 'hatopiBugTimerCount', 'hatopiBugTimerActive', 'darkMode', 'gameServer', 'gardenNotifEngaged', 'fcmToken', 'lastSeenUpdateId']) {
     assert.ok(Object.values(S.KEYS).includes(name), `窓口に ${name} がある`);
     assert.ok(pages.includes(`"${name}"`), `今のページに ${name} がある`);
   }
-  assert.ok(src('pet.html').includes('return `pet_${petId}_${type}_food_${foodId}`;'), 'ペットのエサのキーの形が同じ');
+  assert.ok(oldPage('pet.html').includes('return `pet_${petId}_${type}_food_${foodId}`;'), 'ペットのエサのキーの形が同じ');
+});
+
+// 今までのホームの「バックアップ・端末移行」（js/data-sync.js）で書き出したファイルを、
+// 新しい画面の読み込みでも、今のページの読み込みと同じ中身で書きもどせることを、本物のコードで確かめる
+test('今までのホームのバックアップ（data-sync.js の形）も、今のページと同じ中身で読める', () => {
+  const saved = {
+    checkedData: '{"fish_1":true,"bug_3":true}', authData: '{"fish_1":true}', food_checked: '{"001":true}',
+    garden_auth: '{"c_01":true}', pets: '[{"id":1,"name":"ポチ","type":"dog"}]', pet_1_dog_food_x: '{"like":true}',
+    darkMode: 'true', gameServer: 'asia', lang: 'en', gardenNotifEngaged: '1', lastSeenUpdateId: '42',
+    hatopiArt_savedDesigns: '[{"n":"a"}]', hatopiBugTimerCount: '3', food_material_inventory: '{"小麦":5}',
+    fcmToken: 'device-token', 'petitpla-records': '{"a":1}', searchKeyword: 'abc'
+  };
+  // 1) 今のページのコードで書き出す
+  let blobText = null;
+  const ctxOld = (storage) => vm.createContext({
+    localStorage: new Proxy(storage, { ownKeys: () => [...storage.map.keys()], getOwnPropertyDescriptor: (t, k) => storage.map.has(k) ? { enumerable: true, configurable: true, value: storage.map.get(k) } : Reflect.getOwnPropertyDescriptor(t, k) }),
+    Blob: function (parts) { blobText = parts.join(''); }, URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} },
+    document: { createElement: () => ({ click() {} }), getElementById: () => ({ style: {} }) },
+    alert() {}, location: { reload() {} }, T: (k, d) => d, console, JSON, Object, Date
+  });
+  const src0 = makeStorage(saved);
+  const c0 = ctxOld(src0); vm.runInContext(src('js/data-sync.js'), c0); vm.runInContext('exportAllData()', c0);
+  const file = JSON.parse(blobText);
+  assert.equal(file.version, 1);
+  // 2) 今のページのコードで、空の端末に読みこむ
+  const oldDst = makeStorage({});
+  const c1 = ctxOld(oldDst); vm.runInContext(src('js/data-sync.js'), c1);
+  c1.__file = file; vm.runInContext('_pendingImportBackup = __file; applyPendingImport();', c1);
+  // 3) 新しい画面の窓口で、空の端末に読みこむ
+  const { S, storage } = load({});
+  assert.equal(S.backupFormat(file), 'site');
+  const r = S.importBackup(file);
+  assert.equal(r.ok, true);
+  // はとぴ図鑑の記録は、今のページで読みこんだときと一字一句同じ
+  for (const k of oldDst.map.keys()) {
+    if (S.isBackupKey(k)) assert.equal(storage.getItem(k), oldDst.getItem(k), k);
+    else assert.equal(storage.getItem(k), null, `${k} は書かない`);
+  }
+  // 元の端末の記録とも同じ（端末ごとの fcmToken と、ほかのサイトのキー・古い画面の表示の設定は除く）
+  for (const k of Object.keys(saved)) if (S.isBackupKey(k)) assert.equal(storage.getItem(k), saved[k], k);
+  assert.equal(storage.getItem('fcmToken'), null);
+  assert.equal(storage.getItem('petitpla-records'), null);
+  // 新しい画面の形・ペットページの形は、今までどおり見分ける
+  assert.equal(S.backupFormat(S.exportBackup(0)), 'hatopilist');
+  assert.equal(S.backupFormat({ version: 1, pets: [], data: {} }), 'pet');
+  assert.equal(S.backupFormat({ version: 3, data: {} }), null);
+  assert.equal(S.backupFormat({ data: [] }), null);
 });
