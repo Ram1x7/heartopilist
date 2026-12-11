@@ -409,6 +409,13 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .up-body{ font-size:13px; line-height:1.75; color:var(--ink); }
 .up-link{ display:block; margin:12px 0; font-size:12.5px; font-weight:700; color:var(--acc); text-decoration:none; }
 .up-close{ width:100%; }
+/* Q&A のいちばん上の、お問い合わせフォームへのカード */
+.qa-form{ position:relative; display:block; margin:0 0 14px; padding:14px 46px 14px 16px; background:var(--paper); border:1.5px solid var(--acc); border-radius:var(--r); text-decoration:none; color:var(--ink); box-shadow:0 2px 10px rgba(52,48,43,.06); }
+.qa-form b{ display:block; font-size:15.5px; font-weight:800; margin-bottom:4px; color:var(--acc); }
+.qa-form .note{ display:block; margin:0; font-size:12.5px; line-height:1.65; color:var(--ink2); }
+.qa-form .nw{ white-space:nowrap; }
+.qa-form .go{ position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:20px; font-weight:700; color:var(--acc); }
+.qa-form:active{ transform:scale(.99); }
 /* ホーム画面に追加の案内 */
 .a2-steps{ list-style:none; margin:12px 0; padding:12px; background:var(--paper2); border-radius:16px; display:flex; flex-direction:column; gap:10px; }
 .a2-steps li{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; font-weight:700; line-height:1.55; color:var(--ink); }
@@ -4295,7 +4302,13 @@ var FAQ_CAT_LABEL = { question:T("nu_d22bda0a67","質問"), request:T("nu_222697
 var FAQ_STATUS_LABEL = { fixed:T("nu_bf201ca41c","修正済み"), progress:T("nu_907aff49fe","対応中"), considering:T("nu_a1cc90cf6b","検討中"), wontfix:T("nu_a3c5df081d","対応見送り") };
 function faqListHTML(){
   var list = FAQ_DATA.slice().reverse().filter(function(f){ return faqCat === "all" || f.category === faqCat; });
-  return '<div class="seg even sub" role="tablist" style="margin:0 0 4px;">'
+  // いちばん上に、お問い合わせフォーム（Google フォーム）へのカード（ぷちぷら図鑑と同じ形）
+  return '<a class="qa-form rv" href="'+L_FORM_URL+'" target="_blank" rel="noopener noreferrer">'
+    +   '<b>'+T("nu_qaform_title","質問・要望・不具合の連絡はこちら")+'</b>'
+    +   '<span class="note">'+T("nu_qaform_note","ここにない質問や、要望、まちがい・不具合の連絡は、お問い合わせフォーム（<span class=\"nw\">Google フォーム</span>）から送れます。いただいたお問い合わせは、名前や連絡先をのせずに、ここで答えることがあります。")+'</span>'
+    +   '<span class="go" aria-hidden="true">→</span>'
+    + '</a>'
+    + '<div class="seg even sub" role="tablist" style="margin:0 0 4px;">'
     + [["all",T("nu_271d1ff5e9","すべて")],["question",T("nu_dfeb7e1b47","質問")],["request",T("nu_efd86ca4e9","要望")],["bug",T("nu_6f2a029e4f","不具合")]].map(function(t){ return '<button role="tab" aria-selected="'+(faqCat===t[0])+'" data-faq-cat="'+t[0]+'">'+t[1]+'</button>'; }).join("")
     + '</div><div class="accordion">' + list.map(function(f){
       return '<div class="acc-item">'

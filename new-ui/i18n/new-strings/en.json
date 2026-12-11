@@ -685,5 +685,7 @@
  "nu_a2hs_how": "See how to add it",
  "nu_wx_soon": "The weather changes soon ({a} → {b})",
  "nu_wx_clock_h": "Clock color",
- "nu_wx_clock_b": "When the clock changes color, the weather will change in the next hour (only during minute 59 of each hour, based on the hourly weather)."
+ "nu_wx_clock_b": "When the clock changes color, the weather will change in the next hour (only during minute 59 of each hour, based on the hourly weather).",
+ "nu_qaform_title": "Questions, requests and bug reports here",
+ "nu_qaform_note": "Questions not listed here, requests, and reports of mistakes or bugs can be sent from the contact form (Google Forms). We may answer them here without your name or contact details."
 }
