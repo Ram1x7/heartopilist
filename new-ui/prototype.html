@@ -4353,9 +4353,9 @@ function renderOrderTrend(){
     wrap.innerHTML =
       ('<div class="subcats" role="tablist" aria-label="'+T("nu_bdc83104c6",'シーズン')+'"><button role="tab" data-ot-season="all">'+T("nu_38bc9cc97f",'すべて')+'</button>')
       + seasonKeys.map(function(k){ return '<button role="tab" data-ot-season="'+k+'">'+escHTML(data.seasons[k].label)+'</button>'; }).join("") + '</div>'
-      + ('<div class="ot-filters"><div class="seg" role="tablist" aria-label="'+T("nu_0bdcdab946",'カテゴリ')+'">')
+      + ('<div class="ot-filters"><div class="seg even" role="tablist" aria-label="'+T("nu_0bdcdab946",'カテゴリ')+'">')
       +   [["all",T("nu_772e68aba9","すべて")],["clothing",T("nu_4c51d42f65","服")],["furniture",T("nu_fdee7964ef","家具")],["other",T("nu_606e2a5acf","その他")]].map(function(t){ return '<button role="tab" data-ot-cat="'+t[0]+'">'+t[1]+'</button>'; }).join("")
-      + ('</div><div class="seg" role="tablist" aria-label="'+T("nu_af986a9d67",'必要アイテム')+'">')
+      + ('</div><div class="seg even" role="tablist" aria-label="'+T("nu_af986a9d67",'必要アイテム')+'">')
       +   [["all",T("nu_79f347c376","すべて")],["coin",curIcon("coin",16)],["heart_ishi",curIcon("heart_ishi",16)],["negaiboshi",curIcon("negaiboshi",16)]].map(function(t){ return '<button role="tab" data-ot-cur="'+t[0]+'">'+t[1]+'</button>'; }).join("")
       + '</div></div>'
       + '<div class="toolbar"><div class="searchrow"><label class="searchbox">'+searchIcon()+'<input type="search" id="otSearch" placeholder="'+T("nu_7781fc5175",'アイテム名で検索')+'" aria-label="'+T("nu_search",'検索')+'" value="'+escHTML(otState.q)+'"></label></div>'
