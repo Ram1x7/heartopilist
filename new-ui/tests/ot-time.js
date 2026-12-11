@@ -1,0 +1,20 @@
+const { chromium, devices } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({...devices['iPhone 15'], serviceWorkers:'block'}); const pg=await ctx.newPage();
+ await ctx.route(x=>!new URL(x).host.startsWith('localhost'), r=>r.abort());
+ await ctx.route(x=>/new-ui\/js\/app\.js/.test(x), r=>r.fulfill({contentType:'application/javascript', body:require('fs').readFileSync('/home/user/heartopilist/new-ui/build/out/app.js','utf8')}));
+ await pg.addInitScript(()=>{ window.__t=[]; const T=(l)=>window.__t.push([l,Math.round(performance.now())]);
+   document.addEventListener('DOMContentLoaded',()=>T('DCL')); 
+   const orig=Object.getOwnPropertyDescriptor(Window.prototype,'HATOPI_DATA'); 
+   let mainCalled=false; Object.defineProperty(window,'__hatopiMain',{configurable:true, set(f){ Object.defineProperty(window,'__hatopiMain',{configurable:true,writable:true,value:function(){ T('main start'); const r=f.apply(this,arguments); T('main end'); return r; }}); T('app.js parsed'); }, get(){ return undefined; } });
+   new MutationObserver(()=>{}).observe(document,{childList:true,subtree:true});
+   document.addEventListener('readystatechange',()=>T('rs '+document.readyState));
+   const s0=document.createElement; });
+ await pg.goto('http://localhost:8991/robots.txt').catch(()=>{}); await pg.evaluate(()=>{ localStorage.setItem('lang','ja'); localStorage.setItem('lastSeenUpdateId','99999'); localStorage.setItem('hatopiUi_helpSeen','{"order-trend":1}'); });
+ const cdp=await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+ await pg.goto('http://localhost:8991/sitetest/new/order-trend.html'); await pg.waitForTimeout(3000);
+ const res=await pg.evaluate(()=>{ const r=performance.getEntriesByType('resource').filter(e=>/data-|hatopi|app\.js/.test(e.name)).map(e=>[e.name.split('/').pop().split('?')[0], Math.round(e.responseEnd)]); return {marks:window.__t, last:r.slice(-6)}; });
+ console.log(JSON.stringify(res.marks)); console.log(JSON.stringify(res.last));
+ // 画面の中で一度ホームへ行ってからもどり、オーダートレンドの描きなおしだけの時間を測る
+ const t=await pg.evaluate(async()=>{ const a=document.createElement('a'); a.href='./'; document.body.appendChild(a); a.click(); await new Promise(r=>setTimeout(r,800)); const t0=performance.now(); const b=document.createElement('a'); b.href='order-trend.html'; document.body.appendChild(b); b.click(); return Math.round(performance.now()-t0); });
+ console.log('描きなおし（オーダートレンド）', t, 'ms');
+ await b.close(); })();

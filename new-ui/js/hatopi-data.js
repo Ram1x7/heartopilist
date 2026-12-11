@@ -101,6 +101,26 @@
     "events/hot-air-balloon": "images/map/events/hot-air-balloon.png"
   };
 
+  // ページを開いたときに読めばよいデータ（読みこみを軽くするため。移行10）と、そのために要る js/data-*.js の名前
+  // （どのファイルかは new-ui/build/make_site.py の LAZY と同じ）
+  var LAZY_NEEDS = {
+    pets: ["catFoods", "dogFoods"],
+    achievements: ["achievementsData"],
+    shop: ["shopData", "shopSeasons"],
+    ordertrend: ["orderTrendData", "orderTrendSeasons"],
+    map: ["mapImage", "mapAreasSmall", "mapAreasBig"]
+  };
+  // そのデータに要るものが、もう読みこまれているか
+  function ready(name) {
+    return (LAZY_NEEDS[name] || []).every(function (v) { return g(v) !== undefined; });
+  }
+  // あとから js/data-*.js を読みこんだときに、そのデータだけ組み立てなおして d に入れる
+  function refresh(d, name) {
+    var n = build();
+    (name === "map" ? ["map", "mapLinkLocations", "mapImages"] : [name]).forEach(function (k) { if (n[k] !== undefined) d[k] = n[k]; });
+    return d[name];
+  }
+
   function build() {
     var d = {};
     // ── 図鑑 ──
@@ -127,12 +147,13 @@
         return { id: x.id, name: name, img: linked || normPath(x.img) };
       });
     }
-    d.pets = { cats: pets(g("catFoods")), dogs: pets(g("dogFoods")) };
+    // そのページを開いたときに読むデータ（LAZY）は、読みこまれていれば組み立てる（無ければ入れない。ready() を見る）
+    if (ready("pets")) d.pets = { cats: pets(g("catFoods")), dogs: pets(g("dogFoods")) };
     // ── 実績・イベント・商店・オーダートレンド・マップ ──
-    d.achievements = clean(g("achievementsData") || []);
+    if (ready("achievements")) d.achievements = clean(g("achievementsData") || []);
     d.events = clean(g("eventData") || []);
-    d.shop = { items: clean(g("shopData") || []), seasons: clean(g("shopSeasons") || {}) };
-    d.ordertrend = { items: clean(g("orderTrendData") || []), seasons: clean(g("orderTrendSeasons") || {}) };
+    if (ready("shop")) d.shop = { items: clean(g("shopData") || []), seasons: clean(g("shopSeasons") || {}) };
+    if (ready("ordertrend")) d.ordertrend = { items: clean(g("orderTrendData") || []), seasons: clean(g("orderTrendSeasons") || {}) };
     var map = {};
     ["mapImage", "mapLandmarks", "mapPois", "mapNpcs", "mapShops", "mapBusStops", "mapAnimals", "mapEvents",
       "mapLocationLinks", "mapMultiAreaLocations", "mapGenericBigAreaLocations", "mapLocationEventLinks",
@@ -208,7 +229,8 @@
     return out;
   }
 
-  var api = { build: build, buildI18n: buildI18n, clean: clean, normPath: normPath, DATA_VARS: DATA_VARS };
+  var api = { build: build, buildI18n: buildI18n, clean: clean, normPath: normPath, DATA_VARS: DATA_VARS,
+    LAZY_NEEDS: LAZY_NEEDS, ready: ready, refresh: refresh };
   root.HatopiData = api;
   // ページに js/data-*.js が読みこまれていれば、すぐに組み立てておく
   if (root.document && g("fishData") !== undefined) root.HATOPI_DATA = build();

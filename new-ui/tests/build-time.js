@@ -1,0 +1,10 @@
+const { chromium, devices } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({...devices['iPhone 15'], serviceWorkers:'block'}); const pg=await ctx.newPage();
+ await ctx.route(x=>!new URL(x).host.startsWith('localhost'), r=>r.abort());
+ await pg.goto('http://localhost:8991/robots.txt').catch(()=>{}); await pg.evaluate(()=>{ localStorage.setItem('lang','ja'); localStorage.setItem('lastSeenUpdateId','99999'); localStorage.setItem('hatopiUi_helpSeen','{"order-trend":1}'); });
+ const cdp=await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+ await pg.goto('http://localhost:8991/sitetest/new/order-trend.html'); await pg.waitForTimeout(2500);
+ const r=await pg.evaluate(()=>{ const t=[]; let t0=performance.now(); HatopiData.build(); t.push(['build', performance.now()-t0]); t0=performance.now(); HatopiData.buildI18n('en'); t.push(['buildI18n en', performance.now()-t0]);
+   const nav=performance.getEntriesByType('navigation')[0]; const res=performance.getEntriesByType('resource').filter(e=>e.initiatorType==='script'); const lastScript=Math.max(...res.map(e=>e.responseEnd));
+   return t.map(x=>x[0]+' '+Math.round(x[1])+'ms').join(' | ')+' | last script loaded '+Math.round(lastScript)+' | DCL '+Math.round(nav.domContentLoadedEventEnd); });
+ console.log(r); await b.close(); })();

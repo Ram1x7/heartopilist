@@ -188,11 +188,46 @@ if boot_js.count(boot_old) != 1:
 boot_js = boot_js.replace(boot_old, 'Promise.all([get("locales/" + lang + ".json%s"), get("locales/new-ui-" + lang + ".json?v=%s")])'
                           % ("?v=" + loc_ver if loc_ver else "", nu_ver))
 
-write("new-ui/css/app.css", "/* はとぴ図鑑 新しい画面の見た目（new-ui/build/make_site.py が new-ui/prototype.html から作る。直接は直さない） */\n" + css.strip("\n") + "\n")
-write("new-ui/js/app.js", "/* はとぴ図鑑 新しい画面の動き（new-ui/build/make_site.py が new-ui/prototype.html から作る。直接は直さない） */\n"
-      + main_js.strip("\n") + "\n\n" + boot_js.strip("\n") + "\n")
+# 読みやすい形（new-ui/build/out/、git には入れない）を作ってから、小さくしたものを本サイトのファイルにする（移行10）
+import subprocess
+BUILD = os.path.join(ROOT, "new-ui", "build")
+if not os.path.isdir(os.path.join(BUILD, "node_modules", "terser")):
+    fail("小さくする道具がありません。new-ui/build で npm install をしてから、やりなおしてください")
+write("new-ui/build/out/app.css", css.strip("\n") + "\n")
+write("new-ui/build/out/app.js", main_js.strip("\n") + "\n\n" + boot_js.strip("\n") + "\n")
+HEAD_NOTE = "/*! はとぴ図鑑 新しい画面の%s（new-ui/build/make_site.py が new-ui/prototype.html から作る。直接は直さない） */\n"
+for kind, name, label in (("css", "app.css", "見た目"), ("js", "app.js", "動き")):
+    out = os.path.join(ROOT, "new-ui", kind, name)
+    subprocess.run(["node", os.path.join(BUILD, "minify.js"), kind, os.path.join(BUILD, "out", name), out], check=True)
+    body = open(out, encoding="utf-8").read()
+    write("new-ui/%s/%s" % (kind, name), (HEAD_NOTE % label) + body)
 
-scripts = [site_url("js/" + f) for f in data_files] + [
+# そのページを開いたときに読めばよいデータ（移行10）。名前は new-ui/js/hatopi-data.js の LAZY_NEEDS と同じ。
+# ふだんは読まず、そのページ（PAGE_LAZY）では最初から読む。ほかのページからは、要るときに読む（window.HATOPI_LAZY）
+LAZY = {
+    "ordertrend": ["data-order-trend.js", "data-order-trend-apk.js", "data-order-trend-reviewed.js"],
+    "shop": ["data-shop.js"],
+    "achievements": ["data-achievements.js"],
+    "pets": ["data-cats.js", "data-dogs.js"],
+    "map": ["data-map-areas.js"],
+}
+PAGE_LAZY = {"order-trend": ["ordertrend"], "shop": ["shop"], "achievements": ["achievements"], "pet": ["pets"], "map": ["map"]}
+needs = re.search(r"var LAZY_NEEDS = \{([\s\S]*?)\};", read("new-ui/js/hatopi-data.js"))
+if not needs or sorted(re.findall(r"^\s*(\w+):", needs.group(1), re.M)) != sorted(LAZY):
+    fail("LAZY の名前が new-ui/js/hatopi-data.js の LAZY_NEEDS とちがいます")
+lazy_files = [f for fs in LAZY.values() for f in fs]
+for f in lazy_files:
+    if f not in data_files:
+        fail("あとから読むデータのファイルがありません: " + f)
+LAZY_JSON = json.dumps({k: [site_url("js/" + f) for f in v] for k, v in LAZY.items()}, ensure_ascii=False, separators=(",", ":"))
+
+
+def page_data_files(page):
+    own = [f for k in PAGE_LAZY.get(page, []) for f in LAZY[k]]
+    return [f for f in data_files if f not in lazy_files or f in own]   # 並び（本体 → 追加のデータ）はそのまま
+
+
+core_scripts = [
     "./js/hatopi-store.js?v=" + ver("js/hatopi-store.js"),
     "./new-ui/js/hatopi-data.js?v=" + ver("new-ui/js/hatopi-data.js"),
     "./new-ui/js/hatopi-cutouts.js?v=" + ver("new-ui/js/hatopi-cutouts.js"),
@@ -259,7 +294,9 @@ def build_page(page):
               fonts.group(0),
               '<link rel="stylesheet" href="%s">' % css_url,
               '</head>', '<body>', markup.strip("\n"), '']
-    lines += ['<script src="%s"></script>' % u for u in scripts]
+    lines += ['<script src="%s"></script>' % site_url("js/" + f) for f in page_data_files(page)]
+    lines += ['<script>window.HATOPI_LAZY=%s;</script>' % LAZY_JSON]
+    lines += ['<script src="%s"></script>' % u for u in core_scripts]
     lines += ['</body>', '</html>', '']
     return "\n".join(lines)
 
@@ -269,7 +306,7 @@ for p in PAGES:
 
 # ── 6. service-worker.js：新しい画面のファイルを、アプリ化したときに先に入れておく一覧に足す ──
 BEGIN, END = "  // >>> 新UI（new-ui/build/make_site.py が書く）", "  // <<< 新UI"
-entries = ['"%s",' % u for u in [css_url] + scripts[len(data_files):] + ["./locales/new-ui-%s.json?v=%s" % (l, nu_ver) for l in LANGS]]
+entries = ['"%s",' % u for u in [css_url] + core_scripts + ["./locales/new-ui-%s.json?v=%s" % (l, nu_ver) for l in LANGS]]
 # 新しい画面が読むデータで、まだ一覧に無いもの
 listed = set(re.findall(r'"\./([^"?]+)', sw))
 entries += ['"./js/%s",' % f for f in data_files if "js/" + f not in listed]
@@ -283,7 +320,7 @@ else:
     sw = sw.replace(anchor, anchor + block + "\n")
 write("service-worker.js", sw)
 
-print("pages", len(PAGES), "| data files", len(data_files), "| removed data copies", len(stripped),
+print("pages", len(PAGES), "| data files", len(data_files), "(あとから読む %d)" % len(lazy_files), "| removed data copies", len(stripped),
       "(%d KB)" % (sum(n for _, n in stripped) // 1024))
 print("app.css %d KB, app.js %d KB" % (os.path.getsize(os.path.join(ROOT, "new-ui/css/app.css")) // 1024,
                                        os.path.getsize(os.path.join(ROOT, "new-ui/js/app.js")) // 1024))
