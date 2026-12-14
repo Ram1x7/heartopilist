@@ -194,6 +194,7 @@
     d.dailyQuests = clean(g("dailyQuests") || []);
     d.dailyUpdates = clean(g("dailyUpdates") || []);
     d.weeklyShops = clean(g("weeklyShops") || []);
+    d.puzzles = clean(g("puzzleData") || []);
     d.realEvents = (g("eventData") || []).map(function (e) {
       return { id: e.id, category: e.category, name: e.name, start: e.start, end: e.end, exchangeEnd: e.exchangeEnd };
     });
@@ -214,7 +215,7 @@
     "mapAreasSmall", "mapAreasBig", "mapLocationLinks", "mapMultiAreaLocations", "mapGenericBigAreaLocations",
     "mapLocationEventLinks", "mapEventQuestNamePrefixes", "mapImage", "mapLandmarks", "mapPois", "mapNpcs", "mapShops",
     "mapBusStops", "mapAnimals", "mapEvents", "MATERIALS", "orderTrendSeasons", "orderTrendData", "sandData", "shellData",
-    "shopData", "shopSeasons", "snowData", "updatesData", "videoData", "weatherData", "weeklyShops"];
+    "puzzleData", "shopData", "shopSeasons", "snowData", "updatesData", "videoData", "weatherData", "weeklyShops"];
   // ペットのエサだけは名前が { jp, en, zh_cn, zh_tw, ko, th } の形
   var PET_LANG = { en: "en", "zh-CN": "zh_cn", "zh-TW": "zh_tw", ko: "ko", th: "th" };
   function buildI18n(lang) {
