@@ -63,6 +63,8 @@
     orderTrendOwned: "orderTrendOwned",
     // パズルのプレイ済み：{ [入手先:アイテムID]: true }
     puzzlePlayed: "hatopiPuzzlePlayed",
+    // 図鑑の所持メモは、商店側の購入チェックから独立して覚える。
+    puzzleOwned: "hatopiPuzzleOwned",
     // ギフトコード：{ [コード]: true }
     receivedCodes: "receivedCodes",
     // 今日やること（毎日更新系）：{ [項目名]: "更新サイクルの日付（YYYY-MM-DD）" }
@@ -179,6 +181,13 @@
   var shop = flag(KEYS.shopChecked);
   var orderTrend = flag(KEYS.orderTrendOwned);
   var puzzlePlayed = flag(KEYS.puzzlePlayed);
+  var puzzleOwned = {
+    get: function (id, fallback) {
+      var record = readJSON(KEYS.puzzleOwned, {})[id];
+      return record && typeof record.owned === "boolean" ? record.owned : !!fallback;
+    },
+    set: function (id, on) { return setInMap(KEYS.puzzleOwned, id, { owned: !!on }); }
+  };
   var codes = flag(KEYS.receivedCodes);
 
   // ── 今日やること・週ごとの買い物：チェックした「サイクル」を覚え、サイクルが変わったら未チェックに戻る ──
@@ -379,6 +388,7 @@
     shop: shop,
     orderTrend: orderTrend,
     puzzlePlayed: puzzlePlayed,
+    puzzleOwned: puzzleOwned,
     codes: codes,
     dailyChecks: dailyChecks,
     weeklyShopChecks: weeklyShopChecks,

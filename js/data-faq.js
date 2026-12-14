@@ -775,8 +775,8 @@ const faqData = [
     category: "request",
     question: "所持しているパズルや遊んだパズルをチェックして、ダブりを見分けられますか？",
     questionI18n:{"ja":"所持しているパズルや遊んだパズルをチェックして、ダブりを見分けられますか？","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    answer: "ご要望ありがとうございます。「商店」と「オーダートレンド」の上部に「パズルの記録」を追加しました。掲載中のパズルごとに「所持」と「プレイ済み」を別々にチェックできます。\n\n「所持」は商店・オーダートレンドの購入済み・入手済みチェックと連動します。購入前に「所持」で絞り込むと、手持ちを確認できます。",
-    answerI18n:{"ja":"ご要望ありがとうございます。「商店」と「オーダートレンド」の上部に「パズルの記録」を追加しました。掲載中のパズルごとに「所持」と「プレイ済み」を別々にチェックできます。\n\n「所持」は商店・オーダートレンドの購入済み・入手済みチェックと連動します。購入前に「所持」で絞り込むと、手持ちを確認できます。","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    answer: "「図鑑」の「パズル」から、名前で検索して、「所持」と「プレイ済み」を別々に記録できます。カー・チン雑貨商店、バブル、動物の親密度報酬、ドリーム報酬などのパズルも掲載しています。\n\n各パズルには入手方法と完成品の売価を掲載し、確認できていない項目には「未確認」と表示しています。以前の所持・プレイ済みの記録も引き継いでいます。",
+    answerI18n:{"ja":"「図鑑」の「パズル」から、名前で検索して、「所持」と「プレイ済み」を別々に記録できます。カー・チン雑貨商店、バブル、動物の親密度報酬、ドリーム報酬などのパズルも掲載しています。\n\n各パズルには入手方法と完成品の売価を掲載し、確認できていない項目には「未確認」と表示しています。以前の所持・プレイ済みの記録も引き継いでいます。","en":"Open the Puzzles tab in the Dex to search by name and track owned and played puzzles separately. It includes puzzles from Ka Ching, bubbles, animal bond rewards, the Puzzle Dream, and more. Each entry displays its source and its completed puzzle sell price where known. Your previous checks carry over.","zh-CN":"","zh-TW":"","ko":"","th":""},
     status: "fixed",
   },
   {
