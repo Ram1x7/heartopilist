@@ -147,6 +147,9 @@ body::before{
 .lang-sel{ margin-left:auto; flex-shrink:0; height:34px; border-radius:999px; border:none; padding:0 10px; background:color-mix(in srgb, var(--on-sky) 16%, transparent); color:var(--on-sky); font:inherit; font-size:12px; font-weight:700; cursor:pointer; -webkit-appearance:none; appearance:none; }
 .lang-sel option{ color:#222; }
 .lang-sel + .tbtn{ margin-left:6px; }
+.top-menu{ display:none; margin-left:0; }
+@media (max-width:899px) and (hover:hover) and (pointer:fine){ .top-menu{ display:flex; } }
+.top-menu svg{ width:20px; height:20px; }
 
 /* ===== ページ見出し帯 ===== */
 .ph{
@@ -694,7 +697,15 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .spot-circle img{ width:56px; height:56px; }
 .spot-name{ font-size:12px; font-weight:700; }
 .spot-addr{ font-size:15px; font-weight:700; }
-.today-actions{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.today-actions{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.weekly-item input{ width:22px; height:22px; margin:0; flex:none; accent-color:var(--acc); }
+.puzzle-entry{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+.puzzle-entry .main{ min-width:0; flex:1; }
+.puzzle-entry img{ width:42px; height:42px; object-fit:contain; flex:none; }
+.puzzle-entry label{ display:flex; align-items:center; gap:3px; font-size:12px; }
+.puzzle-entry input{ width:18px; height:18px; flex:none; accent-color:var(--acc); }
+.puzzle-filter{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.puzzle-filter select{ font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--card-b); border-radius:10px; min-height:36px; padding:2px 7px; }
 .spot-btn{ width:100%; min-height:40px; border-radius:999px; border:1.5px solid var(--acc); background:var(--paper); color:var(--acc); font-weight:700; font-size:11.5px; line-height:1.25; cursor:pointer; font-family:inherit; padding:4px 6px; word-break:keep-all; }
 
 .task-row{ display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
@@ -1140,6 +1151,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     </span>
   </a>
   <nav class="gnav" id="gnav" role="navigation" aria-label="メインナビ" data-t-aria="nu_1692147c25"></nav>
+  <button class="tbtn top-menu" id="topMenuBtn" type="button" aria-label="メニュー" data-t-aria="nu_top_menu" aria-controls="moreSheet" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <select class="lang-sel" id="langSel" aria-label="Language / 言語"></select>
   <button class="tbtn" id="themeBtn" aria-label="ライト・ダークモード切り替え" data-t-aria="nu_6663c59bb9">🌙</button>
 </header>
@@ -1274,6 +1286,8 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     shopChecked: "shopChecked",
     // オーダートレンド：{ [アイテムのid]: true }
     orderTrendOwned: "orderTrendOwned",
+    // パズルのプレイ済み：{ [入手先:アイテムID]: true }
+    puzzlePlayed: "hatopiPuzzlePlayed",
     // ギフトコード：{ [コード]: true }
     receivedCodes: "receivedCodes",
     // 今日やること（毎日更新系）：{ [項目名]: "更新サイクルの日付（YYYY-MM-DD）" }
@@ -1389,6 +1403,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
   var achievements = flag(KEYS.achievements);
   var shop = flag(KEYS.shopChecked);
   var orderTrend = flag(KEYS.orderTrendOwned);
+  var puzzlePlayed = flag(KEYS.puzzlePlayed);
   var codes = flag(KEYS.receivedCodes);
 
   // ── 今日やること・週ごとの買い物：チェックした「サイクル」を覚え、サイクルが変わったら未チェックに戻る ──
@@ -1588,6 +1603,7 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     achievements: achievements,
     shop: shop,
     orderTrend: orderTrend,
+    puzzlePlayed: puzzlePlayed,
     codes: codes,
     dailyChecks: dailyChecks,
     weeklyShopChecks: weeklyShopChecks,
@@ -2408,6 +2424,7 @@ function renderNav(){
   var moreBtn = document.querySelector('.tabbar [data-more="1"]');
   if(moreBtn) moreBtn.addEventListener("click", openMoreSheet);
 }
+document.getElementById("topMenuBtn").addEventListener("click", function(){ openMoreSheet(true); });
 
 function navSlotEditorHTML(){
   return ('<div class="fgroup"><h3>'+T("nu_83654de599",'ナビの並び替え')+'</h3>')
@@ -2429,14 +2446,15 @@ function morePageIcon(hash){
     videos:CUR_IMG.rainbow, art:CUR_IMG.senshokuzai, updates:CUR_IMG.shuribako, pet:TILE_IMG.pet, info:TILE_IMG.events, zukan:GENRE_IMG.fish, now:CUR_IMG.sunny };
   return m[hash] ? '<img'+(hash === "map" ? ' class="is-map"' : '')+' src="'+m[hash]+'" alt="">' : navIcon("book");
 }
-function openMoreSheet(){
+function openMoreSheet(allPages){
+  var pages = allPages === true ? ALL_PAGES : morePages();
   document.getElementById("moreBody").innerHTML =
-    navSlotEditorHTML()
-    + ('<div class="fgroup"><h3>'+T("nu_beb6eab428",'その他のページ')+'</h3><div class="list-stack">') + morePages().map(function(p){
+    (allPages === true ? "" : navSlotEditorHTML())
+    + ('<div class="fgroup"><h3>'+(allPages === true ? T("nu_top_menu","メニュー") : T("nu_beb6eab428",'その他のページ'))+'</h3><div class="list-stack">') + pages.map(function(p){
       return '<a class="list-row" style="text-decoration:none;color:var(--ink);" href="#'+p.hash+'" data-more-link>'
         + '<span class="ico">'+morePageIcon(p.hash)+'</span>'
         + '<span class="main"><div class="t1">'+p.label+'</div></span>'
-        + '<span style="color:var(--ink2);">›</span>'
+        + '<span aria-hidden="true" style="color:var(--ink2);">›</span>'
         + '</a>';
     }).join("") + '</div></div>'
     + ('<div class="fgroup"><h3>'+T("nu_0a3a764ffc",'このサイトについて')+'</h3><div class="list-stack">')
@@ -3263,7 +3281,7 @@ function featherIconStatic(){ return '<svg viewBox="0 0 24 24" fill="currentColo
 function renderHome(){
   var jp = jstNowParts();
   var ny = jp.y, nm = jp.m, nd = jp.d, nh = jp.h;
-  var todayKey = dateKeyOf(ny, nm, nd);
+  var spotDay = gameDayDate().toISOString().slice(0,10);
   var curWin = nh < 6 ? 0 : nh < 12 ? 1 : nh < 18 ? 2 : 3;
   var curWeatherName = dayWindowWeatherName(ny, nm, nd, curWin);
   var nextWin = (curWin + 1) % 4;
@@ -3279,12 +3297,13 @@ function renderHome(){
   +       ('<div class="wc-col"><span class="wc-label">'+T("nu_d0c1eeccb5",'次の天気')+'</span><span class="wc-val">')+weatherIconHTMLByName(nextWeatherName,18,WINDOW_REP_HOUR[nextWin])+W(nextWeatherName)+'</span></div>'
   +     '</div>'
   +     '<div class="today-hourstrip">'+todayHourChipsHTML(jp)+'</div>'
-  +     '<div class="spot-cols">'
-  +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("hotaruishi",56)+'</div><div class="spot-addr">'+escHTML(SPOT(realSpotLabel("hotaru",todayKey)))+'</div></div>'
-  +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("oku",56)+'</div><div class="spot-addr">'+escHTML(SPOT(realSpotLabel("oak",todayKey)))+'</div></div>'
+  +     '<div class="spot-cols" data-spot-day="'+spotDay+'">'
+  +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("hotaruishi",56)+'</div><div class="spot-addr" data-spot="hotaru">'+escHTML(SPOT(realSpotLabel("hotaru",spotDay)))+'</div></div>'
+  +       '<div class="spot-col"><div class="spot-circle">'+weatherImg("oku",56)+'</div><div class="spot-addr" data-spot="oak">'+escHTML(SPOT(realSpotLabel("oak",spotDay)))+'</div></div>'
   +     '</div>'
   +     '<div class="today-actions">'
   +       ('<button class="spot-btn" id="openTasksBtn">'+T("nu_0bd262a660",'今日やること')+'<wbr>'+T("nu_675b43f53e",'リスト')+'</button>')
+  +       '<button type="button" class="spot-btn" id="openWeeklyShopBtn">'+T("weekly_shop_btn","週替わり商店リスト")+'</button>'
   +       ('<button class="spot-btn" id="openUpcomingBtn">'+T("nu_62f43bcc0b",'もうすぐ')+'<wbr>'+T("nu_9162449ace",'始まるもの')+'</button>')
   +       ('<button class="spot-btn" id="openExpiringBtn">'+T("nu_e33c214f17",'終了が')+'<wbr>'+T("nu_d8a46f41f7",'近いもの')+'</button>')
   +     '</div>'
@@ -3307,6 +3326,7 @@ function renderHome(){
   document.getElementById("page").innerHTML = html;
   Array.prototype.forEach.call(document.querySelectorAll(".wrap > .rv"), function(el,i){ el.style.animationDelay=(i*40)+"ms"; });
   document.getElementById("openTasksBtn").addEventListener("click", openTasksSheet);
+  document.getElementById("openWeeklyShopBtn").addEventListener("click", openWeeklyShopSheet);
   document.getElementById("openExpiringBtn").addEventListener("click", openExpiringSheet);
   document.getElementById("openUpcomingBtn").addEventListener("click", openUpcomingSheet);
   document.getElementById("srvSel").addEventListener("change", function(e){ setServer(e.target.value); });
@@ -3520,6 +3540,8 @@ document.addEventListener("click", function(e){
   if(routeKey() === "events"){ e.preventDefault(); closeSheet(); ROUTES.events(); window.scrollTo(0,0); }
 }, true);
 function jstNowDate(){ return new Date(Date.now() + 9 * 3600000); }
+// 採集・週間購入枠の日付は、カレンダーの日付と別に日本時間の朝6時で切り替える。
+function gameDayDate(){ return new Date(jstNowDate().getTime() - 6 * 3600000); }
 /* ---------- サーバーの選択（本サイト js/main.js の SERVERS / setServer と同じ） ----------
    天気・出現の判定は常にJST（UTC+9）。サーバーを選ぶと、時計と時刻の「表示」だけがそのサーバーの時間になる。
    保存名は本サイトと同じ gameServer */
@@ -3583,8 +3605,22 @@ function tickClocks(){
     if(soon){ el.title = T("nu_wx_soon", "まもなく天気がかわります（{a} → {b}）", {a: W(soon[0]), b: W(soon[1])}); }
     else if(el.title) el.removeAttribute("title");
   });
+  refreshHomeSpots();
+  refreshWeeklyShopList();
 }
 setInterval(tickClocks, 1000);
+window.addEventListener("focus", tickClocks);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) tickClocks(); });
+function refreshHomeSpots(){
+  var row = document.querySelector("[data-spot-day]");
+  if(!row) return;
+  var day = gameDayDate().toISOString().slice(0,10);
+  if(day === row.dataset.spotDay) return;
+  row.querySelectorAll("[data-spot]").forEach(function(spot){
+    spot.textContent = SPOT(realSpotLabel(spot.dataset.spot, day));
+  });
+  row.dataset.spotDay = day;
+}
 function jstTodayAt(hhmm, offsetDays){
   var hm = hhmm.split(":").map(Number);
   var d = jstNowDate();
@@ -3707,6 +3743,43 @@ function renderTasksBody(){
       renderTasksBody();
     });
   });
+}
+
+var WEEKLY_SHOPS = (HD && HD.weeklyShops) || [];
+function weeklyShopCycleKey(){
+  var day = gameDayDate();
+  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 1) % 7);
+  return day.toISOString().slice(0,10);
+}
+function openWeeklyShopSheet(){
+  document.getElementById("infoHeadLabel").textContent = T("weekly_shop_title","週替わり商店リスト");
+  renderWeeklyShopBody();
+  openSheet(document.getElementById("infoSheet"));
+}
+function renderWeeklyShopBody(){
+  var cycle = weeklyShopCycleKey();
+  var body = document.getElementById("infoBody");
+  body.innerHTML = '<p class="badge-note">'+escHTML(T("weekly_shop_hint","毎週土曜6:00（日本時間）に購入回数がリセットされます。"))+'</p>'
+    + '<div data-weekly-cycle="'+cycle+'">'+WEEKLY_SHOPS.map(function(shop){
+        return '<div class="tsec-title">'+escHTML(TD("weeklyShops.shop",shop.id,shop.shop))+'</div>'+shop.items.map(function(item,i){
+          var key = shop.id+"_"+i;
+          return '<label class="task-row weekly-item"><input type="checkbox" data-weekly-shop="'+escHTML(key)+'"'+(S.weeklyShopChecks.isChecked(key,cycle)?' checked':'')+'>'
+            + (item.img ? '<img loading="lazy" decoding="async" class="task-face is-item" src="'+escHTML(imgSrc(item.img))+'" alt="">' : '')
+            + '<span class="task-label">'+escHTML(TJ(item.name))+'<small class="task-sub">'+escHTML(TD("ja.detail",item.detail,item.detail))+'</small></span></label>';
+        }).join("");
+      }).join("")+'</div>';
+  body.querySelector("[data-weekly-cycle]").addEventListener("change",function(event){
+    var check = event.target;
+    if(!check.matches("[data-weekly-shop]")) return;
+    var current = weeklyShopCycleKey();
+    if(!S.weeklyShopChecks.set(check.dataset.weeklyShop,current,check.checked)) check.checked = !check.checked;
+    if(current !== cycle) renderWeeklyShopBody();
+  });
+}
+function refreshWeeklyShopList(){
+  if(!openSheetEl || openSheetEl.id !== "infoSheet") return;
+  var list = openSheetEl.querySelector("[data-weekly-cycle]");
+  if(list && list.dataset.weeklyCycle !== weeklyShopCycleKey()) renderWeeklyShopBody();
 }
 
 /* ---------- 実データ（js/data-weather.js・js/data-daily-spots.js から転記） ----------
@@ -4339,13 +4412,16 @@ var SHOP_CATS = [
 function renderShop(){
   withAsset("shop", ["Trend Shop",T("nu_db46e5bcbe","トレンド商店")], T("nu_1688f444f3","シーズンごとのトレンド商店の商品と価格です。買ったものにチェックを付けて管理できます。"), function(data){
     var wrap = document.getElementById("pageBody");
+    wrap.innerHTML = puzzleEntryButtonHTML()+'<div id="shopSeasons"></div>';
+    wrap.querySelector("[data-open-puzzles]").addEventListener("click", openPuzzleSheet);
+    var seasons = document.getElementById("shopSeasons");
     function draw(){
       var checked = lsGet(SHOP_KEY, {});
       var now = Date.now();
       var bySeason = {};
       data.items.forEach(function(it){ (bySeason[it.season] = bySeason[it.season] || []).push(it); });
       var keys = Object.keys(bySeason).sort(function(a,b){ return parseJstStr(data.seasons[b].start) - parseJstStr(data.seasons[a].start); });
-      wrap.innerHTML = keys.map(function(k){
+      seasons.innerHTML = keys.map(function(k){
         var s = data.seasons[k], items = bySeason[k];
         var ended = parseJstStr(s.end).getTime() <= now;
         var done = items.filter(function(it){ return checked[it.id]; }).length;
@@ -4369,13 +4445,77 @@ function renderShop(){
         }
         return head + body;
       }).join("");
-      wrap.querySelectorAll("[data-reveal]").forEach(function(b){ b.addEventListener("click", function(){ shopRevealed[b.getAttribute("data-reveal")] = true; draw(); }); });
-      wrap.querySelectorAll("[data-shop-check]").forEach(function(b){ b.addEventListener("click", function(){
+      seasons.querySelectorAll("[data-reveal]").forEach(function(b){ b.addEventListener("click", function(){ shopRevealed[b.getAttribute("data-reveal")] = true; draw(); }); });
+      seasons.querySelectorAll("[data-shop-check]").forEach(function(b){ b.addEventListener("click", function(){
         var c = lsGet(SHOP_KEY, {}); var id = b.getAttribute("data-shop-check");
         if(c[id]) delete c[id]; else c[id] = true; lsSet(SHOP_KEY, c); draw();
         if(c[id]) celebrate('[data-shop-check="'+id+'"]');
       }); });
     }
+    draw();
+    wrap.querySelector("[data-open-puzzles]").addEventListener("puzzle-ownership-changed", draw);
+  });
+}
+function puzzleEntryButtonHTML(){
+  return '<button type="button" class="more-btn" data-open-puzzles>'+escHTML(T("nu_puzzle_list","パズルの記録"))+'</button>';
+}
+function openPuzzleSheet(event){
+  var trigger = event.currentTarget;
+  var sheet = document.getElementById("infoSheet"), body = document.getElementById("infoBody");
+  document.getElementById("infoHeadLabel").textContent = T("nu_puzzle_list","パズルの記録");
+  body.innerHTML = loadingHTML();
+  var loading = body.firstElementChild;
+  openSheet(sheet);
+  Promise.all(["shop","ordertrend"].map(function(source){
+    return new Promise(function(resolve){ needAsset(source,resolve); });
+  })).then(function(results){
+    if(openSheetEl !== sheet || body.firstElementChild !== loading) return;
+    if(results.some(function(result){ return !result; })){
+      loading.textContent = T("nu_2a5e712f43","データを読み込めませんでした。");
+      return;
+    }
+    var sources = [
+      { key:"shop", storage:S.shop, label:T("nu_db46e5bcbe","トレンド商店") },
+      { key:"ordertrend", storage:S.orderTrend, label:T("nu_4d8aa6643b","オーダートレンド") }
+    ];
+    var puzzles = [];
+    results.forEach(function(result,i){
+      result.items.filter(function(item){ return !item.hidden && /パズル(?:箱)?$/.test(item.name); }).forEach(function(item){
+        puzzles.push({ id:item.id, name:item.name, img:item.img, source:sources[i], key:sources[i].key+":"+item.id });
+      });
+    });
+    var modes = [["all",T("nu_271d1ff5e9","すべて")],["owned",T("nu_puzzle_owned","所持")],["unowned",T("nu_puzzle_unowned","未所持")],
+      ["played",T("nu_puzzle_played","プレイ済み")],["unplayed",T("nu_puzzle_unplayed","未プレイ")]];
+    body.innerHTML = '<p class="badge-note">'+escHTML(T("nu_puzzle_scope","トレンド商店とオーダートレンドに掲載しているパズルを記録できます。"))+'</p>'
+      + '<label class="puzzle-filter">'+escHTML(T("nu_puzzle_filter","表示する記録"))+'<select id="puzzleFilter">'+modes.map(function(mode){
+          return '<option value="'+mode[0]+'">'+escHTML(mode[1])+'</option>';
+        }).join("")+'</select></label><div id="puzzleEntries"></div>';
+    var filter = body.querySelector("#puzzleFilter"), list = body.querySelector("#puzzleEntries");
+    function draw(){
+      var rows = puzzles.map(function(puzzle,i){
+        var owned = puzzle.source.storage.get(puzzle.id), played = S.puzzlePlayed.get(puzzle.key);
+        if(!({all:true,owned:owned,unowned:!owned,played:played,unplayed:!played})[filter.value]) return "";
+        var name = TD("ja.name",puzzle.name,puzzle.name);
+        return '<div class="puzzle-entry" data-puzzle-i="'+i+'">'
+          + (puzzle.img ? '<img loading="lazy" decoding="async" src="'+escHTML(imgSrc(puzzle.img))+'" alt="">' : '')
+          + '<div class="main"><b>'+escHTML(name)+'</b><small class="task-sub">'+escHTML(puzzle.source.label)+'</small></div>'
+          + [["owned",owned,modes[1][1]],["played",played,modes[3][1]]].map(function(mode){
+              return '<label><input type="checkbox" data-puzzle-field="'+mode[0]+'" aria-label="'+escHTML(name+" "+mode[2])+'"'+(mode[1]?' checked':'')+'>'+escHTML(mode[2])+'</label>';
+            }).join("")+'</div>';
+      }).join("");
+      list.innerHTML = rows || '<p class="badge-note">'+escHTML(T("nu_puzzle_empty","該当するパズルがありません。"))+'</p>';
+    }
+    filter.addEventListener("change",draw);
+    list.addEventListener("change",function(event){
+      var check = event.target;
+      if(!check.matches("[data-puzzle-field]")) return;
+      var i = check.closest("[data-puzzle-i]").dataset.puzzleI;
+      var puzzle = puzzles[Number(i)], field = check.dataset.puzzleField;
+      var saved = field === "owned" ? puzzle.source.storage.set(puzzle.id,check.checked) : S.puzzlePlayed.set(puzzle.key,check.checked);
+      if(saved && field === "owned") trigger.dispatchEvent(new Event("puzzle-ownership-changed"));
+      draw();
+      (list.querySelector('[data-puzzle-i="'+i+'"] [data-puzzle-field="'+field+'"]') || filter).focus({preventScroll:true});
+    });
     draw();
   });
 }
@@ -4400,7 +4540,8 @@ function renderOrderTrend(){
     var wrap = document.getElementById("pageBody");
     var seasonKeys = Object.keys(data.seasons).sort(function(a,b){ return data.seasons[a].order - data.seasons[b].order; });
     wrap.innerHTML =
-      ('<div class="subcats" role="tablist" aria-label="'+T("nu_bdc83104c6",'シーズン')+'"><button role="tab" data-ot-season="all">'+T("nu_38bc9cc97f",'すべて')+'</button>')
+      puzzleEntryButtonHTML()
+      + ('<div class="subcats" role="tablist" aria-label="'+T("nu_bdc83104c6",'シーズン')+'"><button role="tab" data-ot-season="all">'+T("nu_38bc9cc97f",'すべて')+'</button>')
       + seasonKeys.map(function(k){ return '<button role="tab" data-ot-season="'+k+'">'+escHTML(data.seasons[k].label)+'</button>'; }).join("") + '</div>'
       + ('<div class="ot-filters"><div class="seg even" role="tablist" aria-label="'+T("nu_0bdcdab946",'カテゴリ')+'">')
       +   [["all",T("nu_772e68aba9","すべて")],["clothing",T("nu_4c51d42f65","服")],["furniture",T("nu_fdee7964ef","家具")],["other",T("nu_606e2a5acf","その他")]].map(function(t){ return '<button role="tab" data-ot-cat="'+t[0]+'">'+t[1]+'</button>'; }).join("")
@@ -4445,6 +4586,9 @@ function renderOrderTrend(){
       }).join("");
     }
     syncTabs(); draw();
+    var puzzleButton = wrap.querySelector("[data-open-puzzles]");
+    puzzleButton.addEventListener("click",openPuzzleSheet);
+    puzzleButton.addEventListener("puzzle-ownership-changed",draw);
     wrap.querySelectorAll("[data-ot-season]").forEach(function(b){ b.addEventListener("click", function(){ otState.season = b.getAttribute("data-ot-season"); syncTabs(); draw(); }); });
     wrap.querySelectorAll("[data-ot-cat]").forEach(function(b){ b.addEventListener("click", function(){ otState.category = b.getAttribute("data-ot-cat"); syncTabs(); draw(); }); });
     wrap.querySelectorAll("[data-ot-cur]").forEach(function(b){ b.addEventListener("click", function(){ otState.currency = b.getAttribute("data-ot-cur"); syncTabs(); draw(); }); });
@@ -5596,7 +5740,7 @@ function renderRecord(){
   document.getElementById("page").innerHTML = phBand("Records &amp; Backup", T("nu_01bee81044","記録とバックアップ"), T("nu_a77c1281a2","種類ごとに、どれだけ記録したかを見られます。記録のバックアップもできます。"))
   + ('<div class="wrap"><article class="doc"><h2 class="sec">'+T("nu_2c7aeaf1cf",'記録の数')+'</h2><div class="rec-meters">') + rows.join("") + '</div>'
   +   ('<p class="note">'+T("nu_ffd364a992",'図鑑で★（★5・コンプ）・メダル（認証マスター）を付けた数です。認証の無いものは、認証の数に入れていません。実績は、達成済みにした数が')+' ')+achN+(' '+T("nu_ec39ad8cea",'個です。')+'</p></article>')
-  + ('<article class="doc"><h2 class="sec">'+T("nu_8f38c88202",'バックアップ')+'</h2><p>'+T("nu_cb5e087e3a",'図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。')+'</p>')
+  + ('<article class="doc"><h2 class="sec">'+T("nu_8f38c88202",'バックアップ')+'</h2><p>'+T("nu_cb5e087e3a",'図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。')+' '+T("nu_puzzle_backup",'パズルの記録も書き出せます。')+'</p>')
   +   ('<div class="bk-btns"><button type="button" class="btn solid" id="bkExp">'+T("nu_626b5ac4a2",'書き出す')+'</button><label class="btn">'+T("nu_0f631d75cb",'読み込む')+'<input type="file" id="bkImp" accept="application/json" hidden></label></div>')
   +   ('<p class="note">'+T("nu_f2e6f6bc54",'読みこむと、ファイルに入っている記録で上書きします（ファイルに無い記録は残ります）。今までのホームの「バックアップ・端末移行」や、ペットページで作ったバックアップも読みこめます。')+'</p></article>')
   + ('<article class="doc"><h2 class="sec">'+T("nu_a2hs_sec","ホーム画面に追加")+'</h2><p>'+T("nu_a2hs_secp","ホーム画面に追加すると、アプリのようにすぐに開けます。iPhone では、収穫の通知もホーム画面から開いたときだけ届きます。")+'</p>'

@@ -679,5 +679,15 @@
  "nu_wx_clock_b": "時鐘變色時，表示下一個小時天氣會變化（只在每小時的第59分鐘內，依每小時的天氣判斷）。",
  "nu_qaform_title": "提問・需求・問題回報請點這裡",
  "nu_qaform_note": "這裡沒有的問題、需求、錯誤或問題的回報，可以透過聯絡表單（Google 表單）傳送。收到的詢問可能會在不公開姓名和聯絡方式的情況下在這裡回答。",
- "nu_food_search": "依料理名・材料搜尋"
+ "nu_food_search": "依料理名・材料搜尋",
+ "nu_top_menu": "選單",
+ "nu_puzzle_list": "拼圖紀錄",
+ "nu_puzzle_owned": "已擁有",
+ "nu_puzzle_unowned": "未擁有",
+ "nu_puzzle_played": "已玩過",
+ "nu_puzzle_unplayed": "未玩過",
+ "nu_puzzle_scope": "可以記錄潮流商店和潮流訂單中列出的拼圖。",
+ "nu_puzzle_filter": "顯示紀錄",
+ "nu_puzzle_empty": "沒有符合條件的拼圖。",
+ "nu_puzzle_backup": "備份也包括拼圖紀錄。"
 }

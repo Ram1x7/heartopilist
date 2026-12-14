@@ -193,6 +193,7 @@
     d.videos = clean(g("videoData") || []);
     d.dailyQuests = clean(g("dailyQuests") || []);
     d.dailyUpdates = clean(g("dailyUpdates") || []);
+    d.weeklyShops = clean(g("weeklyShops") || []);
     d.realEvents = (g("eventData") || []).map(function (e) {
       return { id: e.id, category: e.category, name: e.name, start: e.start, end: e.end, exchangeEnd: e.exchangeEnd };
     });

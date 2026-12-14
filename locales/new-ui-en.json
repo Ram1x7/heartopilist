@@ -679,5 +679,15 @@
  "nu_wx_clock_b": "When the clock changes color, the weather will change in the next hour (only during minute 59 of each hour, based on the hourly weather).",
  "nu_qaform_title": "Questions, requests and bug reports here",
  "nu_qaform_note": "Questions not listed here, requests, and reports of mistakes or bugs can be sent from the contact form (Google Forms). We may answer them here without your name or contact details.",
- "nu_food_search": "Search by dish or ingredient"
+ "nu_food_search": "Search by dish or ingredient",
+ "nu_top_menu": "Menu",
+ "nu_puzzle_list": "Puzzle log",
+ "nu_puzzle_owned": "Owned",
+ "nu_puzzle_unowned": "Not owned",
+ "nu_puzzle_played": "Played",
+ "nu_puzzle_unplayed": "Not played",
+ "nu_puzzle_scope": "Track puzzles listed in the Trend Shop and Order Trend.",
+ "nu_puzzle_filter": "Show records",
+ "nu_puzzle_empty": "No matching puzzles.",
+ "nu_puzzle_backup": "The backup also includes your puzzle records."
 }
