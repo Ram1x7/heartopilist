@@ -312,3 +312,36 @@ test('今までのホームのバックアップ（data-sync.js の形）も、�
   assert.equal(S.backupFormat({ version: 3, data: {} }), null);
   assert.equal(S.backupFormat({ data: [] }), null);
 });
+
+test('記録のリセット：選んだ種類・カテゴリの記録だけを消し、ほかは残す', () => {
+  const { S, storage } = load({
+    checkedData: '{"fish_1":true,"fish_2":true,"bug_1":true,"ヨーロピアンパーチ":true}',
+    authData: '{"fish_1":true,"bug_1":true}',
+    food_checked: '{"food_1":true}',
+    achievement_obtained: '{"1":true,"2":true}', shopChecked: '{"a":true}', receivedCodes: '{"X":true}',
+    pets: '[{"id":1,"name":"ポチ","type":"dog"}]',
+    pet_1_dog_food_007: '{"like":true}', pet_1_dog_3: '{"like":true}', pet_1_dog_migrated_v2: '1',
+    'petitpla-records': 'keep', darkMode: 'true'
+  });
+  const fish = [{ id: 'fish_1', name: 'ヨーロピアンパーチ' }, { id: 'fish_2', name: '魚2' }];
+  // 魚の★だけ消す（虫・認証・料理は残る。古い名前のキーも消える）
+  assert.equal(S.resetRecords('fish', fish, { comp: true, auth: false }), 2);
+  assert.deepEqual(JSON.parse(storage.getItem('checkedData')), { bug_1: true });
+  assert.deepEqual(JSON.parse(storage.getItem('authData')), { fish_1: true, bug_1: true });
+  assert.equal(storage.getItem('food_checked'), '{"food_1":true}');
+  // 魚の認証も消す
+  assert.equal(S.resetRecords('fish', fish, { comp: false, auth: true }), 1);
+  assert.deepEqual(JSON.parse(storage.getItem('authData')), { bug_1: true });
+  // 実績などは空にする
+  assert.equal(S.resetMap('achievement_obtained'), 2);
+  assert.equal(storage.getItem('achievement_obtained'), '{}');
+  assert.equal(storage.getItem('shopChecked'), '{"a":true}');
+  // ペットのエサの記録だけ消す（一覧・移した印・ほかのサイトのキーは残す）
+  assert.equal(S.pets.resetFoods(), 2);
+  assert.equal(storage.getItem('pet_1_dog_food_007'), null);
+  assert.equal(storage.getItem('pet_1_dog_3'), null);
+  assert.equal(storage.getItem('pet_1_dog_migrated_v2'), '1');
+  assert.equal(storage.getItem('pets'), '[{"id":1,"name":"ポチ","type":"dog"}]');
+  assert.equal(storage.getItem('petitpla-records'), 'keep');
+  assert.equal(storage.getItem('darkMode'), 'true');
+});

@@ -257,6 +257,28 @@ body::before{
 .tile-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:14px 0 6px; }
 @media (min-width:460px){ .tile-grid{ grid-template-columns:repeat(4,1fr); } }
 @media (min-width:900px){ .tile-grid{ grid-template-columns:repeat(6,1fr); } }
+/* 表示の大きさ（小・中・大）。中が今までの大きさ。前のサイトと同じく、ページごとに hatopiIconSize_{ページ} へ保存 */
+body[data-icon-size="small"] .tile-grid{ grid-template-columns:repeat(4,1fr); gap:5px; }
+@media (min-width:360px){ body[data-icon-size="small"] .tile-grid{ grid-template-columns:repeat(5,1fr); } }
+@media (min-width:520px){ body[data-icon-size="small"] .tile-grid{ grid-template-columns:repeat(6,1fr); } }
+@media (min-width:900px){ body[data-icon-size="small"] .tile-grid{ grid-template-columns:repeat(9,1fr); } }
+body[data-icon-size="large"] .tile-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
+@media (min-width:460px){ body[data-icon-size="large"] .tile-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (min-width:900px){ body[data-icon-size="large"] .tile-grid{ grid-template-columns:repeat(4,1fr); } }
+body[data-icon-size="small"] .tile-grid .titem{ padding:3px; border-radius:11px; }
+body[data-icon-size="small"] .tile-grid .titem .item-name{ font-size:9px; min-height:22px; padding:0; }
+body[data-icon-size="small"] .tile-grid .titem .check-btn, body[data-icon-size="small"] .tile-grid .titem .auth-btn{ width:18px; height:18px; }
+body[data-icon-size="small"] .tile-grid .titem .check-btn{ top:2px; right:2px; }
+body[data-icon-size="small"] .tile-grid .titem .auth-btn{ bottom:2px; right:2px; }
+body[data-icon-size="small"] .tile-grid .titem .level-badge{ top:2px; left:2px; padding:0 4px; font-size:8px; }
+body[data-icon-size="small"] .tile-grid .tile-price{ font-size:10.5px; }
+body[data-icon-size="small"] .pet-btns{ flex-direction:column; gap:3px; }
+body[data-icon-size="small"] .pet-btns button{ height:22px; padding:0 2px; font-size:9.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body[data-icon-size="large"] .tile-grid .titem .item-name{ font-size:12.5px; }
+.sz-switch{ display:inline-flex; gap:2px; padding:2px; border:1px solid var(--card-b); border-radius:999px; background:var(--paper); flex-shrink:0; }
+.sz-switch button{ border:0; background:transparent; color:var(--ink2); font:inherit; font-size:12px; font-weight:700; min-width:32px; height:26px; padding:0 6px; border-radius:999px; cursor:pointer; }
+.sz-switch button[aria-pressed="true"]{ background:var(--acc); color:var(--acc-ink); }
+.sz-row{ display:flex; justify-content:flex-end; align-items:center; gap:8px; margin:10px 0 0; font-size:12px; color:var(--ink2); }
 .titem{ position:relative; background:var(--paper); border:1.5px solid var(--card-b); border-radius:16px; padding:8px; text-align:center; box-shadow:0 4px 12px rgba(40,30,10,.06); }
 .titem .hit{ position:absolute; inset:0; border:none; background:none; border-radius:inherit; cursor:pointer; padding:0; z-index:1; }
 .titem .img-wrap{ position:relative; width:100%; aspect-ratio:1/1; margin-bottom:6px; }
@@ -412,6 +434,18 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .up-body{ font-size:13px; line-height:1.75; color:var(--ink); }
 .up-link{ display:block; margin:12px 0; font-size:12.5px; font-weight:700; color:var(--acc); text-decoration:none; }
 .up-close{ width:100%; }
+/* 記録のリセット */
+.rs-group{ margin:12px 0; padding:12px; background:var(--paper2); border-radius:14px; }
+.rs-group h3{ font-size:13px; font-weight:800; margin:0 0 8px; color:var(--ink); }
+.rs-checks{ display:flex; flex-direction:column; gap:8px; }
+.rs-checks label{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; color:var(--ink); cursor:pointer; }
+.rs-checks input{ width:20px; height:20px; accent-color:var(--acc2); flex-shrink:0; }
+.rs-cats{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.rs-cats button{ border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink2); border-radius:999px; padding:5px 11px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.rs-cats button[aria-pressed="true"]{ border-color:var(--acc2); color:var(--acc2); background:var(--paper); box-shadow:inset 0 0 0 1px var(--acc2); }
+.rs-cats .rs-small{ display:block; width:100%; font-size:11.5px; color:var(--ink2); font-weight:500; }
+.btn.danger{ border-color:var(--acc2); color:var(--acc2); }
+.btn.danger.solid{ background:var(--acc2); color:var(--acc2-ink); }
 /* Q&A のいちばん上の、お問い合わせフォームへのカード */
 .qa-form{ position:relative; display:block; margin:0 0 14px; padding:14px 46px 14px 16px; background:var(--paper); border:1.5px solid var(--acc); border-radius:var(--r); text-decoration:none; color:var(--ink); box-shadow:0 2px 10px rgba(52,48,43,.06); }
 .qa-form b{ display:block; font-size:15.5px; font-weight:800; margin-bottom:4px; color:var(--acc); }
@@ -495,7 +529,7 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .pet-img{ display:block; width:100%; aspect-ratio:1/1; border:none; padding:2px; background:var(--paper2); border-radius:12px; cursor:pointer; margin-bottom:6px; }
 .pet-img img{ width:100%; height:100%; object-fit:contain; }
 .pet-btns{ display:flex; gap:4px; }
-.pet-btns button{ flex:1; height:30px; border-radius:999px; border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink2); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
+.pet-btns button{ flex:1; min-width:0; height:30px; border-radius:999px; border:1.5px solid var(--card-b); background:var(--paper); color:var(--ink2); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
 .pet-food.like{ border-color:#7bbf8a; }
 .pet-food.like [data-like]{ background:#daf0e2; border-color:#7bbf8a; color:#2a6a3a; }
 .pet-food.dislike{ border-color:var(--acc2); }
@@ -1367,6 +1401,40 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     if (patch && "auth" in patch) setInMap(place.auth, k, patch.auth ? true : null);
     return true;
   }
+  // ── 記録のリセット（まちがえて付けた記録を消して、つけなおしたいとき用。消すのは選んだものだけで、もとにはもどせない） ──
+  // 図鑑：catKey の items の ★（comp）・認証（auth）を消す。id のキーも、古い名前のキーも消す（残すと、あとで id へ移されてもどってしまうため）。
+  // which = { comp: true/false, auth: true/false }。消した記録の数（付いていたものの数）を返す
+  function resetRecords(catKey, items, which) {
+    var place = recordPlace(catKey);
+    if (!place || !which) return 0;
+    var n = 0;
+    [["comp", place.comp], ["auth", place.auth]].forEach(function (p) {
+      if (!which[p[0]]) return;
+      var map = readJSON(p[1], {});
+      if (typeof map !== "object" || Array.isArray(map)) return;
+      var changed = false;
+      (items || []).forEach(function (it) {
+        if (!it) return;
+        var had = false;
+        [it.id, it.name].forEach(function (k) {
+          if (k == null || map[k] === undefined) return;
+          if (map[k]) had = true;
+          delete map[k]; changed = true;
+        });
+        if (had) n++;
+      });
+      if (changed) writeJSON(p[1], map);
+    });
+    return n;
+  }
+  // { [キー]: true } の形の記録（実績・商店・オーダー・ギフトコード・パズル）を空にする。付いていたものの数を返す
+  function resetMap(storageKey) {
+    var map = readJSON(storageKey, null);
+    if (!map || typeof map !== "object" || Array.isArray(map)) return 0;
+    var n = Object.keys(map).filter(function (k) { return map[k]; }).length;
+    writeJSON(storageKey, {});
+    return n;
+  }
   // 名前キーの記録を id キーへ移す（id の記録がまだ無いものだけ。今のページの移行処理と同じ）
   function migrateNameKeys(compKey, authKey, items) {
     var comp = readJSON(compKey, {}), auth = readJSON(authKey, {});
@@ -1455,6 +1523,15 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
       });
     },
     clearFood: function (petId, type, foodId) { return removeRaw(petFoodKey(petId, type, foodId)); },
+    // すべてのペットの、エサの記録（好き・嫌い・あげた）を消す。ペットの一覧（名前）は残す。
+    // 昔の形のキー（pet_{id}_{種類}_{並び順}）も消す（残すと、あとで今の形へ移されてもどってしまうため）。消した数を返す
+    resetFoods: function () {
+      var n = 0;
+      storageKeys().forEach(function (key) {
+        if (/^pet_\d+_(dog|cat)_food_/.test(key) || /^pet_\d+_(dog|cat)_\d+$/.test(key)) { if (removeRaw(key)) n++; }
+      });
+      return n;
+    },
     foodKey: petFoodKey,
     migratedKey: function (petId, type) { return "pet_" + petId + "_" + type + "_migrated_v2"; },
     // pet.html の migrateLegacyFoodKeys と同じ：昔の「pet_{id}_{種類}_{エサの並び順}」を「pet_{id}_{種類}_food_{エサのid}」へ移す。
@@ -1614,6 +1691,8 @@ body.has-bug-timer.bug-timer-open #toast{ bottom:calc(400px + env(safe-area-inse
     recordPlace: recordPlace,
     getRecord: getRecord,
     setRecord: setRecord,
+    resetRecords: resetRecords,
+    resetMap: resetMap,
     migrateCreatureNameKeys: migrateCreatureNameKeys,
     migrateFoodNameKeys: migrateFoodNameKeys,
     migrateGardenKeys: migrateGardenKeys,
@@ -5828,6 +5907,97 @@ function renderContact(){
 var downloadsCap = null;
 /*PROTO>*/try{ if(window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(function(d){ downloadsCap = d; }).catch(function(){}); }catch(e){}/*<PROTO*/
 /* ---------- 記録とバックアップ（種類ごとの記録数と、はとぴ図鑑の記録の書き出し・読み込み。中身は HatopiStore.exportBackup / importBackup） ---------- */
+/* ---------- 記録のリセット（記録とバックアップのページ） ----------
+   まちがえて付けた記録を消して、つけなおしたいとき用。消すのは選んだものだけ。図鑑は種類（魚・虫…）もえらべる。
+   消す前に、消える数を出して確かめる。「書き出してからリセット」で、先にバックアップのファイルを保存できる */
+var RESET_OTHERS = [
+  ["pets", function(){ return T("nu_rs_pets","ペットのエサ（好き・嫌い・あげた）"); }],
+  ["achievements", function(){ return T("nu_rs_ach","実績の達成"); }],
+  ["shop", function(){ return T("nu_rs_shop","トレンド商店の購入"); }],
+  ["orderTrend", function(){ return T("nu_rs_ot","オーダートレンドの入手"); }],
+  ["codes", function(){ return T("nu_rs_codes","ギフトコードの受け取り"); }],
+  ["puzzles", function(){ return T("nu_rs_puzzles","パズルの記録（持っている・遊んだ）"); }]
+];
+var RESET_MAP_KEY = { achievements:"achievements", shop:"shopChecked", orderTrend:"orderTrendOwned", codes:"receivedCodes" };
+function resetSectionHTML(){
+  return ('<article class="doc" id="resetSec"><h2 class="sec">'+T("nu_rs_title","記録のリセット")+'</h2>')
+    + '<p>'+T("nu_rs_lead","まちがえて付けた記録を消して、つけなおしたいときに使います。消した記録はもとにもどせないので、先にバックアップのファイルを書き出しておくと安心です。")+'</p>'
+    + '<div class="rs-group"><h3>'+T("nu_433459b7e6","はとぴ図鑑")+'</h3><div class="rs-checks">'
+    +   '<label><input type="checkbox" data-rs="comp"> '+T("nu_rs_comp","★（★5・コンプ）")+'</label>'
+    +   '<label><input type="checkbox" data-rs="auth"> '+T("nu_rs_auth","認証（認証マスター）")+'</label></div>'
+    +   '<div class="rs-cats" role="group" aria-label="'+T("nu_rs_cats","消す種類")+'"><span class="rs-small">'+T("nu_rs_cats_note","消す種類（おして選ぶ・外す）")+'</span>'
+    +     CATALOG_ORDER.map(function(k){ return '<button type="button" data-rs-cat="'+k+'" aria-pressed="true">'+CATALOG_META[k].noun+'</button>'; }).join("")
+    +   '</div></div>'
+    + '<div class="rs-group"><h3>'+T("nu_rs_others","そのほか")+'</h3><div class="rs-checks">'
+    +   RESET_OTHERS.map(function(o){ return '<label><input type="checkbox" data-rs="'+o[0]+'"> '+o[1]()+'</label>'; }).join("")
+    + '</div></div>'
+    + '<div class="bk-btns"><button type="button" class="btn danger" id="rsBackup">'+T("nu_rs_backup_go","書き出してからリセット")+'</button><button type="button" class="btn solid danger" id="rsGo">'+T("nu_rs_go","リセットする")+'</button></div>'
+    + '<p class="note">'+T("nu_rs_note","表示の設定（テーマ・言語・サーバーなど）と、ペットの一覧（名前）は消えません。")+'</p>'
+    + '</article>';
+}
+// 選んだものと、それぞれ消える数（付いている記録の数）
+function resetPlan(){
+  var sec = document.getElementById("resetSec"), on = {};
+  sec.querySelectorAll("[data-rs]").forEach(function(c){ on[c.getAttribute("data-rs")] = c.checked; });
+  var cats = []; sec.querySelectorAll("[data-rs-cat]").forEach(function(b){ if(b.getAttribute("aria-pressed") === "true") cats.push(b.getAttribute("data-rs-cat")); });
+  var lines = [], total = 0;
+  if(on.comp || on.auth) cats.forEach(function(k){
+    var c = 0, a = 0;
+    (CATALOG[k] || []).forEach(function(it){ var r = S.getRecord(k, it); if(on.comp && r.comp) c++; if(on.auth && r.auth) a++; });
+    if(on.comp) { lines.push(T("nu_rs_line_comp","{cat}の★ {n}件", {cat: CATALOG_META[k].noun, n: c})); total += c; }
+    if(on.auth && (CATALOG[k] || []).some(function(it){ return it.auth !== false; })) { lines.push(T("nu_rs_line_auth","{cat}の認証 {n}件", {cat: CATALOG_META[k].noun, n: a})); total += a; }
+  });
+  function countMap(key){ var m = lsGet(key, {}); return (m && typeof m === "object") ? Object.keys(m).filter(function(k){ return m[k]; }).length : 0; }
+  RESET_OTHERS.forEach(function(o){
+    if(!on[o[0]]) return;
+    var n = 0;
+    if(o[0] === "pets"){ try{ for(var i = 0; i < localStorage.length; i++){ var key = localStorage.key(i); if(/^pet_\d+_(dog|cat)_food_/.test(key) || /^pet_\d+_(dog|cat)_\d+$/.test(key)) n++; } }catch(e){} }
+    else if(o[0] === "puzzles"){ n = countMap(S.KEYS.puzzlePlayed); var po = lsGet(S.KEYS.puzzleOwned, {}); if(po && typeof po === "object") n += Object.keys(po).filter(function(k){ return po[k] && po[k].owned; }).length; }
+    else n = countMap(S.KEYS[RESET_MAP_KEY[o[0]]]);
+    lines.push(o[1]() + " " + T("nu_rs_count","{n}件", {n: n})); total += n;
+  });
+  return { on: on, cats: cats, lines: lines, total: total, any: lines.length > 0 };
+}
+function doReset(plan){
+  var on = plan.on;
+  if(on.comp || on.auth) plan.cats.forEach(function(k){ S.resetRecords(k, CATALOG[k] || [], { comp: !!on.comp, auth: !!on.auth }); });
+  if(on.pets) S.pets.resetFoods();
+  ["achievements", "shop", "orderTrend", "codes"].forEach(function(k){ if(on[k]) S.resetMap(S.KEYS[RESET_MAP_KEY[k]]); });
+  if(on.puzzles){ S.resetMap(S.KEYS.puzzlePlayed); S.resetMap(S.KEYS.puzzleOwned); }
+}
+function bindResetSection(){
+  var sec = document.getElementById("resetSec"); if(!sec) return;
+  sec.querySelectorAll("[data-rs-cat]").forEach(function(b){ b.addEventListener("click", function(){ b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); }); });
+  function run(withBackup){
+    var plan = resetPlan();
+    if(!plan.any){ toast(T("nu_rs_none_selected","消すものを選んでください")); return; }
+    if(!plan.total){ toast(T("nu_rs_nothing","選んだものには、消す記録がありません")); return; }
+    if(!confirm(T("nu_rs_confirm","次の記録を消します。もとにもどせません。よろしいですか？") + "\n\n・" + plan.lines.join("\n・"))) return;
+    if(withBackup) exportBackupFile();
+    doReset(plan);
+    toast(T("nu_rs_done","記録をリセットしました"));
+    setTimeout(function(){ location.reload(); }, withBackup ? 1200 : 600);
+  }
+  document.getElementById("rsGo").addEventListener("click", function(){ run(false); });
+  document.getElementById("rsBackup").addEventListener("click", function(){ run(true); });
+}
+// 記録をファイルに書き出す（記録とバックアップのページの「書き出す」と、リセットの前のバックアップで使う）
+function exportBackupFile(){
+  var data = S.exportBackup();
+  var json = JSON.stringify(data, null, 1), name = "hatopilist-backup-" + data.savedAt.slice(0, 10) + ".json";
+  /* 試作ページ（claude.ai のアーティファクト）では downloads の仕組みで保存する。本サイトでは通常のダウンロード（downloadsCap は使わない） */
+  if(downloadsCap){
+    downloadsCap.save({ filename:name, data:json }).then(function(){ toast(T("nu_c019c70790","書き出しました")); }).catch(function(err){
+      if(err && err.code === "declined") return;
+      toast(T("nu_62ab387e03","書き出せませんでした"));
+    });
+    return;
+  }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  toast(T("nu_c019c70790","書き出しました"));
+}
 function renderRecord(){
   var achN = 0; try{ var ag = lsGet(S.KEYS.achievements, {}); achN = Object.keys(ag).filter(function(k){ return ag[k]; }).length; }catch(e){}
   function bar(label, st, cls){
@@ -5845,26 +6015,13 @@ function renderRecord(){
   + ('<article class="doc"><h2 class="sec">'+T("nu_8f38c88202",'バックアップ')+'</h2><p>'+T("nu_cb5e087e3a",'図鑑・実績・商店・オーダー・ペット・ギフトコード・今日やることリストの記録と、表示の設定を、ファイルに書き出せます。スマホを買いかえる前や、ブラウザを変える前に、ファイルを残しておいてください。')+' '+T("nu_puzzle_backup",'パズルの記録も書き出せます。')+'</p>')
   +   ('<div class="bk-btns"><button type="button" class="btn solid" id="bkExp">'+T("nu_626b5ac4a2",'書き出す')+'</button><label class="btn">'+T("nu_0f631d75cb",'読み込む')+'<input type="file" id="bkImp" accept="application/json" hidden></label></div>')
   +   ('<p class="note">'+T("nu_f2e6f6bc54",'読みこむと、ファイルに入っている記録で上書きします（ファイルに無い記録は残ります）。今までのホームの「バックアップ・端末移行」や、ペットページで作ったバックアップも読みこめます。')+'</p></article>')
+  + resetSectionHTML()
   + ('<article class="doc"><h2 class="sec">'+T("nu_a2hs_sec","ホーム画面に追加")+'</h2><p>'+T("nu_a2hs_secp","ホーム画面に追加すると、アプリのようにすぐに開けます。iPhone では、収穫の通知もホーム画面から開いたときだけ届きます。")+'</p>'
   +   '<div class="bk-btns"><button type="button" class="btn" id="a2Show">'+T("nu_a2hs_how","追加のしかたを見る")+'</button></div></article></div>');
   var a2Btn = document.getElementById("a2Show");
   if(a2Btn) a2Btn.addEventListener("click", a2Open);
-  document.getElementById("bkExp").addEventListener("click", function(){
-    var data = S.exportBackup();
-    var json = JSON.stringify(data, null, 1), name = "hatopilist-backup-" + data.savedAt.slice(0, 10) + ".json";
-    /* 試作ページ（claude.ai のアーティファクト）では downloads の仕組みで保存する。本サイトでは通常のダウンロード（downloadsCap は使わない） */
-    if(downloadsCap){
-      downloadsCap.save({ filename:name, data:json }).then(function(){ toast(T("nu_c019c70790","書き出しました")); }).catch(function(err){
-        if(err && err.code === "declined") return;
-        toast(T("nu_62ab387e03","書き出せませんでした"));
-      });
-      return;
-    }
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
-    a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    toast(T("nu_c019c70790","書き出しました"));
-  });
+  bindResetSection();
+  document.getElementById("bkExp").addEventListener("click", function(){ exportBackupFile(); });
   document.getElementById("bkImp").addEventListener("change", function(e){
     var f = e.target.files[0]; e.target.value = ""; if(!f) return;
     f.text().then(function(t){
@@ -6143,8 +6300,63 @@ function route(){
   }
   if(key === "home") renderHome();
   else if(ROUTES[key]) ROUTES[key]();
+  applyIconSize();
   window.scrollTo(0,0);
 }
+/* ---------- 表示の大きさ（小・中・大） ----------
+   前のサイト（js/icon-size.js）と同じく、ページごとに hatopiIconSize_{ページ名} へ "small" | "medium" | "large" で保存する
+   （前のサイトで選んでいた大きさを、そのまま引き継ぐ）。図鑑の生き物・いま出現中は index、料理は foods、作物・花は garden */
+var ICON_SIZES = ["small", "medium", "large"];
+function iconSizePageKey(){
+  var k = lastRouteKey;
+  if(k === "zukan" || k === "foods" || k === "garden") return zukanCat === "food" ? "foods" : (zukanCat === "crop" || zukanCat === "flower") ? "garden" : "index";
+  if(k === "now") return "index";
+  if(k === "puzzles" || k === "achievements" || k === "shop" || k === "order-trend" || k === "pet") return k;
+  return null;
+}
+function iconSizeOf(pk){
+  var v = null;
+  try{ v = localStorage.getItem("hatopiIconSize_" + pk) || localStorage.getItem("hatopiIconSize"); }catch(e){}
+  return ICON_SIZES.indexOf(v) !== -1 ? v : "medium";
+}
+function applyIconSize(){
+  var pk = iconSizePageKey();
+  if(!pk){ delete document.body.dataset.iconSize; return; }
+  var v = iconSizeOf(pk);
+  if(document.body.dataset.iconSize !== v){ document.body.dataset.iconSize = v; requestAnimationFrame(nameRelayoutAll); }
+  document.querySelectorAll("[data-sz]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-sz") === v)); });
+}
+function sizeSwitchHTML(){
+  return '<div class="sz-switch" role="group" aria-label="'+T("nu_sz_label","表示の大きさ")+'">'
+    + [["small",T("nu_sz_s","小")],["medium",T("nu_sz_m","中")],["large",T("nu_sz_l","大")]].map(function(x){ return '<button type="button" data-sz="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'; }).join("")
+    + '</div>';
+}
+// 一覧（.tile-grid）があるページに、小・中・大の切りかえを置く（件数の行があればその中、なければ一覧の上）
+var szPending = false;
+function ensureSizeSwitch(){
+  szPending = false;
+  var page = document.getElementById("page");
+  if(!page || !iconSizePageKey()){ applyIconSize(); return; }
+  if(!page.querySelector(".sz-switch") && page.querySelector(".tile-grid")){
+    var meta = page.querySelector(".metarow");
+    if(meta){
+      var sel = meta.querySelector("select");
+      if(sel) sel.insertAdjacentHTML("beforebegin", sizeSwitchHTML()); else meta.insertAdjacentHTML("beforeend", sizeSwitchHTML());
+    } else {
+      var host = page.querySelector("#pageBody") || page.querySelector(".tile-grid").parentNode;
+      host.insertAdjacentHTML("afterbegin", '<div class="sz-row"><span>'+T("nu_sz_label","表示の大きさ")+'</span>'+sizeSwitchHTML()+'</div>');
+    }
+  }
+  applyIconSize();
+}
+new MutationObserver(function(){ if(!szPending){ szPending = true; requestAnimationFrame(ensureSizeSwitch); } })
+  .observe(document.getElementById("page"), { childList:true, subtree:true });
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-sz]"); if(!b) return;
+  var pk = iconSizePageKey(); if(!pk) return;
+  try{ localStorage.setItem("hatopiIconSize_" + pk, b.getAttribute("data-sz")); }catch(err){}
+  applyIconSize();
+});
 // 戻る・進む・#の変化（本サイトでは popstate と hashchange が両方来ることがあるので、同じアドレスなら1回だけ）
 function routeFromEvent(){ if(location.href === lastRouteHref) return; route(); }
 window.addEventListener("hashchange", routeFromEvent);
