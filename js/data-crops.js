@@ -335,4 +335,23 @@ const cropData = [
     eventName: "幽夜の集い",
     bookIndex: 21,
   },
-];
+  {id:"crop_22",
+    // 奇想経営シーズン限定（12/19 6:00から）。種の値段・育つ時間・売値は1サイトのみ（仮）。ほかのシーズン作物と同じ値
+    name: "ブロッコリー",
+    nameI18n:{"ja":"ブロッコリー","en":"Broccoli","zh-CN":"西兰花","zh-TW":"青花菜","ko":"브로콜리","th":"บรอกโคลี"},
+    img: "./images/crops/broccoli.webp",
+    seedImg: "./images/crops/seed_broccoli.webp",
+    level: 1,
+    growTime: 15,
+    seedPrice: 10,
+    prices: [30],
+    weedCount: 3,
+    auth: false,
+    season: true,
+    eventName: "奇想経営シーズン",
+    releaseAt: "2026-12-19T06:00:00+09:00",
+    endAt: "2027-01-30T06:00:00+09:00",
+    bookIndex: 22,
+  },
+].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
+.map(c => (c.endAt && Date.now() >= Date.parse(c.endAt) ? { ...c, ended:true } : c)); // endAt：この日時を過ぎたら「終了」にする
