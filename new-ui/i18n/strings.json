@@ -2943,10 +2943,6 @@
   "ja": "表示する記録",
   "ctx": "manual"
  },
- "nu_puzzle_references": {
-  "ja": "参考資料",
-  "ctx": "manual"
- },
  "nu_puzzle_sale_coins": {
   "ja": "{n}コイン",
   "ctx": "manual"

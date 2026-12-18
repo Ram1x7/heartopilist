@@ -146,16 +146,17 @@ const CACHE_FILES = [
   "./locales/zh-TW.json?v=91",
   "./manifest.json",
   // >>> 新UI（new-ui/build/make_site.py が書く）
-  "./new-ui/css/app.css?v=070d5169",
+  "./new-ui/css/app.css?v=d87cada6",
   "./js/hatopi-store.js?v=a115d82d",
   "./new-ui/js/hatopi-data.js?v=3c965bc9",
-  "./new-ui/js/hatopi-cutouts.js?v=8f89c1f5",
-  "./new-ui/js/app.js?v=7a28dfae",
-  "./locales/new-ui-en.json?v=8b5e16bd",
-  "./locales/new-ui-zh-CN.json?v=8b5e16bd",
-  "./locales/new-ui-zh-TW.json?v=8b5e16bd",
-  "./locales/new-ui-ko.json?v=8b5e16bd",
-  "./locales/new-ui-th.json?v=8b5e16bd",
+  "./new-ui/js/hatopi-cutouts.js?v=6e4e1991",
+  "./new-ui/js/app.js?v=541280e7",
+  "./locales/new-ui-en.json?v=916abe71",
+  "./locales/new-ui-zh-CN.json?v=916abe71",
+  "./locales/new-ui-zh-TW.json?v=916abe71",
+  "./locales/new-ui-ko.json?v=916abe71",
+  "./locales/new-ui-th.json?v=916abe71",
+  "./js/data-puzzles.js",
   // <<< 新UI
 ];
 
