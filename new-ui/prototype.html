@@ -746,8 +746,6 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .puzzle-entry input{ width:18px; height:18px; flex:none; accent-color:var(--acc); }
 .puzzle-filter{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; }
 .puzzle-filter select{ font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--card-b); border-radius:10px; min-height:36px; padding:2px 7px; }
-.puzzle-references{ font-size:12px; color:var(--ink2); margin:16px 0 0; }
-.puzzle-references a{ color:var(--acc); }
 .spot-btn{ width:100%; min-height:40px; border-radius:999px; border:1.5px solid var(--acc); background:var(--paper); color:var(--acc); font-weight:700; font-size:11.5px; line-height:1.25; cursor:pointer; font-family:inherit; padding:4px 6px; word-break:keep-all; }
 
 .task-row{ display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
@@ -3375,10 +3373,6 @@ function renderPuzzleDex(){
       }).join("")+'</select></label>'
     + '<div class="metarow"><span><b class="num" id="puzzleCount" aria-live="polite"></b></span></div></div>'
     + '<div id="puzzleEntries" class="puzzle-grid">'+loadingHTML()+'</div>'
-    + '<p class="puzzle-references">'+escHTML(T("nu_puzzle_references","参考資料"))+'　'
-    + '<a href="https://hatopedia.com/ja/puzzles/" target="_blank" rel="noopener noreferrer">HatoPedia</a> · '
-    + '<a href="https://gamerch.com/heartopia/971243" target="_blank" rel="noopener noreferrer">Gamerch</a> · '
-    + '<a href="https://tidebell.com/items?c=other%2Fjigsawpuzzlefinish" target="_blank" rel="noopener noreferrer">Tidebell</a></p>'
     + '</div>';
   bindZukanTabs(page,"puzzles");
   var filter = document.getElementById("puzzleFilter"), search = document.getElementById("puzzleSearch");
