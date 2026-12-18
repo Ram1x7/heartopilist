@@ -308,7 +308,8 @@ for p in PAGES:
 BEGIN, END = "  // >>> 新UI（new-ui/build/make_site.py が書く）", "  // <<< 新UI"
 entries = ['"%s",' % u for u in [css_url] + core_scripts + ["./locales/new-ui-%s.json?v=%s" % (l, nu_ver) for l in LANGS]]
 # 新しい画面が読むデータで、まだ一覧に無いもの
-listed = set(re.findall(r'"\./([^"?]+)', sw))
+# （この一覧の中のものは数えない。数えると、2回目に流したときに一覧から消えてしまう）
+listed = set(re.findall(r'"\./([^"?]+)', re.sub(re.escape(BEGIN) + r"[\s\S]*?" + re.escape(END), "", sw)))
 entries += ['"./js/%s",' % f for f in data_files if "js/" + f not in listed]
 block = BEGIN + "\n" + "\n".join("  " + e for e in entries) + "\n" + END
 if BEGIN in sw:
