@@ -146,11 +146,11 @@ const CACHE_FILES = [
   "./locales/zh-TW.json?v=91",
   "./manifest.json",
   // >>> 新UI（new-ui/build/make_site.py が書く）
-  "./new-ui/css/app.css?v=d87cada6",
+  "./new-ui/css/app.css?v=e4372149",
   "./js/hatopi-store.js?v=a115d82d",
   "./new-ui/js/hatopi-data.js?v=3c965bc9",
   "./new-ui/js/hatopi-cutouts.js?v=6e4e1991",
-  "./new-ui/js/app.js?v=541280e7",
+  "./new-ui/js/app.js?v=2481483f",
   "./locales/new-ui-en.json?v=916abe71",
   "./locales/new-ui-zh-CN.json?v=916abe71",
   "./locales/new-ui-zh-TW.json?v=916abe71",
