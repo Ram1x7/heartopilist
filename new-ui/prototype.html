@@ -733,17 +733,9 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .spot-addr{ font-size:15px; font-weight:700; }
 .today-actions{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .weekly-item input{ width:22px; height:22px; margin:0; flex:none; accent-color:var(--acc); }
-.puzzle-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:12px; }
-.puzzle-entry{ background:var(--paper); border:1px solid var(--card-b); border-radius:18px; padding:12px; min-width:0; }
-.puzzle-head{ display:flex; align-items:center; gap:10px; }
-.puzzle-head img{ width:48px; height:48px; object-fit:contain; flex:none; }
-.puzzle-head h2{ font-size:16px; line-height:1.5; margin:0; overflow-wrap:anywhere; }
-.puzzle-facts{ display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 10px; font-size:13px; margin:10px 0; }
-.puzzle-facts dt{ font-weight:700; }
-.puzzle-facts dd{ margin:0; overflow-wrap:anywhere; }
-.puzzle-checks{ display:flex; flex-wrap:wrap; gap:6px 12px; padding-top:7px; border-top:1px solid var(--line); }
-.puzzle-entry label{ display:flex; align-items:center; gap:3px; font-size:12px; }
-.puzzle-entry input{ width:18px; height:18px; flex:none; accent-color:var(--acc); }
+.puzzle-checks{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:14px 0 4px; }
+.puzzle-checks label{ display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; cursor:pointer; }
+.puzzle-checks input{ width:20px; height:20px; flex:none; accent-color:var(--acc); }
 .puzzle-filter{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; }
 .puzzle-filter select{ font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--card-b); border-radius:10px; min-height:36px; padding:2px 7px; }
 .spot-btn{ width:100%; min-height:40px; border-radius:999px; border:1.5px solid var(--acc); background:var(--paper); color:var(--acc); font-weight:700; font-size:11.5px; line-height:1.25; cursor:pointer; font-family:inherit; padding:4px 6px; word-break:keep-all; }
@@ -2495,6 +2487,7 @@ function navIcon(name){
 // 本サイト js/icons.js と同じアイコン：★は線の星（ON/OFFで形は同じ・色だけ変わる）、認証は beginner.png（未認証）／master.png（認証マスター）の画像
 function starIcon(on){ return '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 14 9l5.2.5-4 3.4 1.2 5.1L12 15.6l-4.4 2.4 1.2-5.1-4-3.4L9.9 9Z"/></svg>'; }
 function medalIcon(on, size){ var sz = size || 16; return '<img loading="lazy" decoding="async" class="icon" src="'+CUR_IMG[on ? "master" : "beginner"]+'" width="'+sz+'" height="'+sz+'" style="width:'+sz+'px;height:'+sz+'px;" alt="">'; }
+function puzzlePieceIcon(on){ return '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h3.2a2.3 2.3 0 1 1 4.6 0H16v3.2a2.3 2.3 0 1 1 0 4.6V19h-3.2a2.3 2.3 0 1 0-4.6 0H5v-3.2a2.3 2.3 0 1 0 0-4.6Z"/></svg>'; }
 function checkSquareIcon(on){ return '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on ? '<path d="m5 12.5 4.5 4.5L19 7"/>' : '<rect x="4" y="4" width="16" height="16" rx="3.2"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/>')+'</svg>'; }
 function searchIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>'; }
 function filterIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'; }
@@ -3362,6 +3355,35 @@ function puzzleOwned(entry){
 function puzzlePlayed(entry){
   return S.puzzlePlayed.get(entry.id) || entry.links.some(function(link){ return S.puzzlePlayed.get(link.key); });
 }
+function openPuzzleDetail(entry, setField, redraw){
+  var modal = document.getElementById("catModal"), box = document.getElementById("catModalBox");
+  function paint(){
+    var name = puzzleName(entry), owned = puzzleOwned(entry), played = puzzlePlayed(entry);
+    var sale = Number.isFinite(entry.data.sellPrice)
+      ? curIcon("coin",16)+'<span>'+escHTML(T("nu_puzzle_sale_coins","{n}コイン",{n:entry.data.sellPrice.toLocaleString(LANG)}))+'</span>'
+      : escHTML(T("nu_puzzle_unknown","未確認"));
+    box.innerHTML = '<h3 class="cm-name">'+escHTML(name)+'</h3>'
+      + '<div class="cm-img">'+(entry.img ? '<img decoding="async" src="'+escHTML(imgSrc(entry.img))+'" alt="">' : '<div class="emoji-fallback">🧩</div>')+'</div>'
+      + '<div class="cm-info">'
+      +   '<div class="cm-row"><span class="cm-label">'+T("nu_puzzle_acquire","入手方法")+'</span><span class="cm-value">'+puzzleAcquireHTML(entry)+'</span></div>'
+      +   '<div class="cm-row"><span class="cm-label">'+T("nu_puzzle_sale","売価")+'</span><span class="cm-value">'+sale+'</span></div>'
+      + '</div>'
+      + '<div class="puzzle-checks">'+[["owned",owned,T("nu_puzzle_owned","所持")],["played",played,T("nu_puzzle_played","プレイ済み")]].map(function(m){
+          return '<label><input type="checkbox" data-puzzle-field="'+m[0]+'"'+(m[1]?' checked':'')+'>'+escHTML(m[2])+'</label>';
+        }).join("")+'</div>'
+      + '<button type="button" class="cm-close" data-close-sheet>'+T("nu_27014d458d",'閉じる')+'</button>';
+    box.querySelector(".cm-close").addEventListener("click", closeSheet);
+    box.querySelectorAll("[data-puzzle-field]").forEach(function(check){
+      check.addEventListener("change", function(){
+        setField(entry, check.dataset.puzzleField, check.checked);
+        if(check.checked && typeof celebrate === "function") celebrate(check);
+        redraw();
+      });
+    });
+  }
+  paint();
+  openSheet(modal);
+}
 function renderPuzzleDex(){
   var page = document.getElementById("page");
   var modes = [["all",T("nu_271d1ff5e9","すべて")],["owned",T("nu_puzzle_owned","所持")],["unowned",T("nu_puzzle_unowned","未所持")],
@@ -3372,7 +3394,7 @@ function renderPuzzleDex(){
         return '<option value="'+mode[0]+'">'+escHTML(mode[1])+'</option>';
       }).join("")+'</select></label>'
     + '<div class="metarow"><span><b class="num" id="puzzleCount" aria-live="polite"></b></span></div></div>'
-    + '<div id="puzzleEntries" class="puzzle-grid">'+loadingHTML()+'</div>'
+    + '<div id="puzzleEntries" class="tile-grid">'+loadingHTML()+'</div>'
     + '</div>';
   bindZukanTabs(page,"puzzles");
   var filter = document.getElementById("puzzleFilter"), search = document.getElementById("puzzleSearch");
@@ -3393,35 +3415,42 @@ function renderPuzzleDex(){
       var names = [name,entry.name].concat(entry.data.aliases || [],entry.links.map(function(link){ return link.item.name; }));
       if(query && !names.some(function(label){ return puzzleSearchKey(label).indexOf(query) >= 0; })) return "";
       shown++;
-      var sale = Number.isFinite(entry.data.sellPrice)
-        ? curIcon("coin",16)+'<span>'+escHTML(T("nu_puzzle_sale_coins","{n}コイン",{n:entry.data.sellPrice.toLocaleString(LANG)}))+'</span>'
-        : escHTML(T("nu_puzzle_unknown","未確認"));
-      return '<article class="puzzle-entry" data-puzzle-i="'+i+'" data-puzzle-id="'+escHTML(entry.id)+'"><div class="puzzle-head">'
-        + (entry.img ? '<img loading="lazy" decoding="async" src="'+escHTML(imgSrc(entry.img))+'" alt="">' : '')
-        + '<h2>'+escHTML(name)+'</h2></div>'
-        + '<dl class="puzzle-facts"><dt>'+T("nu_puzzle_acquire","入手方法")+'</dt><dd>'+puzzleAcquireHTML(entry)+'</dd>'
-        + '<dt>'+T("nu_puzzle_sale","売価")+'</dt><dd>'+sale+'</dd></dl><div class="puzzle-checks">'
-        + [["owned",owned,modes[1][1]],["played",played,modes[3][1]]].map(function(mode){
-            return '<label><input type="checkbox" data-puzzle-field="'+mode[0]+'" aria-label="'+escHTML(name+" "+mode[2])+'"'+(mode[1]?' checked':'')+'>'+escHTML(mode[2])+'</label>';
-          }).join("")+'</div></article>';
+      var ownLabel = T("nu_puzzle_owned","所持"), playLabel = T("nu_puzzle_played","プレイ済み");
+      return '<div class="titem'+(owned?" is-comp":"")+(played?" is-auth":"")+'" data-puzzle-i="'+i+'">'
+        + '<button class="hit" data-puzzle-open="'+i+'" aria-label="'+escHTML(name)+escHTML(T("nu_15b697f42e",'の詳細を見る'))+'"></button>'
+        + '<div class="img-wrap">'
+        +   '<button class="check-btn'+(owned?" checked":"")+'" data-puzzle-toggle="owned" aria-pressed="'+owned+'" aria-label="'+escHTML(name+" "+ownLabel)+'">'+checkSquareIcon(owned)+'</button>'
+        +   '<button class="auth-btn'+(played?" checked":"")+'" data-puzzle-toggle="played" aria-pressed="'+played+'" aria-label="'+escHTML(name+" "+playLabel)+'">'+puzzlePieceIcon(played)+'</button>'
+        +   (entry.img ? '<img loading="lazy" decoding="async" src="'+escHTML(imgSrc(entry.img))+'" alt="">' : '<div class="emoji-fallback">🧩</div>')
+        + '</div>'
+        + '<div class="item-name">'+escHTML(name)+'</div>'
+        + (Number.isFinite(entry.data.sellPrice) ? '<div class="tile-price">'+curIcon("coin",14)+entry.data.sellPrice.toLocaleString(LANG)+'</div>' : '')
+      + '</div>';
     }).join("");
     count.textContent = T("nu_puzzle_count","{n}件",{n:shown});
     grid.innerHTML = rows || '<p class="badge-note">'+escHTML(T("nu_puzzle_empty","該当するパズルがありません。"))+'</p>';
   }
   filter.addEventListener("change",function(){ puzzleFilters.record = filter.value; draw(); });
   search.addEventListener("input",function(){ puzzleFilters.query = search.value; draw(); });
-  grid.addEventListener("change",function(event){
-    var check = event.target;
-    if(!check.matches("[data-puzzle-field]")) return;
-    var i = check.closest("[data-puzzle-i]").dataset.puzzleI;
-    var entry = entries[Number(i)], field = check.dataset.puzzleField;
-    if(field === "owned") S.puzzleOwned.set(entry.id,check.checked);
+  function setPuzzleField(entry, field, on){
+    if(field === "owned") S.puzzleOwned.set(entry.id,on);
     else {
-      S.puzzlePlayed.set(entry.id,check.checked);
-      entry.links.forEach(function(link){ if(link.key !== entry.id) S.puzzlePlayed.set(link.key,check.checked); });
+      S.puzzlePlayed.set(entry.id,on);
+      entry.links.forEach(function(link){ if(link.key !== entry.id) S.puzzlePlayed.set(link.key,on); });
     }
+  }
+  grid.addEventListener("click",function(event){
+    var btn = event.target.closest && event.target.closest("[data-puzzle-toggle],[data-puzzle-open]");
+    if(!btn || !entries) return;
+    var i = btn.closest("[data-puzzle-i]").dataset.puzzleI, entry = entries[Number(i)];
+    if(btn.hasAttribute("data-puzzle-open")){ openPuzzleDetail(entry, setPuzzleField, draw); return; }
+    var field = btn.dataset.puzzleToggle;
+    var on = !(field === "owned" ? puzzleOwned(entry) : puzzlePlayed(entry));
+    setPuzzleField(entry, field, on);
+    if(on && typeof celebrate === "function") celebrate(btn);
     draw();
-    (grid.querySelector('[data-puzzle-i="'+i+'"] [data-puzzle-field="'+field+'"]') || filter).focus({preventScroll:true});
+    var again = grid.querySelector('[data-puzzle-i="'+i+'"] [data-puzzle-toggle="'+field+'"]');
+    if(again) again.focus({preventScroll:true});
   });
   var datasetRequests = sources.map(function(source){
     return new Promise(function(resolve){ needAsset(source.key,resolve); }).then(function(data){ source.data = data; });
