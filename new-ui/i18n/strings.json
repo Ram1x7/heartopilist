@@ -771,10 +771,6 @@
   "ja": "はとぴ図鑑",
   "ctx": "+     '<h1 class=\"ph-title\">はとぴ図鑑</h1>'"
  },
- "nu_35dc55b047": {
-  "ja": "生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をまとめて検索、絞り込みできます。",
-  "ctx": "+     '<p class=\"ph-sub\">生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻をまとめて検索、絞り込みできます。</p>'+helpBtn()"
- },
  "nu_c32b481d2a": {
   "ja": "絞り込み",
   "ctx": "+       '<button class=\"fbtn\" id=\"openFilter\">'+filterIcon()+'<span>絞り込み</span>'+(zukanActiveFilterCount()?'<span class=\"fbadge\">'+zukanActiveFilterCount()+'</s"
@@ -2849,6 +2845,234 @@
  },
  "nu_food_search": {
   "ja": "料理名・材料で検索",
+  "ctx": "manual"
+ },
+ "nu_top_menu": {
+  "ja": "メニュー",
+  "ctx": "manual"
+ },
+ "nu_zukan_puzzles": {
+  "ja": "生き物・料理・園芸・雪像・砂像・かぼちゃ・貝殻・パズルを検索できます。",
+  "ctx": "manual"
+ },
+ "nu_puzzle_tab": {
+  "ja": "パズル",
+  "ctx": "manual"
+ },
+ "nu_puzzle_general": {
+  "ja": "カー・チン雑貨商店",
+  "ctx": "manual"
+ },
+ "nu_puzzle_bubble": {
+  "ja": "バブル",
+  "ctx": "manual"
+ },
+ "nu_puzzle_animal": {
+  "ja": "動物の親密度報酬",
+  "ctx": "manual"
+ },
+ "nu_puzzle_dolphin": {
+  "ja": "イルカの親密度報酬",
+  "ctx": "manual"
+ },
+ "nu_puzzle_dream": {
+  "ja": "ドリーム「パズル」の報酬",
+  "ctx": "manual"
+ },
+ "nu_puzzle_rumor": {
+  "ja": "噂話",
+  "ctx": "manual"
+ },
+ "nu_puzzle_dreamlight": {
+  "ja": "ドリームライトフェスのフェスショップ",
+  "ctx": "manual"
+ },
+ "nu_puzzle_whale": {
+  "ja": "ホエールシーズンのトレンド商店",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_whale": {
+  "ja": "ホエールシーズン",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_dreamlight": {
+  "ja": "ドリームライト",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_whimsy": {
+  "ja": "奇想経営シーズン",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_winter": {
+  "ja": "スノーシーズン",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_shop": {
+  "ja": "{event}のトレンド商店",
+  "ctx": "manual"
+ },
+ "nu_puzzle_event_related": {
+  "ja": "{event}関連（入手条件は確認中）",
+  "ctx": "manual"
+ },
+ "nu_puzzle_unknown": {
+  "ja": "未確認",
+  "ctx": "manual"
+ },
+ "nu_puzzle_owned": {
+  "ja": "所持",
+  "ctx": "manual"
+ },
+ "nu_puzzle_unowned": {
+  "ja": "未所持",
+  "ctx": "manual"
+ },
+ "nu_puzzle_played": {
+  "ja": "プレイ済み",
+  "ctx": "manual"
+ },
+ "nu_puzzle_unplayed": {
+  "ja": "未プレイ",
+  "ctx": "manual"
+ },
+ "nu_puzzle_search": {
+  "ja": "パズル名で検索",
+  "ctx": "manual"
+ },
+ "nu_puzzle_filter": {
+  "ja": "表示する記録",
+  "ctx": "manual"
+ },
+ "nu_puzzle_sale_coins": {
+  "ja": "{n}コイン",
+  "ctx": "manual"
+ },
+ "nu_puzzle_acquire": {
+  "ja": "入手方法",
+  "ctx": "manual"
+ },
+ "nu_puzzle_sale": {
+  "ja": "売価",
+  "ctx": "manual"
+ },
+ "nu_puzzle_count": {
+  "ja": "{n}件",
+  "ctx": "manual"
+ },
+ "nu_puzzle_empty": {
+  "ja": "該当するパズルがありません。",
+  "ctx": "manual"
+ },
+ "nu_puzzle_backup": {
+  "ja": "パズルの記録も書き出せます。",
+  "ctx": "manual"
+ },
+ "nu_rs_pets": {
+  "ja": "ペットのエサ（好き・嫌い・あげた）",
+  "ctx": "manual"
+ },
+ "nu_rs_ach": {
+  "ja": "実績の達成",
+  "ctx": "manual"
+ },
+ "nu_rs_shop": {
+  "ja": "トレンド商店の購入",
+  "ctx": "manual"
+ },
+ "nu_rs_ot": {
+  "ja": "オーダートレンドの入手",
+  "ctx": "manual"
+ },
+ "nu_rs_codes": {
+  "ja": "ギフトコードの受け取り",
+  "ctx": "manual"
+ },
+ "nu_rs_puzzles": {
+  "ja": "パズルの記録（持っている・遊んだ）",
+  "ctx": "manual"
+ },
+ "nu_rs_title": {
+  "ja": "記録のリセット",
+  "ctx": "manual"
+ },
+ "nu_rs_lead": {
+  "ja": "まちがえて付けた記録を消して、つけなおしたいときに使います。消した記録はもとにもどせないので、先にバックアップのファイルを書き出しておくと安心です。",
+  "ctx": "manual"
+ },
+ "nu_rs_comp": {
+  "ja": "★（★5・コンプ）",
+  "ctx": "manual"
+ },
+ "nu_rs_auth": {
+  "ja": "認証（認証マスター）",
+  "ctx": "manual"
+ },
+ "nu_rs_cats": {
+  "ja": "消す種類",
+  "ctx": "manual"
+ },
+ "nu_rs_cats_note": {
+  "ja": "消す種類（おして選ぶ・外す）",
+  "ctx": "manual"
+ },
+ "nu_rs_others": {
+  "ja": "そのほか",
+  "ctx": "manual"
+ },
+ "nu_rs_backup_go": {
+  "ja": "書き出してからリセット",
+  "ctx": "manual"
+ },
+ "nu_rs_go": {
+  "ja": "リセットする",
+  "ctx": "manual"
+ },
+ "nu_rs_note": {
+  "ja": "表示の設定（テーマ・言語・サーバーなど）と、ペットの一覧（名前）は消えません。",
+  "ctx": "manual"
+ },
+ "nu_rs_line_comp": {
+  "ja": "{cat}の★ {n}件",
+  "ctx": "manual"
+ },
+ "nu_rs_line_auth": {
+  "ja": "{cat}の認証 {n}件",
+  "ctx": "manual"
+ },
+ "nu_rs_count": {
+  "ja": "{n}件",
+  "ctx": "manual"
+ },
+ "nu_rs_none_selected": {
+  "ja": "消すものを選んでください",
+  "ctx": "manual"
+ },
+ "nu_rs_nothing": {
+  "ja": "選んだものには、消す記録がありません",
+  "ctx": "manual"
+ },
+ "nu_rs_confirm": {
+  "ja": "次の記録を消します。もとにもどせません。よろしいですか？",
+  "ctx": "manual"
+ },
+ "nu_rs_done": {
+  "ja": "記録をリセットしました",
+  "ctx": "manual"
+ },
+ "nu_sz_label": {
+  "ja": "表示の大きさ",
+  "ctx": "manual"
+ },
+ "nu_sz_s": {
+  "ja": "小",
+  "ctx": "manual"
+ },
+ "nu_sz_m": {
+  "ja": "中",
+  "ctx": "manual"
+ },
+ "nu_sz_l": {
+  "ja": "大",
   "ctx": "manual"
  }
 }

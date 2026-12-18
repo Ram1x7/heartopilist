@@ -1,7 +1,4 @@
 // パズル完成品の名称・入手方法・売価。売価は箱の価格・購入額と別で、未確認は省略。
-// 完成品のアイテム一覧と各アイテムの詳細: https://tidebell.com/items?c=other%2Fjigsawpuzzlefinish
-// 和名・イベントの照合: https://hatopedia.com/ja/puzzles/
-// 入手方法の照合: https://gamerch.com/heartopia/971243
 // トレンド商店・オーダートレンドの詳細と既存記録は図鑑側で照合する。
 const puzzleData = [
   {"id": "puzzle-town-hall", "name": "市庁パズル", "nameI18n": {"en": "Puzzle (Town Hall)"}, "methods": ["generalShop", "bubble"], "sellPrice": 1630},

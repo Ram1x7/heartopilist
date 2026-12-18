@@ -134,6 +134,40 @@
     if (patch && "auth" in patch) setInMap(place.auth, k, patch.auth ? true : null);
     return true;
   }
+  // ── 記録のリセット（まちがえて付けた記録を消して、つけなおしたいとき用。消すのは選んだものだけで、もとにはもどせない） ──
+  // 図鑑：catKey の items の ★（comp）・認証（auth）を消す。id のキーも、古い名前のキーも消す（残すと、あとで id へ移されてもどってしまうため）。
+  // which = { comp: true/false, auth: true/false }。消した記録の数（付いていたものの数）を返す
+  function resetRecords(catKey, items, which) {
+    var place = recordPlace(catKey);
+    if (!place || !which) return 0;
+    var n = 0;
+    [["comp", place.comp], ["auth", place.auth]].forEach(function (p) {
+      if (!which[p[0]]) return;
+      var map = readJSON(p[1], {});
+      if (typeof map !== "object" || Array.isArray(map)) return;
+      var changed = false;
+      (items || []).forEach(function (it) {
+        if (!it) return;
+        var had = false;
+        [it.id, it.name].forEach(function (k) {
+          if (k == null || map[k] === undefined) return;
+          if (map[k]) had = true;
+          delete map[k]; changed = true;
+        });
+        if (had) n++;
+      });
+      if (changed) writeJSON(p[1], map);
+    });
+    return n;
+  }
+  // { [キー]: true } の形の記録（実績・商店・オーダー・ギフトコード・パズル）を空にする。付いていたものの数を返す
+  function resetMap(storageKey) {
+    var map = readJSON(storageKey, null);
+    if (!map || typeof map !== "object" || Array.isArray(map)) return 0;
+    var n = Object.keys(map).filter(function (k) { return map[k]; }).length;
+    writeJSON(storageKey, {});
+    return n;
+  }
   // 名前キーの記録を id キーへ移す（id の記録がまだ無いものだけ。今のページの移行処理と同じ）
   function migrateNameKeys(compKey, authKey, items) {
     var comp = readJSON(compKey, {}), auth = readJSON(authKey, {});
@@ -222,6 +256,15 @@
       });
     },
     clearFood: function (petId, type, foodId) { return removeRaw(petFoodKey(petId, type, foodId)); },
+    // すべてのペットの、エサの記録（好き・嫌い・あげた）を消す。ペットの一覧（名前）は残す。
+    // 昔の形のキー（pet_{id}_{種類}_{並び順}）も消す（残すと、あとで今の形へ移されてもどってしまうため）。消した数を返す
+    resetFoods: function () {
+      var n = 0;
+      storageKeys().forEach(function (key) {
+        if (/^pet_\d+_(dog|cat)_food_/.test(key) || /^pet_\d+_(dog|cat)_\d+$/.test(key)) { if (removeRaw(key)) n++; }
+      });
+      return n;
+    },
     foodKey: petFoodKey,
     migratedKey: function (petId, type) { return "pet_" + petId + "_" + type + "_migrated_v2"; },
     // pet.html の migrateLegacyFoodKeys と同じ：昔の「pet_{id}_{種類}_{エサの並び順}」を「pet_{id}_{種類}_food_{エサのid}」へ移す。
@@ -381,6 +424,8 @@
     recordPlace: recordPlace,
     getRecord: getRecord,
     setRecord: setRecord,
+    resetRecords: resetRecords,
+    resetMap: resetMap,
     migrateCreatureNameKeys: migrateCreatureNameKeys,
     migrateFoodNameKeys: migrateFoodNameKeys,
     migrateGardenKeys: migrateGardenKeys,
