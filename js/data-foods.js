@@ -5172,7 +5172,7 @@ const foodsData = [
   time:240,
   rarity: [true,true,true,true,true],
   prices:[640],
-  materials:["小麦(種@95)","バター(@150)","牛乳(@50)","クレープの材料ならなんでもOK"],
+  materials:["小麦(種@95)","バター(@150)","牛乳(@50)","クレープの食材ならなんでもOK"],
   level:1,
   materials_image:[
     { image:"./images/materials/wheat.png" },
@@ -5297,7 +5297,7 @@ const foodsData = [
   time:240,
   rarity: [true,true,true,true,true],
   prices:[740],
-  materials:["小麦(種@95)","牛乳(@50)","料理油(@100)","チュロスの材料ならなんでもOK"],
+  materials:["小麦(種@95)","牛乳(@50)","料理油(@100)","チュロスの食材ならなんでもOK"],
   level:1,
   materials_image:[
     { image:"./images/materials/wheat.png" },
