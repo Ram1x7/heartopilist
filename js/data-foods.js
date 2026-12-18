@@ -5553,7 +5553,7 @@ const foodsData = [
     { image:"./images/foods/1123.webp" },
     { image:"./images/foods/1124.webp" },
     { image:"./images/foods/1125.webp" },
-    { image:"./images/materials/all_material.png" }
+    { image:"./images/materials/all_hottea.png" }
   ],
   authTarget: null,
   releaseAt:"2026-12-19T06:00:00+09:00",
