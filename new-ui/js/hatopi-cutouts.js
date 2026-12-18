@@ -742,6 +742,7 @@ window.HATOPI_CUTOUTS = {
 "images/materials/all_kaisen": "images/cutout/materials/all_kaisen.webp",
 "images/materials/all_kinoko": "images/cutout/materials/all_kinoko.webp",
 "images/materials/all_material": "images/cutout/materials/all_material.webp",
+"images/materials/all_hottea": "images/cutout/materials/all_hottea.webp",
 "images/materials/all_miniperlcake": "images/cutout/materials/all_miniperlcake.webp",
 "images/materials/all_pancake": "images/cutout/materials/all_pancake.webp",
 "images/materials/all_sabotenjuice": "images/cutout/materials/all_sabotenjuice.webp",
