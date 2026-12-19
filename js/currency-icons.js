@@ -7,6 +7,7 @@ const CURRENCY_ICON_SRC = {
   negaiboshi: "images/currency/negaiboshi.png",
   fescoin: "images/currency/fescoin.png",
   trendcoin: "images/currency/trendcoin.png",
+  kisou_trendcoin: "images/currency/kisou_trendcoin.png",
   azuki: "images/currency/azuki.png",
   chef_salad: "images/currency/chef_salad.png",
   coffee_mame: "images/currency/coffee_mame.png",

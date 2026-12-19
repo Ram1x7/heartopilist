@@ -225,7 +225,7 @@ function createShopCard(item){
   // shopSeasonsのfescoinIconで指定されたアイコンを使う（未指定は汎用アイコンにフォールバック）
   const fesIconKey = (typeof shopSeasons !== "undefined" && shopSeasons[item.season] && shopSeasons[item.season].fescoinIcon) || "fescoin";
   const currencyIconHTML = typeof currencyIcon === "function"
-    ? currencyIcon(isFesCurrency ? fesIconKey : "trendcoin")
+    ? currencyIcon(isFesCurrency ? fesIconKey : ((typeof shopSeasons !== "undefined" && shopSeasons[item.season] && shopSeasons[item.season].trendcoinIcon) || "trendcoin"))
     : icon("coin",{size:11});
   // アイコンで通貨が分かるため、通貨名の文字表記は出さない
 

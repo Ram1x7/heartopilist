@@ -4973,5 +4973,7 @@ const shopSeasons = {
     labelI18n: {"ja":"奇想経営シーズン","en":"Whimsy Business Wave","zh-CN":"","zh-TW":"","ko":"","th":""},
     start: "2026-12-19 06:00",
     end: "2027-01-30 05:59",
+    // トレンドコインもシーズンごとにデザインが変わるため、専用アイコンをtrendcoinIconで指定する
+    trendcoinIcon: "kisou_trendcoin",
   },
 };
