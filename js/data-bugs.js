@@ -1350,9 +1350,96 @@ const bugData = [
  img:"images/bugs/1030.PNG",
  auth:false
 },
+{id:"bug_107",
+ // 奇想経営シーズン 12/26 6:00解放。場所・天気・時間は2サイト照合（場所の細かい地名は1サイトのみ・仮）
+ name:"アスピディモルファ・サンクタエクルシス",
+ nameI18n:{"ja": "アスピディモルファ・サンクタエクルシス", "en": "Golden Tortoise Beetle", "zh-CN": "金梳龟甲", "zh-TW": "金梳龜甲", "ko": "황금거북잎벌레", "th": "ด้วงเต่าทองคำ"},
+ season:true,
+ eventName:"奇想経営シーズン",
+ level:1,
+ price:110,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"花畑-風車の花畑",
+ locationI18n:{"ja": "花畑-風車の花畑", "en": "Flower Field - Windmill Flower Field", "zh-CN": "", "zh-TW": "", "ko": "", "th": ""},
+ img:"images/bugs/1031.webp",
+ releaseAt:"2026-12-26T06:00:00+09:00",
+ endAt:"2027-01-30T06:00:00+09:00",
+ auth:false
+},
+{id:"bug_108",
+ // 奇想経営シーズン 12/26 6:00解放。場所・天気・時間は2サイト照合（場所の細かい地名は1サイトのみ・仮）
+ name:"テングビワハゴロモ",
+ nameI18n:{"ja": "テングビワハゴロモ", "en": "Longan Lanternfly", "zh-CN": "龙眼鸡", "zh-TW": "龍眼雞", "ko": "칸델라리아뿔매미", "th": "จักจั่นงวงแดง"},
+ season:true,
+ eventName:"奇想経営シーズン",
+ level:1,
+ price:75,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"花畑-クジラ山",
+ locationI18n:{"ja": "花畑-クジラ山", "en": "Flower Field - Whale Mountain", "zh-CN": "", "zh-TW": "", "ko": "", "th": ""},
+ img:"images/bugs/1032.webp",
+ releaseAt:"2026-12-26T06:00:00+09:00",
+ endAt:"2027-01-30T06:00:00+09:00",
+ auth:false
+},
+{id:"bug_109",
+ // 奇想経営シーズン 12/26 6:00解放。場所・天気・時間は2サイト照合（場所の細かい地名は1サイトのみ・仮）
+ name:"タナバタユカタヤガ",
+ nameI18n:{"ja": "タナバタユカタヤガ", "en": "Picasso Moth", "zh-CN": "象形文夜蛾", "zh-TW": "象形文夜蛾", "ko": "피카소나방", "th": "ผีเสื้อกลางคืนปิกัสโซ"},
+ season:true,
+ eventName:"奇想経営シーズン",
+ level:1,
+ price:60,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"花畑-クジラ山",
+ locationI18n:{"ja": "花畑-クジラ山", "en": "Flower Field - Whale Mountain", "zh-CN": "", "zh-TW": "", "ko": "", "th": ""},
+ img:"images/bugs/1033.webp",
+ releaseAt:"2026-12-26T06:00:00+09:00",
+ endAt:"2027-01-30T06:00:00+09:00",
+ auth:false
+},
+{id:"bug_110",
+ // 奇想経営シーズン 12/26 6:00解放。場所・天気・時間は2サイト照合（場所の細かい地名は1サイトのみ・仮）
+ name:"バイオリンムシ",
+ nameI18n:{"ja": "バイオリンムシ", "en": "Violin Beetle", "zh-CN": "小提琴甲虫", "zh-TW": "小提琴甲蟲", "ko": "바이올린딱정벌레", "th": "ด้วงไวโอลิน"},
+ season:true,
+ eventName:"奇想経営シーズン",
+ level:1,
+ price:110,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"花畑-パープルビーチ",
+ locationI18n:{"ja": "花畑-パープルビーチ", "en": "Flower Field - Purple Beach", "zh-CN": "", "zh-TW": "", "ko": "", "th": ""},
+ img:"images/bugs/1034.webp",
+ releaseAt:"2026-12-26T06:00:00+09:00",
+ endAt:"2027-01-30T06:00:00+09:00",
+ auth:false
+},
+{id:"bug_111",
+ // 奇想経営シーズン 1/2 6:00解放。特殊クエストでのみ出現
+ name:"ベネズエラプードルモス",
+ nameI18n:{"ja": "ベネズエラプードルモス", "en": "Venezuelan Poodle Moth", "zh-CN": "委内瑞拉贵宾犬蛾", "zh-TW": "委內瑞拉貴賓犬蛾", "ko": "베네수엘라푸들나방", "th": "ผีเสื้อกลางคืนพุดเดิ้ลเวเนซุเอลา"},
+ season:true,
+ eventName:"奇想経営シーズン",
+ level:1,
+ price:90,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"特殊奇名虫クエスト",
+ locationI18n:{"ja": "特殊奇名虫クエスト", "en": "Special Wonder Insect Event", "zh-CN": "", "zh-TW": "", "ko": "", "th": ""},
+ img:"images/bugs/1035.webp",
+ releaseAt:"2027-01-02T06:00:00+09:00",
+ endAt:"2027-01-30T06:00:00+09:00",
+ auth:false
+},
  // ここに追加していく
-].map((c,i) => ({
+].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
+.map((c,i) => ({
   ...c,
+  ...(c.endAt && Date.now() >= Date.parse(c.endAt) ? { ended:true } : {}), // endAt：この日時を過ぎたら「終了」にする
   type:"bug",
   bookIndex:i
 }));
