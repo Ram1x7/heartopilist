@@ -146,7 +146,7 @@ const CACHE_FILES = [
   "./locales/zh-TW.json?v=91",
   "./manifest.json",
   // >>> 新UI（new-ui/build/make_site.py が書く）
-  "./new-ui/css/app.css?v=e4372149",
+  "./new-ui/css/app.css?v=8e3d453a",
   "./js/hatopi-store.js?v=a115d82d",
   "./new-ui/js/hatopi-data.js?v=3c965bc9",
   "./new-ui/js/hatopi-cutouts.js?v=5acc408a",
