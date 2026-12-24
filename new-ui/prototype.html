@@ -2007,6 +2007,7 @@ function fmtDexTimeSrv(arr){
 }
 // 料理・園芸の時間表記（本サイト foods.html / garden.html の formatTime() と同じ）
 function fmtMinutes(min){
+  if(min == null) return T("nu_ef93d471d3","未確認"); // 調理時間・育つ時間がまだわからないもの
   if(!min) return T("nu_4e20186bf6","即時");
   if(min < 60) return T("nu_fmt_m", "{m}分", {m:min});
   var h = Math.floor(min/60), m = min % 60;
@@ -2128,7 +2129,7 @@ var GARDEN_TIMER_KEY = S.KEYS.gardenNotifTimers;
 function gardenTimers(){ var t = lsGet(GARDEN_TIMER_KEY, {}); return (t && typeof t === "object") ? t : {}; }
 function gardenActive(item, mode){ var t = gardenTimers()[item.name + "_" + mode]; return t && t.end > Date.now() ? t : null; }
 function gardenCurrent(item){ return gardenActive(item, "normal") || gardenActive(item, "weed"); }
-function gardenNotifAllowed(item){ return !((item.isEvent || item.season || item.fes) && item.ended); }
+function gardenNotifAllowed(item){ return !!item.growTime && !((item.isEvent || item.season || item.fes) && item.ended); } // 育つ時間がわからないものは通知を出さない
 function fmtGrowTime(min){ if(min < 60) return T("nu_fmt_m", "{m}分", {m:min}); var h = Math.floor(min / 60), m = min % 60; return m ? T("nu_fmt_hm", "{h}時間 {m}分", {h:h, m:m}) : T("nu_fmt_h", "{h}時間", {h:h}); }
 function fmtClock(sec){ var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60; return (h > 0 ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
 function fmtClockTime(ts){ var d = new Date(ts); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }

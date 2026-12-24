@@ -1685,7 +1685,63 @@ const birdData = [
  endAt:"2027-01-30T06:00:00+09:00",
  auth:false
 },
- // ここに追加していく
+ // ここに追加していく,
+{id:"bird_120",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"オウギバト",
+ nameI18n:{"ja":"オウギバト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:5,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"森林-コジカ塔",
+ locationI18n:{"ja":"森林-コジカ塔","en":"Forest - Fawn Tower","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"bird_121",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"オニオオハシ",
+ nameI18n:{"ja":"オニオオハシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:6,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"花畑-パープルビーチ",
+ locationI18n:{"ja":"花畑-パープルビーチ","en":"Flower Field - Purple Beach","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"bird_122",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"クロエボシガラ",
+ nameI18n:{"ja":"クロエボシガラ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:7,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"温泉山-火山湖",
+ locationI18n:{"ja":"温泉山-火山湖","en":"Hot Spring Mountain - Volcanic Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"bird_123",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"ヤイロチョウ",
+ nameI18n:{"ja":"ヤイロチョウ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:15,
+ weather:["雨", "虹"],
+ time:["12-18", "18-0"],
+ location:"森林-コジカ塔",
+ locationI18n:{"ja":"森林-コジカ塔","en":"Forest - Fawn Tower","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"bird_124",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"サンショクキムネオオハシ",
+ nameI18n:{"ja":"サンショクキムネオオハシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:15,
+ weather:["晴れ", "雨", "虹"],
+ time:["12-18", "18-0"],
+ location:"温泉山-遺跡",
+ locationI18n:{"ja":"温泉山-遺跡","en":"Hot Spring Mountain - Ruins","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+}
+
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
 .map((c,i) => ({
   ...c,

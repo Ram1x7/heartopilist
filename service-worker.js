@@ -25,7 +25,7 @@ try {
 }
 
 // キャッシュ名（更新時はバージョンを上げる）
-const CACHE_NAME = "hatopi-v2.639.0";
+const CACHE_NAME = "hatopi-v2.640.0";
 
 // キャッシュするファイル一覧
 const CACHE_FILES = [
@@ -150,7 +150,7 @@ const CACHE_FILES = [
   "./js/hatopi-store.js?v=a115d82d",
   "./new-ui/js/hatopi-data.js?v=3c965bc9",
   "./new-ui/js/hatopi-cutouts.js?v=5acc408a",
-  "./new-ui/js/app.js?v=52f241d3",
+  "./new-ui/js/app.js?v=17c5f42f",
   "./locales/new-ui-en.json?v=916abe71",
   "./locales/new-ui-zh-CN.json?v=916abe71",
   "./locales/new-ui-zh-TW.json?v=916abe71",
