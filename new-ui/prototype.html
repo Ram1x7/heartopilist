@@ -707,7 +707,7 @@ body.embed-mode header.top, body.embed-mode .tabbar, body.embed-mode .foot, body
 .srv-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .srv-clock{ font-size:20px; font-weight:800; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); transition:color .3s; }
 /* 次の1時間で天気がかわるとき、毎時59分のあいだだけ時計の色をかえる（wx-soon） */
-.srv-clock.wx-soon{ color:var(--acc2); }
+.srv-clock.wx-soon, .bt-head .clock.wx-soon{ color:var(--acc2); }
 /* いま出現中のページの時計（見出しの帯の中） */
 .now-clock{ display:inline-flex; align-items:baseline; gap:8px; margin-top:10px; padding:5px 14px; border-radius:999px; background:var(--paper); border:1.5px solid var(--card-b); }
 .now-clock .srv-clock{ font-size:17px; }
@@ -2959,7 +2959,11 @@ function renderBugTimerWidget(show){
     q("fabtxt").innerHTML = nextT ? '<span class="bt-fab-sec">'+T("nu_bt_sec", "{s}秒", {s: fmtSec(nextT - now)})+'</span><small>'+T("nu_bt_next", "次のリポップ")+'</small>' : T("nu_bt_fab1", "虫リポップ")+'<small>'+T("nu_bt_fab2", "タイマー")+'</small>';
     q("fabn").hidden = !n; q("fabn").textContent = n;
     // 大きいタイマー
-    q("clock").textContent = serverClockText(now);
+    var clk = q("clock"), soon = weatherChangeSoon();
+    clk.textContent = serverClockText(now);
+    clk.classList.toggle("wx-soon", !!soon);   // ホームの時計と同じく、天気がかわる直前（59分〜00分）だけ色をかえる
+    if(soon) clk.title = T("nu_wx_soon", "まもなく天気がかわります（{a} → {b}）", {a: W(soon[0]), b: W(soon[1])});
+    else if(clk.title) clk.removeAttribute("title");
     q("count").textContent = bugTimerCount;
     var box = q("nextbox");
     box.classList.toggle("live", !!nextT); box.classList.toggle("ready", !nextT);
