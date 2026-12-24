@@ -902,7 +902,7 @@ const eventData = [
     id: 82,
     category: "event",
     name: "冬の願いカーニバル",
-    img: null,
+    img: "./images/events/e070.jpg",
     start: "2026-12-24 06:00",
     end: "2027-01-11 05:59",
     exchangeEnd: "2027-01-18 05:59",
