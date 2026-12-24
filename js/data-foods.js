@@ -5579,7 +5579,7 @@ const foodsData = [
     { image:"./images/materials/cherry.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_261",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5600,7 +5600,7 @@ const foodsData = [
     { image:"./images/materials/orange.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_262",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5621,7 +5621,7 @@ const foodsData = [
     { image:"./images/materials/lemon.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_263",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5642,7 +5642,7 @@ const foodsData = [
     { image:"./images/materials/mattya.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_264",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5663,7 +5663,7 @@ const foodsData = [
     { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_265",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5684,7 +5684,7 @@ const foodsData = [
     { image:"./images/materials/grape.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_266",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5705,7 +5705,7 @@ const foodsData = [
     { image:"./images/materials/batter.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_267",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5725,7 +5725,7 @@ const foodsData = [
     { image:"./images/foods/1142.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_268",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5745,7 +5745,7 @@ const foodsData = [
     { image:"./images/foods/1143.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_269",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5765,7 +5765,7 @@ const foodsData = [
     { image:"./images/foods/1144.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_270",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5785,7 +5785,7 @@ const foodsData = [
     { image:"./images/foods/1145.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_271",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5805,7 +5805,7 @@ const foodsData = [
     { image:"./images/foods/1146.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_272",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5825,7 +5825,7 @@ const foodsData = [
     { image:"./images/foods/1147.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_273",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5845,7 +5845,7 @@ const foodsData = [
     { image:"./images/materials/all_material.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_274",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5866,7 +5866,7 @@ const foodsData = [
     { image:"./images/materials/coffee.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_275",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5887,7 +5887,7 @@ const foodsData = [
     { image:"./images/materials/batter.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_276",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5908,7 +5908,7 @@ const foodsData = [
     { image:"./images/materials/buruberi.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_277",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5929,7 +5929,7 @@ const foodsData = [
     { image:"./images/materials/razuberi.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_278",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5950,7 +5950,7 @@ const foodsData = [
     { image:"./images/materials/milk.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_279",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -5971,10 +5971,10 @@ const foodsData = [
     { image:"./images/materials/all_material.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_280",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない。認証なし
   name:"いちごサンタさん",
   nameI18n:{"ja":"いちごサンタさん","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1162.webp",
@@ -5995,7 +5995,7 @@ const foodsData = [
   auth:false
 },
 {id:"food_281",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない。認証なし
   name:"ローストチキン",
   nameI18n:{"ja":"ローストチキン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1163.webp",
@@ -6034,7 +6034,7 @@ const foodsData = [
     { image:"./images/materials/lemon.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_283",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6055,7 +6055,7 @@ const foodsData = [
     { image:"./images/materials/cherry.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_284",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6076,7 +6076,7 @@ const foodsData = [
     { image:"./images/materials/onion.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_285",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6097,7 +6097,7 @@ const foodsData = [
     { image:"./images/materials/lemon.webp" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_286",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6118,7 +6118,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_287",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6139,7 +6139,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_288",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6160,7 +6160,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_289",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6181,7 +6181,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_290",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6202,7 +6202,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_291",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6223,7 +6223,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_292",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6244,7 +6244,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 },
 {id:"food_293",
   // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
@@ -6265,7 +6265,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:false
+  auth:true
 }
 
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
