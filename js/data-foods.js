@@ -5559,6 +5559,680 @@ const foodsData = [
   releaseAt:"2026-12-19T06:00:00+09:00",
   endAt:"2027-01-30T06:00:00+09:00",
   auth:false
+},
+{id:"food_260",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"サクランボマカロン",
+  nameI18n:{"ja":"サクランボマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:475,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "サクランボ(種@175)"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_261",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"オレンジマカロン",
+  nameI18n:{"ja":"オレンジマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "オレンジ"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/orange.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_262",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"レモンマカロン",
+  nameI18n:{"ja":"レモンマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:450,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "レモン(種@150)"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_263",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"抹茶マカロン",
+  nameI18n:{"ja":"抹茶マカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:550,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "抹茶パウダー(@250)"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/mattya.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_264",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ブルーベリーマカロン",
+  nameI18n:{"ja":"ブルーベリーマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "ブルーベリー"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/buruberi.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_265",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ブドウマカロン",
+  nameI18n:{"ja":"ブドウマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:460,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "ブドウ(種@160)"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/grape.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_266",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"レインボーマカロン",
+  nameI18n:{"ja":"レインボーマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:400,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["無菌卵(@100)", "無菌卵(@100)", "牛乳(@50)", "バター(@150)"],
+  level:15,
+  materials_image:[
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/m_egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_267",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"サクランボマカロンタワー",
+  nameI18n:{"ja":"サクランボマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["サクランボマカロン", "サクランボマカロン", "サクランボマカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_268",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"オレンジマカロンタワー",
+  nameI18n:{"ja":"オレンジマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["オレンジマカロン", "オレンジマカロン", "オレンジマカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_269",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"レモンマカロンタワー",
+  nameI18n:{"ja":"レモンマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["レモンマカロン", "レモンマカロン", "レモンマカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_270",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"抹茶マカロンタワー",
+  nameI18n:{"ja":"抹茶マカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["抹茶マカロン", "抹茶マカロン", "抹茶マカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_271",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ブルーベリーマカロンタワー",
+  nameI18n:{"ja":"ブルーベリーマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["ブルーベリーマカロン", "ブルーベリーマカロン", "ブルーベリーマカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_272",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ブドウマカロンタワー",
+  nameI18n:{"ja":"ブドウマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["ブドウマカロン", "ブドウマカロン", "ブドウマカロン"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_273",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"レインボーマカロンタワー",
+  nameI18n:{"ja":"レインボーマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["マカロンならなんでもOK", "マカロンならなんでもOK", "マカロンならなんでもOK"],
+  level:15,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_274",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"コーヒートースト",
+  nameI18n:{"ja":"コーヒートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:390,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "コーヒー豆(@50)"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/coffee.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_275",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"全粒トースト",
+  nameI18n:{"ja":"全粒トースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:435,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "小麦(種@95)", "バター(@150)"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_276",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ブルーベリートースト",
+  nameI18n:{"ja":"ブルーベリートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "ブルーベリー"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/buruberi.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_277",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ラズベリートースト",
+  nameI18n:{"ja":"ラズベリートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "ラズベリー"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/razuberi.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_278",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"特濃ミルクトースト",
+  nameI18n:{"ja":"特濃ミルクトースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:390,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "牛乳(@50)"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_279",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"オリジナルトースト",
+  nameI18n:{"ja":"オリジナルトースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "コーヒー豆・小麦・ブルーベリー・ラズベリー・牛乳のどれか"],
+  level:4,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_280",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"いちごサンタさん",
+  nameI18n:{"ja":"いちごサンタさん","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:450,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["いちご(種@125)", "いちご(種@125)", "牛乳(@50)", "バター(@150)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/strawberry.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/batter.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_281",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ローストチキン",
+  nameI18n:{"ja":"ローストチキン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["厳選チキン", "レタス(種@145)", "トウモロコシ(種@170)", "ニンジン(種@25)"],
+  level:1,
+  materials_image:[
+    { image:null },
+    { image:"./images/materials/lettuce.png" },
+    { image:"./images/materials/corn.png" },
+    { image:"./images/materials/carrot.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_282",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"レモンソース",
+  nameI18n:{"ja":"レモンソース","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:600,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["レモン(種@150)", "レモン(種@150)", "レモン(種@150)", "レモン(種@150)"],
+  level:1,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_283",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"サクランボジャム",
+  nameI18n:{"ja":"サクランボジャム","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:700,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["サクランボ(種@175)", "サクランボ(種@175)", "サクランボ(種@175)", "サクランボ(種@175)"],
+  level:1,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_284",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"ビーフウェリントン",
+  nameI18n:{"ja":"ビーフウェリントン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:610,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["肉(@200)", "小麦(種@95)", "レモン(種@150)", "タマネギ(種@165)"],
+  level:14,
+  materials_image:[
+    { image:"./images/materials/meat.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_285",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"海鮮刺身盛り合わせ",
+  nameI18n:{"ja":"海鮮刺身盛り合わせ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:null,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["海鮮ならなんでもOK（シーアスパラガス・海ぶどう・ワカメ）", "海鮮ならなんでもOK（シーアスパラガス・海ぶどう・ワカメ）", "キュウリ(種@75)", "レモン(種@150)"],
+  level:14,
+  materials_image:[
+    { image:null },
+    { image:null },
+    { image:null },
+    { image:null }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_286",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（ブロック市街地）",
+  nameI18n:{"ja":"記念ケーキ（ブロック市街地）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_287",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（原始の呼び声）",
+  nameI18n:{"ja":"記念ケーキ（原始の呼び声）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_288",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（「ビーバー杯」建築祭）",
+  nameI18n:{"ja":"記念ケーキ（「ビーバー杯」建築祭）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_289",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（ホエールシーズン）",
+  nameI18n:{"ja":"記念ケーキ（ホエールシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_290",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（スノーシーズン）",
+  nameI18n:{"ja":"記念ケーキ（スノーシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_291",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（ドリームライト）",
+  nameI18n:{"ja":"記念ケーキ（ドリームライト）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_292",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（幽夜の集い）",
+  nameI18n:{"ja":"記念ケーキ（幽夜の集い）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
+},
+{id:"food_293",
+  // 12/24アップデートで追加。画像はまだないので No image。売値・回復量・調理時間はまだわからない
+  name:"記念ケーキ（パーティーフェス）",
+  nameI18n:{"ja":"記念ケーキ（パーティーフェス）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+  image:"./images/000.PNG",
+  cost:395,
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[],
+  materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/batter.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/m_egg.png" }
+  ],
+  authTarget: null,
+  auth:false
 }
+
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
 .map(c => (c.endAt && Date.now() >= Date.parse(c.endAt) ? { ...c, ended:true } : c)); // endAt：この日時を過ぎたら「終了」にする

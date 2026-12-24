@@ -1865,7 +1865,63 @@ const fishData = [
  endAt:"2027-01-30T06:00:00+09:00",
  auth:false
 },
-  // ここに追加していく
+  // ここに追加していく,
+{id:"fish_136",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"ウニ",
+ nameI18n:{"ja":"ウニ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:5,
+ weather:["雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"旧海",
+ locationI18n:{"ja":"旧海","en":"Old Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"fish_137",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"ヒトデ",
+ nameI18n:{"ja":"ヒトデ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:6,
+ weather:["雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"そよ風の海",
+ locationI18n:{"ja":"そよ風の海","en":"Breeze Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"fish_138",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"ベンケイガニ",
+ nameI18n:{"ja":"ベンケイガニ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:7,
+ weather:["晴れ", "雨", "虹"],
+ time:["6-12", "12-18", "18-0", "0-6"],
+ location:"郊外の湖",
+ locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"fish_139",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"ピラルク",
+ nameI18n:{"ja":"ピラルク","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:15,
+ weather:["晴れ", "虹"],
+ time:["6-12", "12-18"],
+ location:"郊外の湖",
+ locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+},
+{id:"fish_140",
+ // 12/24アップデートで追加。画像はまだないので No image
+ name:"イトマキエイ",
+ nameI18n:{"ja":"イトマキエイ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ level:15,
+ weather:["晴れ", "虹"],
+ time:["12-18", "18-0"],
+ location:"そよ風の海",
+ locationI18n:{"ja":"そよ風の海","en":"Breeze Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
+ img:"images/000.PNG"
+}
+
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
 .map((c,i) => ({
   ...c,
