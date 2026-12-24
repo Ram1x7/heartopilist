@@ -313,11 +313,11 @@ const flowerData = [
     bookIndex: 19,
   },
   {id:"flower_20",
-    // 12/24アップデートで追加。画像はまだないので No image。育つ時間はまだわからない
+    // 12/24アップデートで追加。育つ時間はまだわからない
     name: "イチハツ",
     nameI18n:{"ja":"イチハツ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/flowers/iris.webp",
+    seedImg: "./images/flowers/seed_iris.webp",
     level: 7,
     growTime: null,
     seedPrice: 120,
@@ -329,11 +329,11 @@ const flowerData = [
     bookIndex: 20,
   },
   {id:"flower_21",
-    // 12/24アップデートで追加。画像はまだないので No image。育つ時間はまだわからない
+    // 12/24アップデートで追加。育つ時間はまだわからない
     name: "カンナ",
     nameI18n:{"ja":"カンナ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/flowers/canna.webp",
+    seedImg: "./images/flowers/seed_canna.webp",
     level: 14,
     growTime: null,
     seedPrice: 300,
@@ -345,11 +345,11 @@ const flowerData = [
     bookIndex: 21,
   },
   {id:"flower_22",
-    // 12/24アップデートで追加。画像はまだないので No image。育つ時間はまだわからない
+    // 12/24アップデートで追加。育つ時間はまだわからない
     name: "ヤグルマギク",
     nameI18n:{"ja":"ヤグルマギク","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/flowers/cornflower.webp",
+    seedImg: "./images/flowers/seed_cornflower.webp",
     level: 15,
     growTime: null,
     seedPrice: 300,

@@ -1437,59 +1437,64 @@ const bugData = [
 },
  // ここに追加していく,
 {id:"bug_112",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"カタツムリ",
  nameI18n:{"ja":"カタツムリ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:110,
  level:4,
  weather:["雨", "虹"],
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"花畑-パープルビーチ",
  locationI18n:{"ja":"花畑-パープルビーチ","en":"Flower Field - Purple Beach","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/bugs/1036.webp"
 },
 {id:"bug_113",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ナナフシ",
  nameI18n:{"ja":"ナナフシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:140,
  level:6,
  weather:["晴れ", "雨", "虹"],
  time:["18-0", "0-6"],
  location:"漁村-波止場",
  locationI18n:{"ja":"漁村-波止場","en":"Fishing Village - Pier","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/bugs/1037.webp"
 },
 {id:"bug_114",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ハキリアリ",
  nameI18n:{"ja":"ハキリアリ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:275,
  level:7,
  weather:["晴れ", "雨", "虹"],
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"温泉山-温泉",
  locationI18n:{"ja":"温泉山-温泉","en":"Hot Spring Mountain - Hot Spring","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/bugs/1038.webp"
 },
 {id:"bug_115",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"赤いバラのナナフシ",
  nameI18n:{"ja":"赤いバラのナナフシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:370,
  level:15,
  weather:["晴れ", "虹"],
  time:["18-0", "0-6"],
  location:"漁村-漁村東桟橋",
  locationI18n:{"ja":"漁村-漁村東桟橋","en":"Fishing Village - East Pier","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/bugs/1039.webp"
 },
 {id:"bug_116",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ハゴロモゼミ",
  nameI18n:{"ja":"ハゴロモゼミ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:295,
  level:15,
  weather:["晴れ", "虹"],
  time:["6-12", "12-18"],
  location:"森林-ジャンプステージ",
  locationI18n:{"ja":"森林-ジャンプステージ","en":"Forest - Jump Stage","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/bugs/1040.webp"
 }
 
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
