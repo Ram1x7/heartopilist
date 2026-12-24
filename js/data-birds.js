@@ -1687,7 +1687,7 @@ const birdData = [
 },
  // ここに追加していく,
 {id:"bird_120",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加
  name:"オウギバト",
  nameI18n:{"ja":"オウギバト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
  level:5,
@@ -1695,10 +1695,10 @@ const birdData = [
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"森林-コジカ塔",
  locationI18n:{"ja":"森林-コジカ塔","en":"Forest - Fawn Tower","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/birds/1043.webp"
 },
 {id:"bird_121",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加
  name:"オニオオハシ",
  nameI18n:{"ja":"オニオオハシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
  level:6,
@@ -1706,10 +1706,10 @@ const birdData = [
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"花畑-パープルビーチ",
  locationI18n:{"ja":"花畑-パープルビーチ","en":"Flower Field - Purple Beach","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/birds/1044.webp"
 },
 {id:"bird_122",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加
  name:"クロエボシガラ",
  nameI18n:{"ja":"クロエボシガラ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
  level:7,
@@ -1717,10 +1717,10 @@ const birdData = [
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"温泉山-火山湖",
  locationI18n:{"ja":"温泉山-火山湖","en":"Hot Spring Mountain - Volcanic Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/birds/1045.webp"
 },
 {id:"bird_123",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加
  name:"ヤイロチョウ",
  nameI18n:{"ja":"ヤイロチョウ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
  level:15,
@@ -1728,10 +1728,10 @@ const birdData = [
  time:["12-18", "18-0"],
  location:"森林-コジカ塔",
  locationI18n:{"ja":"森林-コジカ塔","en":"Forest - Fawn Tower","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/birds/1046.webp"
 },
 {id:"bird_124",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加
  name:"サンショクキムネオオハシ",
  nameI18n:{"ja":"サンショクキムネオオハシ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
  level:15,
@@ -1739,7 +1739,7 @@ const birdData = [
  time:["12-18", "18-0"],
  location:"温泉山-遺跡",
  locationI18n:{"ja":"温泉山-遺跡","en":"Hot Spring Mountain - Ruins","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/birds/1047.webp"
 }
 
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない

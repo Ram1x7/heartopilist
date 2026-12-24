@@ -354,11 +354,11 @@ const cropData = [
     bookIndex: 22,
   },
   {id:"crop_23",
-    // 12/24アップデートで追加。画像はまだないので No image
+    // 12/24アップデートで追加
     name: "キュウリ",
     nameI18n:{"ja":"キュウリ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/crops/cucumber.webp",
+    seedImg: "./images/crops/seed_cucumber.webp",
     level: 9,
     growTime: 180,
     seedPrice: 75,
@@ -369,11 +369,11 @@ const cropData = [
     bookIndex: 23,
   },
   {id:"crop_24",
-    // 12/24アップデートで追加。画像はまだないので No image
+    // 12/24アップデートで追加
     name: "レモン",
     nameI18n:{"ja":"レモン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/crops/lemon.webp",
+    seedImg: "./images/crops/seed_lemon.webp",
     level: 10,
     growTime: 540,
     seedPrice: 150,
@@ -384,11 +384,11 @@ const cropData = [
     bookIndex: 24,
   },
   {id:"crop_25",
-    // 12/24アップデートで追加。画像はまだないので No image
+    // 12/24アップデートで追加
     name: "タマネギ",
     nameI18n:{"ja":"タマネギ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/crops/onion.webp",
+    seedImg: "./images/crops/seed_onion.webp",
     level: 14,
     growTime: 660,
     seedPrice: 165,
@@ -399,11 +399,11 @@ const cropData = [
     bookIndex: 25,
   },
   {id:"crop_26",
-    // 12/24アップデートで追加。画像はまだないので No image
+    // 12/24アップデートで追加
     name: "サクランボ",
     nameI18n:{"ja":"サクランボ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
-    img: "./images/000.PNG",
-    seedImg: "./images/000.PNG",
+    img: "./images/crops/cherry.webp",
+    seedImg: "./images/crops/seed_cherry.webp",
     level: 15,
     growTime: 780,
     seedPrice: 175,

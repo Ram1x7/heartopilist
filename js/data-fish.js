@@ -1867,59 +1867,64 @@ const fishData = [
 },
   // ここに追加していく,
 {id:"fish_136",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ウニ",
  nameI18n:{"ja":"ウニ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:150,
  level:5,
  weather:["雨", "虹"],
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"旧海",
  locationI18n:{"ja":"旧海","en":"Old Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/fish/1039.webp"
 },
 {id:"fish_137",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ヒトデ",
  nameI18n:{"ja":"ヒトデ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:150,
  level:6,
  weather:["雨", "虹"],
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"そよ風の海",
  locationI18n:{"ja":"そよ風の海","en":"Breeze Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/fish/1040.webp"
 },
 {id:"fish_138",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ベンケイガニ",
  nameI18n:{"ja":"ベンケイガニ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:250,
  level:7,
  weather:["晴れ", "雨", "虹"],
  time:["6-12", "12-18", "18-0", "0-6"],
  location:"郊外の湖",
  locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/fish/1041.webp"
 },
 {id:"fish_139",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"ピラルク",
  nameI18n:{"ja":"ピラルク","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:850,
  level:15,
  weather:["晴れ", "虹"],
  time:["6-12", "12-18"],
  location:"郊外の湖",
  locationI18n:{"ja":"郊外の湖","en":"Suburban Lake","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/fish/1042.webp"
 },
 {id:"fish_140",
- // 12/24アップデートで追加。画像はまだないので No image
+ // 12/24アップデートで追加。売値は1サイトのみ・仮
  name:"イトマキエイ",
  nameI18n:{"ja":"イトマキエイ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+ price:850,
  level:15,
  weather:["晴れ", "虹"],
  time:["12-18", "18-0"],
  location:"そよ風の海",
  locationI18n:{"ja":"そよ風の海","en":"Breeze Sea","zh-CN":"","zh-TW":"","ko":"","th":""},
- img:"images/000.PNG"
+ img:"images/fish/1043.webp"
 }
 
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない
