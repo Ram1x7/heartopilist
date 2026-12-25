@@ -28,6 +28,7 @@ const videoData = [
   { category:"rainbow_day", date:"2026-11-12", videoId:"azbgPCYVqHM", note:"18:00~24:00" },
   { category:"rainbow_day", date:"2026-11-21", videoId:"7G-3v-pZKhA", note:"12:00~18:00" },
   { category:"rainbow_day", date:"2026-12-03", videoId:"5v_tr3Cdd8k", note:"18:00~24:00" },
+  { category:"rainbow_day", date:"2026-12-19", videoId:"IFbFn3YjHTw", note:"12:00~18:00" },
   { category:"pink_bubble", date:"2026-03-28", videoId:"_R5hpYsCPBc", note:"3/2~4/3" },
   { category:"pink_bubble", date:"2026-04-04", videoId:"6l-OgjGEZCM", note:"4/4~4/10" },
   { category:"pink_bubble", date:"2026-04-11", videoId:"_GEntp084Nw", note:"4/11~4/17" },
@@ -66,6 +67,7 @@ const videoData = [
   { category:"pink_bubble", date:"2026-11-28", videoId:"FGbzcnldebQ", note:"11/28~12/4" },
   { category:"pink_bubble", date:"2026-12-05", videoId:"iwrJvX5oMHs", note:"12/05~12/11" },
   { category:"pink_bubble", date:"2026-12-12", videoId:"5aEck3HPopA", note:"12/12~12/18" },
+  { category:"pink_bubble", date:"2026-12-19", videoId:"SLU4AF0bdl4", note:"12/19~12/25" },
   { category:"meteor_shower", date:"2026-01-24", videoId:"NseJtUPwK7g", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-02-07", videoId:"gCBvEQ_Anzc", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-02-14", videoId:"eIPZGHHw0kQ", note:"18:00~24:00" },
@@ -108,4 +110,5 @@ const videoData = [
   { category:"meteor_shower", date:"2026-11-26", videoId:"W_gYFclswog", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-12-05", videoId:"L5JKOMcjKW4", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-12-14", videoId:"gEKU7b6TRFw", note:"18:00~24:00" },
+  { category:"meteor_shower", date:"2026-12-22", videoId:"gIR0AwE8ubI", note:"18:00~24:00" },
 ];
