@@ -68,6 +68,7 @@ const videoData = [
   { category:"pink_bubble", date:"2026-12-05", videoId:"iwrJvX5oMHs", note:"12/05~12/11" },
   { category:"pink_bubble", date:"2026-12-12", videoId:"5aEck3HPopA", note:"12/12~12/18" },
   { category:"pink_bubble", date:"2026-12-19", videoId:"SLU4AF0bdl4", note:"12/19~12/25" },
+  { category:"pink_bubble", date:"2026-12-26", videoId:"8une5DRGM_w", note:"12/26~1/1" },
   { category:"meteor_shower", date:"2026-01-24", videoId:"NseJtUPwK7g", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-02-07", videoId:"gCBvEQ_Anzc", note:"18:00~24:00" },
   { category:"meteor_shower", date:"2026-02-14", videoId:"eIPZGHHw0kQ", note:"18:00~24:00" },
