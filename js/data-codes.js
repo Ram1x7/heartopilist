@@ -470,6 +470,13 @@ const codesData = [
     expiry: "2027-02-06 00:59",
     active: true,
   },
+  {
+    code: "BIGDEALS",
+    reward: "月の水晶×20",
+    rewardI18n:{"ja":"月の水晶×20","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
   // 以下、コードを追加していく
   // {
   //   code: "SPRING2026",
