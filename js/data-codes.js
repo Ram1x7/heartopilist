@@ -473,7 +473,7 @@ const codesData = [
   {
     code: "BIGDEALS",
     reward: "月の水晶×20",
-    rewardI18n:{"ja":"月の水晶×20","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
+    rewardI18n:{"ja":"月の水晶×20","en":"Moon Crystal ×20","zh-CN":"","zh-TW":"","ko":"","th":""},
     expiry: "2027-02-01 00:59",
     active: true,
   },
@@ -482,6 +482,13 @@ const codesData = [
     reward: "願い星×3，修理箱×5，栄養剤×10",
     rewardI18n:{"ja":"願い星×3，修理箱×5，栄養剤×10","en":"Wish Star ×3, Repair Kit ×5, Nutrient Supplement ×10","zh-CN":"","zh-TW":"","ko":"","th":""},
     expiry: "2027-02-06 00:59",
+    active: true,
+  },
+  {
+    code: "BIZBOOM",
+    reward: "月の水晶×30",
+    rewardI18n:{"ja":"月の水晶×30","en":"Moon Crystal ×30","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
     active: true,
   },
   // 以下、コードを追加していく
