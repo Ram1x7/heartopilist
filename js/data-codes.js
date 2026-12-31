@@ -491,6 +491,53 @@ const codesData = [
     expiry: "2027-02-01 00:59",
     active: true,
   },
+  {
+    // グローバル年越しパーティーのプレゼント配布
+    code: "RING27QX7M",
+    reward: "月の水晶×58，願い星×10，コイン×6,000",
+    rewardI18n:{"ja":"月の水晶×58，願い星×10，コイン×6,000","en":"Moon Crystal ×58, Wish Star ×10, Coin ×6,000","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
+  {
+    // グローバル年越しパーティーのプレゼント配布
+    code: "LUCKY27RP9T",
+    reward: "月の水晶×68，願い星×10，コイン×6,000",
+    rewardI18n:{"ja":"月の水晶×68，願い星×10，コイン×6,000","en":"Moon Crystal ×68, Wish Star ×10, Coin ×6,000","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
+  {
+    // グローバル年越しパーティーのプレゼント配布
+    code: "SPARK27GY4V",
+    reward: "月の水晶×88，願い星×10，コイン×6,000",
+    rewardI18n:{"ja":"月の水晶×88，願い星×10，コイン×6,000","en":"Moon Crystal ×88, Wish Star ×10, Coin ×6,000","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
+  {
+    // グローバル年越しパーティーのプレゼント配布
+    code: "CHEER27PM4W",
+    reward: "月の水晶×128，願い星×10，コイン×6,000",
+    rewardI18n:{"ja":"月の水晶×128，願い星×10，コイン×6,000","en":"Moon Crystal ×128, Wish Star ×10, Coin ×6,000","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
+  {
+    // グローバル年越しパーティーのプレゼント配布
+    code: "HOPE27RA9G",
+    reward: "月の水晶×188，願い星×10，コイン×6,000",
+    rewardI18n:{"ja":"月の水晶×188，願い星×10，コイン×6,000","en":"Moon Crystal ×188, Wish Star ×10, Coin ×6,000","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-02-01 00:59",
+    active: true,
+  },
+  {
+    code: "ny2027happy",
+    reward: "願い星×50，マーメイドの魚寄せ装置×3，肥料×3，鳥のエサ×3，修理箱×3",
+    rewardI18n:{"ja":"願い星×50，マーメイドの魚寄せ装置×3，肥料×3，鳥のエサ×3，修理箱×3","en":"Wish Star ×50, Mermaid Fish Lure ×3, Fertilizer ×3, Bird Feed ×3, Repair Kit ×3","zh-CN":"","zh-TW":"","ko":"","th":""},
+    expiry: "2027-01-31 11:00",
+    active: true,
+  },
   // 以下、コードを追加していく
   // {
   //   code: "SPRING2026",
