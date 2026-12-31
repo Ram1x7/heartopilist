@@ -6100,7 +6100,7 @@ const foodsData = [
   auth:true
 },
 {id:"food_286",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（ブロック市街地）",
   nameI18n:{"ja":"記念ケーキ（ブロック市街地）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1168.webp",
@@ -6118,10 +6118,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_287",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（原始の呼び声）",
   nameI18n:{"ja":"記念ケーキ（原始の呼び声）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1169.webp",
@@ -6139,10 +6139,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_288",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（「ビーバー杯」建築祭）",
   nameI18n:{"ja":"記念ケーキ（「ビーバー杯」建築祭）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1170.webp",
@@ -6160,10 +6160,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_289",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（ホエールシーズン）",
   nameI18n:{"ja":"記念ケーキ（ホエールシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1171.webp",
@@ -6181,10 +6181,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_290",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（スノーシーズン）",
   nameI18n:{"ja":"記念ケーキ（スノーシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1172.webp",
@@ -6202,10 +6202,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_291",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（ドリームライト）",
   nameI18n:{"ja":"記念ケーキ（ドリームライト）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1173.webp",
@@ -6223,10 +6223,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_292",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（幽夜の集い）",
   nameI18n:{"ja":"記念ケーキ（幽夜の集い）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1174.webp",
@@ -6244,10 +6244,10 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_293",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし（ゲームで確認）
   name:"記念ケーキ（パーティーフェス）",
   nameI18n:{"ja":"記念ケーキ（パーティーフェス）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1175.webp",
@@ -6265,7 +6265,7 @@ const foodsData = [
     { image:"./images/materials/m_egg.png" }
   ],
   authTarget: null,
-  auth:true
+  auth:false
 },
 {id:"food_294",
   // イベント限定ショップのレシピ（願い星×20）。売値・回復量・材料は1サイトのみ・仮。認証なし・必要レベル1（ゲームで確認）

@@ -313,7 +313,7 @@ const flowerData = [
     bookIndex: 19,
   },
   {id:"flower_20",
-    // 12/24アップデートで追加。育つ時間はまだわからない
+    // 12/24アップデートで追加。認証あり（ゲームで確認）。育つ時間はまだわからない
     name: "イチハツ",
     nameI18n:{"ja":"イチハツ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/iris.webp",
@@ -323,13 +323,13 @@ const flowerData = [
     seedPrice: 120,
     prices: [360],
     colors: ["赤", "黄", "白", "オレンジ", "ピンク", "黒", "桃", "紫", "青", "夜光"],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 20,
   },
   {id:"flower_21",
-    // 12/24アップデートで追加。育つ時間はまだわからない
+    // 12/24アップデートで追加。認証あり（ゲームで確認）。育つ時間はまだわからない
     name: "カンナ",
     nameI18n:{"ja":"カンナ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/canna.webp",
@@ -339,13 +339,13 @@ const flowerData = [
     seedPrice: 300,
     prices: [845],
     colors: ["赤", "黄", "白", "オレンジ", "ピンク", "黒", "桃", "紫", "緑", "輝く", "夜光"],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 21,
   },
   {id:"flower_22",
-    // 12/24アップデートで追加。育つ時間はまだわからない
+    // 12/24アップデートで追加。認証あり（ゲームで確認）。育つ時間はまだわからない
     name: "ヤグルマギク",
     nameI18n:{"ja":"ヤグルマギク","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/flowers/cornflower.webp",
@@ -355,7 +355,7 @@ const flowerData = [
     seedPrice: 300,
     prices: [865],
     colors: ["赤", "黄", "白", "オレンジ", "ピンク", "黒", "桃", "紫", "青", "輝く", "夜光"],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 22,
