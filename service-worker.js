@@ -25,7 +25,7 @@ try {
 }
 
 // キャッシュ名（更新時はバージョンを上げる）
-const CACHE_NAME = "hatopi-v2.658.2";
+const CACHE_NAME = "hatopi-v2.659.0";
 
 // キャッシュするファイル一覧
 const CACHE_FILES = [
@@ -123,6 +123,7 @@ const CACHE_FILES = [
   "./js/music-editor.js",
   "./js/music-hum.js",
   "./js/music-midi-import.js",
+  "./js/music-doremi-import.js",
   "./js/music-presets.js",
   "./js/edge-swipe-guard.js",
   "./js/nav-scroll.js",

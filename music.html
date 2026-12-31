@@ -28,7 +28,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/style.css?v=42">
-<link rel="stylesheet" href="./css/music.css?v=49">
+<link rel="stylesheet" href="./css/music.css?v=50">
 <link rel="stylesheet" href="./css/design-system.css?v=5">
 
 <link rel="prefetch" href="./index.html">
@@ -159,6 +159,14 @@
         <button class="music-header-btn" id="musicHumOpenBtn" data-i18n="music_hum_open">ハミングから作る</button>
         <button class="music-header-btn" id="musicAudioOpenBtn" data-i18n="music_audio_open">音源から作る</button>
         <button class="music-header-btn" id="musicVideoOpenBtn" data-i18n="music_video_open">動画から作る</button>
+      </div>
+    </div>
+
+    <div class="music-panel-section">
+      <div class="music-panel-title" data-i18n="music_doremi_section_title">ドレミ譜から作る</div>
+      <p class="music-step-hint" data-i18n="music_doremi_section_hint">ドレミで書かれた楽譜を貼り付けると、選んだ楽器の段に合わせた譜面にします</p>
+      <div class="music-panel-btn-row">
+        <button class="music-header-btn" id="musicDoremiOpenBtn" data-i18n="music_doremi_open">ドレミ譜を貼り付ける</button>
       </div>
     </div>
 
@@ -441,6 +449,29 @@
   </div>
 </div>
 
+<div id="musicDoremiModal" role="dialog" aria-modal="true" aria-labelledby="musicDoremiModalTitle" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); backdrop-filter:blur(4px); z-index:2000;">
+  <div class="modal-box music-hum-box">
+    <h3 id="musicDoremiModalTitle" data-i18n="music_doremi_modal_title">ドレミ譜から作る</h3>
+    <ul class="music-doremi-rules">
+      <li data-i18n="music_doremi_rule_notes">ド レ ミ ファ ソ ラ シ（ひらがなでもOK）。スペースや改行で区切っても大丈夫です</li>
+      <li data-i18n="music_doremi_rule_octave">高い音は「高ド」か「↑ド」、低い音は「低ド」か「↓ド」。最後に楽器の音域へ自動で合わせます</li>
+      <li data-i18n="music_doremi_rule_length">「ー」で1拍のばす、「休」で1拍休み</li>
+      <li data-i18n="music_doremi_rule_sharp">半音は「ド#」「レ♭」</li>
+      <li data-i18n="music_doremi_rule_chord">同時に押す音は「（ドミソ）」か「ド+ミ+ソ」</li>
+      <li data-i18n="music_doremi_rule_memo">【】の中はメモとして読み飛ばします</li>
+    </ul>
+    <label class="music-doremi-label" for="musicDoremiTitle" data-i18n="music_doremi_title_label">曲名（なくてもOK）</label>
+    <input type="text" id="musicDoremiTitle" class="music-doremi-title" maxlength="60" autocomplete="off">
+    <label class="music-doremi-label" for="musicDoremiInput" data-i18n="music_doremi_input_label">ドレミ譜</label>
+    <textarea id="musicDoremiInput" class="music-doremi-input" rows="7" placeholder="ド ド ソ ソ ラ ラ ソー&#10;ファ ファ ミ ミ レ レ ドー" data-i18n-placeholder="music_doremi_input_placeholder"></textarea>
+    <p class="music-record-hint" id="musicDoremiStatus" aria-live="polite"></p>
+    <div class="music-panel-btn-row">
+      <button class="music-header-btn" id="musicDoremiConvertBtn" data-i18n="music_doremi_convert" disabled>譜面に変換する</button>
+    </div>
+    <button class="modal-close-btn" id="musicDoremiCloseBtn" data-i18n="music_close">閉じる</button>
+  </div>
+</div>
+
 <div id="musicMidiTrackModal" role="dialog" aria-modal="true" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); backdrop-filter:blur(4px); z-index:2001;">
   <div class="modal-box music-hum-box">
     <h3 data-i18n="music_midi_track_modal_title">トラックを選択</h3>
@@ -554,6 +585,8 @@
 MIDIファイル（.mid）をアップロードした場合は、解析モデルを使わずそのままピッチ・タイミング情報を読み取って変換します。初回利用時のみ、解析モデル自体をネットワーク経由で読み込むための通信が必要ですが（MIDIファイルの場合は不要です）、解析処理・データはこの端末のブラウザ内だけで完結し、外部に送信されることはありません。
 これらの機能で作った譜面は既定で「フリーテンポ譜面」（下記参照）として生成されます。テンポ・拍子に無理やり当てはめず、検出した実際の音の長さをそのまま使うためです。
 変換前に「同時に押す指の本数（1〜10、推奨2〜4本）」を指定できます。検出した和音がこの本数を超える場合は、主旋律（最も高い音）・低音（最も低い音）を優先して自動的に間引きます（実際に演奏ボタンで同時に押せる指の本数を超えないようにするための設定です）。</span></p>
+    <p style="margin-top:10px;"><strong data-i18n="music_help_doremi_title">ドレミ譜から作る</strong>
+    <span data-i18n="music_help_doremi_body">「作る」の「ドレミ譜を貼り付ける」から、ドレミで書かれた楽譜（ド レ ミ ファ ソ ラ シ）を貼り付けると、選んだ楽器・配置の段に合わせた譜面に変換します。高い音は「高ド」「↑ド」、低い音は「低ド」「↓ド」、「ー」で1拍のばし、「休」で1拍休み、同時に押す音は「（ドミソ）」と書けます。オクターブは楽器の音域へ自動で合わせ、変換結果のプレビューで楽器や高さを選び直せます。</span></p>
 
     <p style="margin-top:10px;"><strong data-i18n="music_help_freetempo_title">フリーテンポ譜面</strong>
     <span data-i18n="music_help_freetempo_body">「新規作成」時に選べるもう1つの譜面の種類です。通常の「拍子あり譜面」がテンポ・拍子をもとに音の長さを一定の単位（4分音符など）で管理するのに対し、フリーテンポ譜面は実際の音の長さをそのまま記録します。テンポの概念に縛られない曲や、MIDI・音源・動画からの自動生成に向いています。
@@ -663,6 +696,7 @@ function T(key, fallback, vars){
 <script src="js/music-config.js"></script>
 <script src="js/music-hum.js"></script>
 <script src="js/music-midi-import.js"></script>
+<script src="js/music-doremi-import.js"></script>
 <script src="js/music-presets.js"></script>
 <script src="js/music-editor.js"></script>
 <script src="js/sw-register.js"></script>
