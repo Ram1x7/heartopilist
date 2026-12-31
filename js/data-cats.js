@@ -56,7 +56,7 @@ const catFoods = [
 {id:"089",name:{jp:"フグ",en:"Pufferfish",zh_cn:"河豚",zh_tw:"河豚",ko:"복어",th:"ปลาปักเป้า",tl:"Pufferfish"},img:"./images/petfoods/089.PNG"},
 {id:"090",name:{jp:"シロザケ",en:"Chum Salmon",zh_cn:"狗鲑",zh_tw:"狗鮭",ko:"백연어",th:"ปลาแซลมอนชัม",tl:"Salmon"},img:"./images/petfoods/090.PNG"},
 {id:"091",name:{jp:"カワヒメマス",en:"Arctic Char",zh_cn:"北极红点鲑",zh_tw:"北極紅點鮭",ko:"북극이빨고기",th:"ปลาอาร์กติกชาร์",tl:"Char"},img:"./images/petfoods/091.PNG"},
-{id:"092",name:{jp:"タフ・ガーナード",en:"Gurnard",zh_cn:"红鲉",zh_tw:"紅鮋",ko:"거너드",th:"ปลากันนาร์ด",tl:"Gurnard"},img:"./images/petfoods/092.PNG"},
+{id:"092",name:{jp:"タブ・ガーナード",en:"Gurnard",zh_cn:"红鲉",zh_tw:"紅鮋",ko:"거너드",th:"ปลากันนาร์ด",tl:"Gurnard"},img:"./images/petfoods/092.PNG"},
 {id:"093",name:{jp:"イトヨ",en:"Three-spined Stickleback",zh_cn:"三刺鱼",zh_tw:"三刺魚",ko:"가시고기",th:"ปลาหนามสามแฉก",tl:"Stickleback"},img:"./images/petfoods/093.PNG"},
 {id:"094",name:{jp:"アプロケイルス",en:"Aplocheilus",zh_cn:"青鳉鱼",zh_tw:"青鱂魚",ko:"아프로케일루스",th:"ปลาน้ำจืดเล็ก",tl:"Killifish"},img:"./images/petfoods/094.PNG"},
 {id:"095",name:{jp:"カジカ",en:"Sculpin",zh_cn:"杜父鱼",zh_tw:"杜父魚",ko:"카지카",th:"ปลากระเบนเล็ก",tl:"Sculpin"},img:"./images/petfoods/095.PNG"},
@@ -104,5 +104,11 @@ const catFoods = [
 {id:"153",name:{jp:"グリーンクリオネ",en:"Green Sea Angel",zh_cn:"",zh_tw:"",ko:"",th:"",tl:""},img:"./images/petfoods/153.PNG"},
 {id:"154",name:{jp:"パープルクリオネ",en:"Purple Sea Angel",zh_cn:"",zh_tw:"",ko:"",th:"",tl:""},img:"./images/petfoods/154.PNG"},
 {id:"155",name:{jp:"ミノカサゴ",en:"Lionfish",zh_cn:"狮子鱼",zh_tw:"獅子魚",ko:"쏠배감펭",th:"ปลาสิงโต",tl:""},img:"./images/petfoods/155.PNG"},
-{id:"156",name:{jp:"レナーズラス",en:"Rainbow Wrasse",zh_cn:"西澳梦幻龙鱼",zh_tw:"西澳夢幻龍魚",ko:"레나르디놀래기",th:"ปลาหมอทะเลเลนนาร์ด",tl:""},img:"./images/petfoods/156.PNG"}
+{id:"156",name:{jp:"レナーズラス",en:"Rainbow Wrasse",zh_cn:"西澳梦幻龙鱼",zh_tw:"西澳夢幻龍魚",ko:"레나르디놀래기",th:"ปลาหมอทะเลเลนนาร์ด",tl:""},img:"./images/petfoods/156.PNG"},
+{id:"157",name:{jp:"シリキルリスズメダイ",en:"Yellowtail Blue Damselfish",zh_cn:"半蓝金翅雀鲷",zh_tw:"半藍金翅雀鯛",ko:"아주르담셀",th:"ปลาสลิดหินครึ่งฟ้า",tl:""},img:"./images/fish/097.PNG"},
+{id:"158",name:{jp:"ブルーアイゴールデンブッシープレコ",en:"Golden Bristlenose Pleco",zh_cn:"黄金胡子鱼",zh_tw:"黃金鬍子魚",ko:"골든 안시",th:"ปลาซัคเกอร์หนวดทอง",tl:""},img:"./images/fish/1034.webp"},
+{id:"159",name:{jp:"ゴールドピンクグッピー",en:"Golden Pink Guppy",zh_cn:"金粉孔雀鱼",zh_tw:"金粉孔雀魚",ko:"핑크골드 구피",th:"ปลาหางนกยูงชมพูทอง",tl:""},img:"./images/fish/1035.webp"},
+{id:"160",name:{jp:"ミナミメダカ",en:"Medaka",zh_cn:"观背青鳉",zh_tw:"觀背青鱂",ko:"메다카",th:"ปลาเมดากะ",tl:""},img:"./images/fish/1036.webp"},
+{id:"161",name:{jp:"リボングッピー",en:"Sky Blue Ribbon Guppy",zh_cn:"缎带孔雀鱼",zh_tw:"緞帶孔雀魚",ko:"리본 구피",th:"ปลาหางนกยูงริบบอน",tl:""},img:"./images/fish/1037.webp"},
+{id:"162",name:{jp:"コンゴウフグ",en:"Longhorn Cowfish",zh_cn:"角箱鲀",zh_tw:"角箱魨",ko:"뿔복",th:"ปลาปักเป้าเขา",tl:""},img:"./images/fish/1038.webp"}
 ];
