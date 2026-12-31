@@ -6266,6 +6266,27 @@ const foodsData = [
   ],
   authTarget: null,
   auth:true
+},
+{id:"food_294",
+  // イベント限定ショップのレシピ（願い星×20）。売値・回復量・材料は1サイトのみ・仮。調理時間・必要レベル・認証の有無はまだわからない
+  name:"ミニクリスマスケーキ",
+  nameI18n:{"ja":"ミニクリスマスケーキ","en":"Small Xmas Cake","zh-CN":"圣诞节庆小蛋糕","zh-TW":"聖誕節慶小蛋糕","ko":"크리스마스 케이크(소)","th":""},
+  image:"./images/foods/1176.webp",
+  cost:370,
+  restore: [45,54,63,72,90],
+  time:null,
+  rarity: [true,true,true,true,true],
+  prices:[910],
+  materials:["卵(@100)", "牛乳(@50)", "小麦(種@95)", "いちご(種@125)"],
+  level:1,
+  materials_image:[
+    { image:"./images/materials/egg.png" },
+    { image:"./images/materials/milk.png" },
+    { image:"./images/materials/wheat.png" },
+    { image:"./images/materials/strawberry.png" }
+  ],
+  authTarget: null,
+  auth:false
 }
 
 ].filter(c => !c.releaseAt || Date.now() >= Date.parse(c.releaseAt)) // releaseAt：この日時になるまで図鑑に出さない

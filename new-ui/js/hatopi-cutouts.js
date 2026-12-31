@@ -1012,6 +1012,7 @@ window.HATOPI_CUTOUTS = {
 "images/foods/1173": "images/cutout/foods/1173.webp",
 "images/foods/1174": "images/cutout/foods/1174.webp",
 "images/foods/1175": "images/cutout/foods/1175.webp",
+"images/foods/1176": "images/cutout/foods/1176.webp",
 "images/materials/cherry": "images/cutout/materials/cherry.webp",
 "images/materials/cucumber": "images/cutout/materials/cucumber.webp",
 "images/materials/lemon": "images/cutout/materials/lemon.webp",
