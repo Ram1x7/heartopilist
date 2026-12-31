@@ -354,7 +354,7 @@ const cropData = [
     bookIndex: 22,
   },
   {id:"crop_23",
-    // 12/24アップデートで追加
+    // 12/24アップデートで追加。認証あり（ゲームで確認）
     name: "キュウリ",
     nameI18n:{"ja":"キュウリ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/crops/cucumber.webp",
@@ -363,13 +363,13 @@ const cropData = [
     growTime: 180,
     seedPrice: 75,
     prices: [226],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 23,
   },
   {id:"crop_24",
-    // 12/24アップデートで追加
+    // 12/24アップデートで追加。認証あり（ゲームで確認）
     name: "レモン",
     nameI18n:{"ja":"レモン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/crops/lemon.webp",
@@ -378,13 +378,13 @@ const cropData = [
     growTime: 540,
     seedPrice: 150,
     prices: [459],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 24,
   },
   {id:"crop_25",
-    // 12/24アップデートで追加
+    // 12/24アップデートで追加。認証あり（ゲームで確認）
     name: "タマネギ",
     nameI18n:{"ja":"タマネギ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/crops/onion.webp",
@@ -393,13 +393,13 @@ const cropData = [
     growTime: 660,
     seedPrice: 165,
     prices: [499],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 25,
   },
   {id:"crop_26",
-    // 12/24アップデートで追加
+    // 12/24アップデートで追加。認証あり（ゲームで確認）
     name: "サクランボ",
     nameI18n:{"ja":"サクランボ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
     img: "./images/crops/cherry.webp",
@@ -408,7 +408,7 @@ const cropData = [
     growTime: 780,
     seedPrice: 175,
     prices: [533],
-    auth: false,
+    auth: true,
     isEvent: false,
     eventName: null,
     bookIndex: 26,
