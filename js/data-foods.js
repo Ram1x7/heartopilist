@@ -5561,13 +5561,13 @@ const foodsData = [
   auth:false
 },
 {id:"food_260",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"サクランボマカロン",
   nameI18n:{"ja":"サクランボマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1142.webp",
   cost:475,
   restore: [100,120,140,160,200],
-  time:null,
+  time:780,
   rarity: [true,true,true,true,true],
   prices:[1180],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "サクランボ(種@175)"],
@@ -5582,13 +5582,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_261",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"オレンジマカロン",
   nameI18n:{"ja":"オレンジマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1143.webp",
   cost:null,
   restore: [65,78,91,104,130],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[700],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "オレンジ"],
@@ -5603,13 +5603,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_262",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"レモンマカロン",
   nameI18n:{"ja":"レモンマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1144.webp",
   cost:450,
   restore: [100,120,140,160,200],
-  time:null,
+  time:540,
   rarity: [true,true,true,true,true],
   prices:[1100],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "レモン(種@150)"],
@@ -5624,13 +5624,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_263",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"抹茶マカロン",
   nameI18n:{"ja":"抹茶マカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1145.webp",
   cost:550,
   restore: [85,102,119,136,170],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[890],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "抹茶パウダー(@250)"],
@@ -5645,13 +5645,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_264",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ブルーベリーマカロン",
   nameI18n:{"ja":"ブルーベリーマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1146.webp",
   cost:null,
   restore: [60,72,84,96,120],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[680],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "ブルーベリー"],
@@ -5666,13 +5666,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_265",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ブドウマカロン",
   nameI18n:{"ja":"ブドウマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1147.webp",
   cost:460,
   restore: [100,120,140,160,200],
-  time:null,
+  time:600,
   rarity: [true,true,true,true,true],
   prices:[1120],
   materials:["無菌卵(@100)", "牛乳(@50)", "バター(@150)", "ブドウ(種@160)"],
@@ -5687,13 +5687,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_266",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"レインボーマカロン",
   nameI18n:{"ja":"レインボーマカロン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1148.webp",
   cost:400,
   restore: [60,72,84,96,120],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[680],
   materials:["無菌卵(@100)", "無菌卵(@100)", "牛乳(@50)", "バター(@150)"],
@@ -5708,13 +5708,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_267",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"サクランボマカロンタワー",
   nameI18n:{"ja":"サクランボマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1149.webp",
   cost:null,
   restore: [100,120,140,160,200],
-  time:null,
+  time:780,
   rarity: [true,true,true,true,true],
   prices:[3800],
   materials:["サクランボマカロン", "サクランボマカロン", "サクランボマカロン"],
@@ -5728,13 +5728,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_268",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"オレンジマカロンタワー",
   nameI18n:{"ja":"オレンジマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1150.webp",
   cost:null,
   restore: [70,84,98,112,140],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[2360],
   materials:["オレンジマカロン", "オレンジマカロン", "オレンジマカロン"],
@@ -5748,13 +5748,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_269",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"レモンマカロンタワー",
   nameI18n:{"ja":"レモンマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1151.webp",
   cost:null,
   restore: [100,120,140,160,200],
-  time:null,
+  time:540,
   rarity: [true,true,true,true,true],
   prices:[3560],
   materials:["レモンマカロン", "レモンマカロン", "レモンマカロン"],
@@ -5768,13 +5768,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_270",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"抹茶マカロンタワー",
   nameI18n:{"ja":"抹茶マカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1152.webp",
   cost:null,
   restore: [90,108,126,144,180],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[2930],
   materials:["抹茶マカロン", "抹茶マカロン", "抹茶マカロン"],
@@ -5788,13 +5788,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_271",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ブルーベリーマカロンタワー",
   nameI18n:{"ja":"ブルーベリーマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1153.webp",
   cost:null,
   restore: [70,84,98,112,140],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[2300],
   materials:["ブルーベリーマカロン", "ブルーベリーマカロン", "ブルーベリーマカロン"],
@@ -5808,13 +5808,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_272",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ブドウマカロンタワー",
   nameI18n:{"ja":"ブドウマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1154.webp",
   cost:null,
   restore: [100,120,140,160,200],
-  time:null,
+  time:600,
   rarity: [true,true,true,true,true],
   prices:[3620],
   materials:["ブドウマカロン", "ブドウマカロン", "ブドウマカロン"],
@@ -5828,13 +5828,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_273",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"レインボーマカロンタワー",
   nameI18n:{"ja":"レインボーマカロンタワー","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1155.webp",
   cost:null,
   restore: [70,84,98,112,140],
-  time:null,
+  time:0,
   rarity: [true,true,true,true,true],
   prices:[2300],
   materials:["マカロンならなんでもOK", "マカロンならなんでもOK", "マカロンならなんでもOK"],
@@ -5848,13 +5848,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_274",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"コーヒートースト",
   nameI18n:{"ja":"コーヒートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1156.webp",
   cost:390,
   restore: [90,108,126,144,180],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[930],
   materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "コーヒー豆(@50)"],
@@ -5869,13 +5869,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_275",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"全粒トースト",
   nameI18n:{"ja":"全粒トースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1157.webp",
   cost:435,
   restore: [100,120,140,160,200],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[1170],
   materials:["小麦(種@95)", "小麦(種@95)", "小麦(種@95)", "バター(@150)"],
@@ -5890,13 +5890,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_276",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ブルーベリートースト",
   nameI18n:{"ja":"ブルーベリートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1158.webp",
   cost:null,
   restore: [90,108,126,144,180],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[910],
   materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "ブルーベリー"],
@@ -5911,13 +5911,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_277",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ラズベリートースト",
   nameI18n:{"ja":"ラズベリートースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1159.webp",
   cost:null,
   restore: [90,108,126,144,180],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[930],
   materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "ラズベリー"],
@@ -5932,13 +5932,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_278",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"特濃ミルクトースト",
   nameI18n:{"ja":"特濃ミルクトースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1160.webp",
   cost:390,
   restore: [90,108,126,144,180],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[930],
   materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "牛乳(@50)"],
@@ -5953,13 +5953,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_279",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"オリジナルトースト",
   nameI18n:{"ja":"オリジナルトースト","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1161.webp",
   cost:null,
   restore: [80,96,112,128,160],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[850],
   materials:["小麦(種@95)", "小麦(種@95)", "バター(@150)", "コーヒー豆・小麦・ブルーベリー・ラズベリー・牛乳のどれか"],
@@ -5974,13 +5974,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_280",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない。認証なし
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし
   name:"いちごサンタさん",
   nameI18n:{"ja":"いちごサンタさん","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1162.webp",
   cost:450,
   restore: [100,120,140,160,200],
-  time:null,
+  time:360,
   rarity: [true,true,true,true,true],
   prices:[1050],
   materials:["いちご(種@125)", "いちご(種@125)", "牛乳(@50)", "バター(@150)"],
@@ -5995,13 +5995,13 @@ const foodsData = [
   auth:false
 },
 {id:"food_281",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない。認証なし
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。認証なし
   name:"ローストチキン",
   nameI18n:{"ja":"ローストチキン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1163.webp",
   cost:null,
   restore: [100,120,140,160,200],
-  time:null,
+  time:720,
   rarity: [true,true,true,true,true],
   prices:[1310],
   materials:["厳選チキン", "レタス(種@145)", "トウモロコシ(種@170)", "ニンジン(種@25)"],
@@ -6016,13 +6016,13 @@ const foodsData = [
   auth:false
 },
 {id:"food_282",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"レモンソース",
   nameI18n:{"ja":"レモンソース","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1164.webp",
   cost:600,
   restore: [100,120,140,160,200],
-  time:null,
+  time:540,
   rarity: [true,true,true,true,true],
   prices:[1910],
   materials:["レモン(種@150)", "レモン(種@150)", "レモン(種@150)", "レモン(種@150)"],
@@ -6037,13 +6037,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_283",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"サクランボジャム",
   nameI18n:{"ja":"サクランボジャム","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1165.webp",
   cost:700,
   restore: [100,120,140,160,200],
-  time:null,
+  time:780,
   rarity: [true,true,true,true,true],
   prices:[2210],
   materials:["サクランボ(種@175)", "サクランボ(種@175)", "サクランボ(種@175)", "サクランボ(種@175)"],
@@ -6058,13 +6058,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_284",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"ビーフウェリントン",
   nameI18n:{"ja":"ビーフウェリントン","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1166.webp",
   cost:610,
   restore: [100,120,140,160,200],
-  time:null,
+  time:660,
   rarity: [true,true,true,true,true],
   prices:[1790],
   materials:["肉(@200)", "小麦(種@95)", "レモン(種@150)", "タマネギ(種@165)"],
@@ -6079,13 +6079,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_285",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"海鮮刺身盛り合わせ",
   nameI18n:{"ja":"海鮮刺身盛り合わせ","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1167.webp",
   cost:null,
   restore: [100,120,140,160,200],
-  time:null,
+  time:540,
   rarity: [true,true,true,true,true],
   prices:[1040],
   materials:["海鮮ならなんでもOK", "海鮮ならなんでもOK", "キュウリ(種@75)", "レモン(種@150)"],
@@ -6100,13 +6100,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_286",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（ブロック市街地）",
   nameI18n:{"ja":"記念ケーキ（ブロック市街地）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1168.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6121,13 +6121,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_287",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（原始の呼び声）",
   nameI18n:{"ja":"記念ケーキ（原始の呼び声）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1169.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6142,13 +6142,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_288",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（「ビーバー杯」建築祭）",
   nameI18n:{"ja":"記念ケーキ（「ビーバー杯」建築祭）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1170.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6163,13 +6163,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_289",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（ホエールシーズン）",
   nameI18n:{"ja":"記念ケーキ（ホエールシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1171.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6184,13 +6184,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_290",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（スノーシーズン）",
   nameI18n:{"ja":"記念ケーキ（スノーシーズン）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1172.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6205,13 +6205,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_291",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（ドリームライト）",
   nameI18n:{"ja":"記念ケーキ（ドリームライト）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1173.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6226,13 +6226,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_292",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（幽夜の集い）",
   nameI18n:{"ja":"記念ケーキ（幽夜の集い）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1174.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6247,13 +6247,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_293",
-  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮。調理時間はまだわからない
+  // 12/24アップデートで追加。売値・回復量は1サイトのみ・仮
   name:"記念ケーキ（パーティーフェス）",
   nameI18n:{"ja":"記念ケーキ（パーティーフェス）","en":"","zh-CN":"","zh-TW":"","ko":"","th":""},
   image:"./images/foods/1175.webp",
   cost:395,
   restore: [60,72,84,96,120],
-  time:null,
+  time:240,
   rarity: [true,true,true,true,true],
   prices:[690],
   materials:["小麦(種@95)", "バター(@150)", "牛乳(@50)", "無菌卵(@100)"],
@@ -6268,13 +6268,13 @@ const foodsData = [
   auth:true
 },
 {id:"food_294",
-  // イベント限定ショップのレシピ（願い星×20）。売値・回復量・材料は1サイトのみ・仮。認証なし・必要レベル1（ゲームで確認）。調理時間はまだわからない
+  // イベント限定ショップのレシピ（願い星×20）。売値・回復量・材料は1サイトのみ・仮。認証なし・必要レベル1（ゲームで確認）
   name:"ミニクリスマスケーキ",
   nameI18n:{"ja":"ミニクリスマスケーキ","en":"Small Xmas Cake","zh-CN":"圣诞节庆小蛋糕","zh-TW":"聖誕節慶小蛋糕","ko":"크리스마스 케이크(소)","th":""},
   image:"./images/foods/1176.webp",
   cost:370,
   restore: [45,54,63,72,90],
-  time:null,
+  time:360,
   rarity: [true,true,true,true,true],
   prices:[910],
   materials:["卵(@100)", "牛乳(@50)", "小麦(種@95)", "いちご(種@125)"],
