@@ -788,6 +788,7 @@
   "music_hum_label": "ハミングから作る",
   "music_hum_hint": "鼻歌やハミングを録音・アップロードすると、自動で譜面に変換します（β機能。初回のみ解析モデルの読み込みに通信が必要ですが、録音した音声自体は外部に送信されません）",
   "music_hum_open": "ハミングから作る",
+  "music_page_help_btn": "このページの見かた",
   "music_doremi_section_title": "ドレミ譜から作る",
   "music_doremi_section_hint": "ドレミで書かれた楽譜を貼り付けると、選んだ楽器の段に合わせた譜面にします",
   "music_doremi_open": "ドレミ譜を貼り付ける",
