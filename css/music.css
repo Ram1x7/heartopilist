@@ -2844,3 +2844,45 @@ button:focus-visible{
   outline:2px solid var(--indigo);
   outline-offset:2px;
 }
+
+/* ドレミ譜から作る */
+.music-doremi-rules{
+  margin:0 0 12px;
+  padding-left:18px;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--text-sub);
+}
+.music-doremi-rules li{ margin-bottom:2px; }
+.music-doremi-label{
+  display:block;
+  margin:8px 0 4px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+}
+.music-doremi-title,
+.music-doremi-input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--card-sub);
+  color:var(--text);
+  font-size:16px; /* iPhoneで入力時に拡大されないように16px */
+  font-family:inherit;
+}
+.music-doremi-input{
+  resize:vertical;
+  min-height:120px;
+  line-height:1.6;
+}
+body.dark .music-doremi-rules{ color:#b3a89a; }
+body.dark .music-doremi-title,
+body.dark .music-doremi-input{
+  background:#383329;
+  border-color:#46423b;
+  color:#ece4d4;
+}
