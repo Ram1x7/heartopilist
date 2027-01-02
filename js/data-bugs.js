@@ -1011,8 +1011,8 @@ const bugData = [
  auth:false
 },
 {id:"bug_84",
- name:"スクリプター・黄クマバチ",
- nameI18n:{"ja":"スクリプター・黄クマバチ","en":"Scripter Yellow Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
+ name:"スクリプター・緑クマバチ",
+ nameI18n:{"ja":"スクリプター・緑クマバチ","en":"Scripter Green Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
  fes:true,
  ended:true,
  level:1,
@@ -1025,8 +1025,8 @@ const bugData = [
  auth:false
 },
 {id:"bug_85",
- name:"スクリプター・青クマバチ",
- nameI18n:{"ja":"スクリプター・青クマバチ","en":"Scripter Blue Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
+ name:"スクリプター・紫クマバチ",
+ nameI18n:{"ja":"スクリプター・紫クマバチ","en":"Scripter Purple Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
  fes:true,
  ended:true,
  level:1,
@@ -1039,8 +1039,8 @@ const bugData = [
  auth:false
 },
 {id:"bug_86",
- name:"スクリプター・虹クマバチ",
- nameI18n:{"ja":"スクリプター・虹クマバチ","en":"Scripter Rainbow Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
+ name:"スクリプター・金クマバチ",
+ nameI18n:{"ja":"スクリプター・金クマバチ","en":"Scripter Golden Carpenter Bee","zh-CN":"","zh-TW":"","ko":"","th":""},
  fes:true,
  ended:true,
  level:1,
