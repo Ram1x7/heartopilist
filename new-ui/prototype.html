@@ -6451,6 +6451,7 @@ function nameScript(ch){ if(/[\u30a0-\u30ff]/.test(ch)) return "k"; if(/[\u3040-
    ・それでも語の途中で切れるときは、文字を1px小さくして収まるならそちらにする */
 var NAME_NO_START = "ーッャュョァィゥェォヮヵヶっゃゅょぁぃぅぇぉ）」』】)、。・：:！？!?";
 var NAME_NO_END = "（「『【(";
+var NAME_KEEP = ["記念ケーキ"];
 var nameCanvas = null, nameQ = [], nameTimer = 0, nameWidthMemo = {};
 function nameQueue(el){ if(nameQ.indexOf(el) === -1) nameQ.push(el); if(!nameTimer) nameTimer = requestAnimationFrame(nameFlush); }
 function nameFlush(){
@@ -6479,8 +6480,20 @@ function nameFlush(){
 function namePlan(text, W, size, weight, family){
   if(!nameCanvas) nameCanvas = document.createElement("canvas").getContext("2d");
   var chars = Array.from(text), n = chars.length;
+  // ひとまとまりの語（NAME_KEEP）：語の中では切らず、語の前で切るのをいちばん良くする（例：スノーシーズン｜記念ケーキ）
+  var keepIn = {}, keepBefore = {};
+  NAME_KEEP.forEach(function(wd){
+    var at = text.indexOf(wd);
+    while(at !== -1){
+      var st = Array.from(text.slice(0, at)).length, ln = Array.from(wd).length;
+      keepBefore[st] = true; for(var k = st + 1; k < st + ln; k++) keepIn[k] = true;
+      at = text.indexOf(wd, at + wd.length);
+    }
+  });
   function costAt(i){ // i文字目の前で改行するときの減点
     var pc = chars[i-1], cc = chars[i];
+    if(keepIn[i]) return 200;
+    if(keepBefore[i]) return 0;
     if(NAME_NO_START.indexOf(cc) !== -1 || NAME_NO_END.indexOf(pc) !== -1) return Infinity;
     if("(（【「".indexOf(cc) !== -1 || "・：:、)）】」 ".indexOf(pc) !== -1) return 0;
     var a = nameScript(pc), b = nameScript(cc);

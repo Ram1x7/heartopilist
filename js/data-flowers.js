@@ -359,6 +359,24 @@ const flowerData = [
     isEvent: false,
     eventName: null,
     bookIndex: 22,
+  },
+  {id:"flower_23",
+    // 奇想経営シーズン限定（12/19 6:00から）。名前・色・種の値段・必要レベルは2サイト照合。ほかのシーズンの花と同じ値（ゲームで確認）
+    name: "ホテイアオイ",
+    nameI18n:{"ja":"ホテイアオイ","en":"Water Hyacinth","zh-CN":"","zh-TW":"","ko":"","th":""},
+    img: "./images/flowers/water_hyacinth.webp",
+    seedImg: "./images/flowers/seed_water_hyacinth.webp",
+    level: 3,
+    growTime: 1440,   // 24時間
+    seedPrice: 30,
+    prices: [125],
+    colors: ["赤","黄","白","オレンジ","ピンク","黒","桃","紫","青","夜光"],
+    auth: false,
+    season: true,
+    eventName: "奇想経営シーズン",
+    releaseAt: "2026-12-19T06:00:00+09:00",
+    endAt: "2027-01-30T06:00:00+09:00",
+    bookIndex: 23,
   }
 
 ];
