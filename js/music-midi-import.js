@@ -969,11 +969,11 @@ function applyMidiPreviewToCurrentScore() {
   renderLayoutSelector();
   renderScoreMeta();
   const tokensToApply = midiPreviewState.latestTokens;
-  const doneToastSpec = midiPreviewState.doneToast;
   closeMidiPreviewModal();
-  // ドレミ譜など、MIDI以外から開いたときは知らせの文をそちらに合わせる
-  const doneToast = doneToastSpec || ["music_midi_done_toast", "MIDIファイルから譜面を作成しました。金色の枠の音は自動変換です。タップして手直しできます"];
-  applyGeneratedMelodyTokens(tokensToApply, T(doneToast[0], doneToast[1]));
+  applyGeneratedMelodyTokens(
+    tokensToApply,
+    T("music_midi_done_toast", "MIDIファイルから譜面を作成しました。金色の枠の音は自動変換です。タップして手直しできます")
+  );
 }
 
 // 現在編集中の譜面(tokens)には一切触れず、新しい譜面として保存済み一覧に追加する

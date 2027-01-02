@@ -343,7 +343,6 @@ function initMusicEditor() {
   bindOnboardingControls();
   bindHumControls();
   bindMidiImportControls();
-  bindDoremiImportControls();
   maybeShowOnboarding();
   resetHistory();
   document.addEventListener("keydown", handleHistoryKeydown);
