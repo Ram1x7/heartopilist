@@ -25,7 +25,7 @@ try {
 }
 
 // キャッシュ名（更新時はバージョンを上げる）
-const CACHE_NAME = "hatopi-v2.658.2";
+const CACHE_NAME = "hatopi-v2.658.3";
 
 // キャッシュするファイル一覧
 const CACHE_FILES = [
