@@ -788,7 +788,6 @@
   "music_hum_label": "Create from humming",
   "music_hum_hint": "Record or upload humming to automatically convert it into a score (beta feature. Only the first use needs a connection to download the analysis model — your recorded audio itself is never sent anywhere)",
   "music_hum_open": "Create from humming",
-  "music_page_help_btn": "How to use this page",
   "music_doremi_section_title": "Create from do-re-mi notation",
   "music_doremi_section_hint": "Paste a score written in Japanese do-re-mi (ド レ ミ…) and it becomes a score laid out for the instrument you choose",
   "music_doremi_open": "Paste do-re-mi notation",

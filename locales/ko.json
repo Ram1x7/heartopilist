@@ -737,7 +737,6 @@
   "music_hum_label": "허밍으로 만들기",
   "music_hum_hint": "콧노래나 허밍을 녹음·업로드하면 자동으로 악보로 변환됩니다(베타 기능. 처음 사용할 때만 분석 모델을 불러오기 위한 통신이 필요하며, 녹음한 음성 자체는 외부로 전송되지 않습니다)",
   "music_hum_open": "허밍으로 만들기",
-  "music_page_help_btn": "이 페이지 보는 법",
   "music_doremi_section_title": "도레미 악보로 만들기",
   "music_doremi_section_hint": "일본어 도레미(ド レ ミ…)로 쓴 악보를 붙여 넣으면, 고른 악기의 건반 배치에 맞춘 악보로 만듭니다",
   "music_doremi_open": "도레미 악보 붙여 넣기",

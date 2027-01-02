@@ -737,7 +737,6 @@
   "music_hum_label": "用哼唱制作",
   "music_hum_hint": "录制或上传哼唱，即可自动转换为乐谱（测试功能。仅首次使用时需要联网下载解析模型，录制的音频本身不会被发送到任何地方）",
   "music_hum_open": "用哼唱制作",
-  "music_page_help_btn": "本页的使用方法",
   "music_doremi_section_title": "从Do-Re-Mi谱制作",
   "music_doremi_section_hint": "粘贴用日文Do-Re-Mi（ド レ ミ…）写的乐谱，会按所选乐器的按键排列生成乐谱",
   "music_doremi_open": "粘贴Do-Re-Mi谱",
